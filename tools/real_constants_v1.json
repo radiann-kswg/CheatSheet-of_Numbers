@@ -247,6 +247,83 @@
         "Wikipedia（英語）「Wien's displacement law」": "https://en.wikipedia.org/wiki/Wien%27s_displacement_law",
         "NIST DLMF ランベルトのW関数": "https://dlmf.nist.gov/4.13"
       }
+    },
+    {
+      "issue": 13,
+      "name": "正弦波の実効値とピーク値の比",
+      "symbol": "1/√2",
+      "decimal": "0.70710678118654752440",
+      "description": "直流成分を含まない正弦波 $A\\sin\\omega t$ を1周期にわたって二乗平均すると $A^2/2$ になるので、実効値はピーク値の $1/\\sqrt{2}$ 倍になる。この比は正弦波に限ったもので、方形波では1、三角波では $1/\\sqrt{3}$ になる。2倍すると [141](../1xx/141.md) の $\\sqrt{2}$。同じインピーダンスでは振幅比 $1/\\sqrt{2}$ が電力比 $1/2$ にあたり、デシベルでは $20\\log_{10}(1/\\sqrt{2})=-10\\log_{10}2\\approx-3.0103$ dB（係数は [301](../3xx/301.md) の $\\log_{10}2$）。",
+      "sources": {
+        "Keithley Model 175-AV マニュアル §2.8.1": "https://download.tek.com/manual/175_AV_901_01C.pdf#page=34"
+      }
+    },
+    {
+      "issue": 13,
+      "name": "7ビット位相制御の公称刻み",
+      "symbol": "360°/128",
+      "decimal": "2.8125",
+      "description": "360°を7ビットの128段階に等分したときの1段あたりの位相（度）。デジタル移相器の仕様書に最小の刻みとして書かれる公称値で、位相の測定精度とは別である。6ビットの刻み [562](../5xx/562.md)（5.625°）のちょうど半分、5ビットの刻み [1125](../1xxx/1125.md)（11.25°）の4分の1。",
+      "sources": {
+        "Miller MMIC MM6016 仕様書 p.1": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=1",
+        "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
+      }
+    },
+    {
+      "issue": 13,
+      "name": "6ビット位相制御の公称刻み",
+      "symbol": "360°/64",
+      "decimal": "5.6250",
+      "description": "360°を6ビットの64段階に等分したときの1段あたりの位相（度）で、7ビットの刻み [281](../2xx/281.md)（2.8125°）のちょうど2倍。1998年のCOMSAT RSI・Anghel Laboratoriesによる設計報告は、7・6・5ビットの分解能を2.81°・5.62°・11.25°と表記している。数字列562はこの表記と同じ先頭3桁で、通常の四捨五入では5.63になる。",
+      "sources": {
+        "Microwave Journal「A Digitally Compensated Phase Shifter」（1998年）表II": "https://www.microwavejournal.com/articles/2454-a-digitally-compensated-phase-shifter",
+        "MACOM MAPS-011021（6ビット移相器）": "https://www.macom.com/products/product-detail/MAPS-011021",
+        "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
+      }
+    },
+    {
+      "issue": 13,
+      "name": "5ビット位相制御の公称刻み",
+      "symbol": "360°/32",
+      "decimal": "11.250",
+      "description": "360°を5ビットの32段階に等分したときの1段あたりの位相（度）。6ビットの刻み [562](../5xx/562.md)（5.625°）の2倍、7ビットの刻み [281](../2xx/281.md)（2.8125°）の4倍にあたる。いずれも理想的な等分による公称値で、実測の位相誤差は含まない。",
+      "sources": {
+        "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3",
+        "Microwave Journal「A Digitally Compensated Phase Shifter」（1998年）表II": "https://www.microwavejournal.com/articles/2454-a-digitally-compensated-phase-shifter"
+      }
+    },
+    {
+      "issue": 14,
+      "name": "陽子の静止エネルギー（MeV）",
+      "symbol": "m_p c²",
+      "decimal": "938.27208943",
+      "description": "陽子の静止エネルギー $E_0=m_pc^2$ をMeV単位で表した値で、2022 CODATA推奨値は $938.27208943(29)$ MeV（括弧内は末尾2桁の標準不確かさ）。静止した陽子の質量に相当するエネルギーで、運動エネルギーは含まない。同じ式で中性子は [939](../9xx/939.md)・[940](../9xx/940.md)、電子は [511](../5xx/511.md) の数字列になる。",
+      "sources": {
+        "NIST「proton mass energy equivalent in MeV」": "https://physics.nist.gov/cgi-bin/cuu/Value?mpc2mev",
+        "2022 CODATA 推奨値の原報告 表XXXIII": "https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf"
+      }
+    },
+    {
+      "issue": 14,
+      "name": "中性子の静止エネルギー（MeV）",
+      "symbol": "m_n c²",
+      "decimal": "939.56542194",
+      "description": "中性子の静止エネルギー $E_0=m_nc^2$ をMeV単位で表した値で、2022 CODATA推奨値は $939.56542194(48)$ MeV。陽子（[938](../9xx/938.md)）との差は約1.293 MeVだが、有効数字3桁に丸めた940と938の差からはこの差を読み取れない。陽子と違い、先頭3桁と丸め値が別の数字列になる。",
+      "sources": {
+        "NIST「neutron mass energy equivalent in MeV」": "https://physics.nist.gov/cgi-bin/cuu/Value?mnc2mev",
+        "2022 CODATA 推奨値の原報告 表XXXIII": "https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf"
+      }
+    },
+    {
+      "issue": 14,
+      "name": "電子の静止エネルギー（MeV）",
+      "symbol": "m_e c²",
+      "decimal": "0.51099895069",
+      "description": "電子の静止エネルギー $E_0=m_ec^2$ をMeV単位で表した値で、2022 CODATA推奨値は $0.51099895069(16)$ MeV。keVに直すと約511 keVで、陽子（[938](../9xx/938.md)）の約1836分の1にあたる。",
+      "sources": {
+        "NIST「electron mass energy equivalent in MeV」": "https://physics.nist.gov/cgi-bin/cuu/Value?mec2mev",
+        "2022 CODATA 推奨値の原報告 表XXXIII": "https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf"
+      }
     }
   ]
 }
