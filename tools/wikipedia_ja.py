@@ -391,6 +391,8 @@ def wikitext_to_plain_text_keep_newlines(wikitext: str) -> str:
             return " "
         if name in ("π", "pi") and not args:
             return save("π")
+        if name == "仮リンク" and args and args[0]:
+            return save(args[0])
         if len(args) == 1 and args[0]:
             if name in ("math", "mvar"):
                 return save(args[0].removeprefix("1="))
@@ -463,6 +465,64 @@ def wikitext_to_plain_text_keep_newlines(wikitext: str) -> str:
 
 def wikitext_to_plain_text(wikitext: str) -> str:
     return _clean_text(wikitext_to_plain_text_keep_newlines(wikitext))
+
+
+# 単独の記事がない数（1021 など）は「1000」の記事の一覧節にリダイレクトされる。
+NUMBER_LIST_TITLE = "1000"
+_NUMBER_LIST_SECTION = re.compile(r"^(\d+)\s*から\s*(\d+)\s*までの数$")
+_NUMBER_LIST_ITEM = re.compile(r"^\*\s*'''(?:\[\[)?(\d+)(?:\]\])?'''")
+
+
+def extract_number_list_items_from_wikitext(wikitext: str) -> dict[int, str]:
+    """「* '''1021''' - 説明」の一覧から、数ごとの1行を引用用の平文にする。"""
+    out: dict[int, str] = {}
+    for line in wikitext.splitlines():
+        m = _NUMBER_LIST_ITEM.match(line)
+        text = wikitext_to_plain_text(line) if m else ""
+        if text:
+            out.setdefault(int(m[1]), text)
+    return out
+
+
+def load_or_build_wikipedia_number_list_items(
+    cache_path: Path,
+    refresh: bool = False,
+    offline: bool = False,
+) -> dict[int, dict[str, str]]:
+    """Return {n: {"section": 節名, "text": 一覧の1行}}。キャッシュがあれば取得しない。
+
+    `--only` の部分生成で一部だけを保存すると、以後の全数生成で欠けたままになる。
+    このため要求された数に関係なく、収録範囲（0〜MAX_NUMBER）の項目をすべて取得・保存する。
+    """
+    cached: dict = {}
+    if cache_path.exists():
+        try:
+            cached = json.loads(cache_path.read_text(encoding="utf-8"))
+        except Exception:
+            cached = {}
+    if offline or (cached and not refresh):
+        return {int(k): v for k, v in cached.get("items", {}).items()}
+
+    wanted = set(range(MAX_NUMBER + 1))
+    ranges = [(s, int(m[1]), int(m[2])) for s in fetch_sections(NUMBER_LIST_TITLE)
+              if (m := _NUMBER_LIST_SECTION.match(s.line))]
+    items: dict[str, dict[str, str]] = {}
+    for section, lo, hi in ranges:
+        # 「1001 から 1999 までの数」のような親節は小節を含むので、最も細かい節だけ読む。
+        if any(o is not section and lo <= olo and ohi <= hi for o, olo, ohi in ranges):
+            continue
+        if not wanted & set(range(lo, hi + 1)):
+            continue
+        wikitext = fetch_section_wikitext(NUMBER_LIST_TITLE, section.index)
+        for n, text in extract_number_list_items_from_wikitext(wikitext).items():
+            if lo <= n <= hi and n in wanted:
+                items[str(n)] = {"section": section.line, "text": text}
+        time.sleep(0.2)
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    cache_path.write_text(json.dumps(
+        {"meta": {"version": 1, "source": f"ja.wikipedia.org/wiki/{NUMBER_LIST_TITLE}"}, "items": items},
+        ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return {int(k): v for k, v in items.items()}
 
 
 _IMPORTANCE_THRESHOLD = 30
