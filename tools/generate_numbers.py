@@ -172,8 +172,40 @@ def _prioritize_cached_quotes(sentences: list[str], n: int, kind: str, pins: Seq
     return sorted(sentences, key=lambda s: 101 if any(p in s for p in pins) else bonuses[s], reverse=True)
 
 
+_PRIME_POWER = r"(\d+)(?:\^\{\d+\})?"
+
+
+def _number_list_excerpt(
+    text: str, n: int, flag_details: Sequence[tuple[str, str]],
+) -> tuple[str, bool] | None:
+    """数の一覧の1行から、項目番号の区切り「N - 」と、機械導出済みのフラグ・素因数分解の項を除く。
+
+    返り値は（本文、項を除いたか）。残る項がなければ None。
+    """
+    # 「1014 - 2 × 3 × 13^{2}」の区切りを減算として数式化しない。
+    body = re.sub(rf"^{n}\s*[-–]\s*", "", text)
+    details = " ".join(f"{name} {detail}" for name, detail in flag_details)
+    # 『フラグの解説』にある分類名と、多角数などの「該当: 七角数（第 i 項）」の種類。
+    terms = {name for name, _ in flag_details} | set(re.findall(r"([^\s、:：（(]+数)（第", details))
+
+    def redundant(clause: str) -> bool:
+        clause = clause.strip()
+        product = re.fullmatch(rf"(?:{n}\s*=\s*)?{_PRIME_POWER}(?:\s*×\s*{_PRIME_POWER})*", clause)
+        if product and all(is_prime(int(p)) for p in re.findall(_PRIME_POWER, clause.split("=")[-1])):
+            return True  # 素因数分解は『数学的性質』に載せている
+        m = re.fullmatch(r"(?:(\d+)番目の)?(.+?)(?:\s*[（(][^()（）]*[)）])?", clause)
+        return bool(m) and m[2] in terms and (not m[1] or m[1] in details)
+
+    parts = re.split(r"([、。]\s*)", body)
+    pairs = [(c, d) for c, d in zip(parts[::2], [*parts[1::2], ""]) if c.strip()]
+    kept = [c + d for c, d in pairs if not redundant(c)]
+    if not kept:
+        return None
+    return "".join(kept).strip().rstrip("、").strip(), len(kept) < len(pairs)
+
+
 def _wikipedia_quote_lines(sentences: Sequence[str], n: int, section: str,
-                           source_url: str | None = None) -> list[str]:
+                           source_url: str | None = None, omitted: bool = False) -> list[str]:
     """性質・その他・冒頭・数の一覧の出典、改変表示、省略の扱いをそろえる。"""
     limit, anchor = {
         "性質": (140, "#%E6%80%A7%E8%B3%AA"),
@@ -209,7 +241,7 @@ def _wikipedia_quote_lines(sentences: Sequence[str], n: int, section: str,
             else:
                 label = "短い引用"
                 body = f"「{excerpt}」"
-            if shortened:
+            if shortened or omitted:
                 notes.append("一部省略")
             lines.append(f"- {heading}（{label}）: {body}（出典: {source} / {' / '.join(notes)}）")
     if sentences and not lines:
@@ -2286,12 +2318,13 @@ def render_number_page(
         property_pins = (wikipedia_pins or {}).get(n, {}).get("property", [])
         props_pairs = _prioritize_cached_quotes(props_pairs, n, "property", property_pins)
         wikipedia_points.extend(_wikipedia_quote_lines(props_pairs, n, "性質"))
-    elif list_item := (wikipedia_list_items or {}).get(n):
+    elif (list_item := (wikipedia_list_items or {}).get(n)) and (
+            excerpt := _number_list_excerpt(list_item["text"], n, flag_details)):
         # 単独の記事がない数は、リダイレクト先の数の一覧の1行を引用する。
         anchor = urllib.parse.quote(list_item["section"].replace(" ", "_"))
         wikipedia_points.extend(_wikipedia_quote_lines(
-            [list_item["text"]], n, "一覧",
-            f"https://ja.wikipedia.org/wiki/{NUMBER_LIST_TITLE}#{anchor}"))
+            [excerpt[0]], n, "一覧",
+            f"https://ja.wikipedia.org/wiki/{NUMBER_LIST_TITLE}#{anchor}", omitted=excerpt[1]))
 
     other_points: list[str] = []
 
@@ -2802,7 +2835,6 @@ def main() -> None:
             print("[phase] Wikipedia number list", flush=True)
             wikipedia_list_items = load_or_build_wikipedia_number_list_items(
                 cache_path=ROOT / "tools" / "_cache" / "wikipedia_ja_number_list_v1.json",
-                numbers=numbers_to_generate,
                 refresh=args.refresh_wikipedia_sections,
                 offline=args.offline,
             )

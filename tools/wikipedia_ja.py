@@ -486,11 +486,14 @@ def extract_number_list_items_from_wikitext(wikitext: str) -> dict[int, str]:
 
 def load_or_build_wikipedia_number_list_items(
     cache_path: Path,
-    numbers: list[int],
     refresh: bool = False,
     offline: bool = False,
 ) -> dict[int, dict[str, str]]:
-    """Return {n: {"section": 節名, "text": 一覧の1行}}。キャッシュがあれば取得しない。"""
+    """Return {n: {"section": 節名, "text": 一覧の1行}}。キャッシュがあれば取得しない。
+
+    `--only` の部分生成で一部だけを保存すると、以後の全数生成で欠けたままになる。
+    このため要求された数に関係なく、収録範囲（0〜MAX_NUMBER）の項目をすべて取得・保存する。
+    """
     cached: dict = {}
     if cache_path.exists():
         try:
@@ -500,8 +503,7 @@ def load_or_build_wikipedia_number_list_items(
     if offline or (cached and not refresh):
         return {int(k): v for k, v in cached.get("items", {}).items()}
 
-    # 収録範囲（0〜MAX_NUMBER）外の数は、節の取得にも保存にも使わない。
-    wanted = {n for n in numbers if 0 <= n <= MAX_NUMBER}
+    wanted = set(range(MAX_NUMBER + 1))
     ranges = [(s, int(m[1]), int(m[2])) for s in fetch_sections(NUMBER_LIST_TITLE)
               if (m := _NUMBER_LIST_SECTION.match(s.line))]
     items: dict[str, dict[str, str]] = {}

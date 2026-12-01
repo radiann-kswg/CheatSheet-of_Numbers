@@ -76,7 +76,7 @@ class WikipediaMathExtractionTests(unittest.TestCase):
         text = wiki.wikitext_to_plain_text_keep_newlines(source)
         self.assertEqual(text.splitlines(), ["続く完結した $2+2$ は別の項目。", "音楽作品の刊行年。", "4 = 2 + 2 （ ）"])
 
-    def test_number_list_reads_only_the_finest_sections_and_requested_numbers(self):
+    def test_number_list_reads_the_finest_sections_up_to_max_number(self):
         sections = [wiki.WikipediaSection("3", "1001 から 1999 までの数"),
                     wiki.WikipediaSection("4", "1001 から 1100 までの数"),
                     wiki.WikipediaSection("5", "1101 から 1200 までの数"),
@@ -93,9 +93,8 @@ class WikipediaMathExtractionTests(unittest.TestCase):
                           side_effect=lambda title, index: fetched.append(index) or wikitext[index]), \
              patch.object(wiki.time, "sleep"):
             cache = Path(temp) / "list.json"
-            # 収録範囲（〜1188）外の 1190・1250 は求めても取得・保存しない。
-            items = wiki.load_or_build_wikipedia_number_list_items(
-                cache, numbers=[*range(1000, 1104), 1105, 1190, 1250])
+            # 部分生成でも収録範囲（〜1188）全体を保存し、範囲外の 1190・1201 以降は取得・保存しない。
+            items = wiki.load_or_build_wikipedia_number_list_items(cache)
             self.assertEqual(wiki.MAX_NUMBER, 1188)
             self.assertEqual(fetched, ["4", "5"])
             self.assertEqual(items, {
@@ -103,7 +102,7 @@ class WikipediaMathExtractionTests(unittest.TestCase):
                 1099: {"section": "1001 から 1100 までの数", "text": "1099 - 2^{4} × 3 × 23 、キース数"},
                 1105: {"section": "1101 から 1200 までの数", "text": "1105 - カーマイケル数"},
             })
-            self.assertEqual(wiki.load_or_build_wikipedia_number_list_items(cache, [1021], offline=True), items)
+            self.assertEqual(wiki.load_or_build_wikipedia_number_list_items(cache, offline=True), items)
 
 
 if __name__ == "__main__":
