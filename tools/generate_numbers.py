@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import re
+import urllib.parse
 
 from number_range import MAX_NUMBER, number_folder
 from progress import ProgressBar, ProgressSpinner
@@ -19,9 +20,11 @@ from real_digit_notes import build_real_digit_notes
 from wikidata_cc0 import WikidataEnrichment, load_or_build_enrichment
 from wikipedia_quote_math import format_quote
 from wikipedia_ja import (
+    NUMBER_LIST_TITLE,
     extract_wikipedia_facts,
     issue_quote_bonus,
     load_or_build_wikipedia_intros_for_numbers,
+    load_or_build_wikipedia_number_list_items,
     load_or_build_wikipedia_other_item_sets_for_numbers,
     load_or_build_wikipedia_property_sentence_sets_for_numbers,
     to_japanese_kanji,
@@ -169,22 +172,26 @@ def _prioritize_cached_quotes(sentences: list[str], n: int, kind: str, pins: Seq
     return sorted(sentences, key=lambda s: 101 if any(p in s for p in pins) else bonuses[s], reverse=True)
 
 
-def _wikipedia_quote_lines(sentences: Sequence[str], n: int, section: str) -> list[str]:
-    """性質・その他・冒頭の出典、改変表示、省略の扱いをそろえる。"""
+def _wikipedia_quote_lines(sentences: Sequence[str], n: int, section: str,
+                           source_url: str | None = None) -> list[str]:
+    """性質・その他・冒頭・数の一覧の出典、改変表示、省略の扱いをそろえる。"""
     limit, anchor = {
         "性質": (140, "#%E6%80%A7%E8%B3%AA"),
         "その他": (160, "#%E3%81%9D%E3%81%AE%E4%BB%96"),
         "冒頭": (120, ""),
+        "一覧": (160, ""),
     }[section]
-    heading = "Wikipedia冒頭" if section == "冒頭" else f"Wikipedia『{section}』より"
+    heading = {"冒頭": "Wikipedia冒頭", "一覧": "Wikipedia の数の一覧より"}.get(
+        section, f"Wikipedia『{section}』より")
+    page_url = source_url or f"https://ja.wikipedia.org/wiki/{n}{anchor}"
     verified = _verified_wikipedia_quotes().get(str(n), {})
     repairs = [r for r in verified.get("repairs", []) if r.get("section", "性質") == section]
     lines: list[str] = []
     for text in sentences:
         digest = sha256(text.encode("utf-8")).hexdigest() if repairs else None
         repair = next((r for r in repairs if r["sha256"] == digest), None)
-        source = (f"https://ja.wikipedia.org/w/index.php?oldid={verified['revision']}"
-                  if repair else f"https://ja.wikipedia.org/wiki/{n}") + anchor
+        source = (f"https://ja.wikipedia.org/w/index.php?oldid={verified['revision']}{anchor}"
+                  if repair else page_url)
         for part in (repair["quotes"] if repair else [text]):
             formatted = format_quote(part, limit)
             if formatted is None:
@@ -206,7 +213,7 @@ def _wikipedia_quote_lines(sentences: Sequence[str], n: int, section: str) -> li
                 notes.append("一部省略")
             lines.append(f"- {heading}（{label}）: {body}（出典: {source} / {' / '.join(notes)}）")
     if sentences and not lines:
-        lines.append(f"- [Wikipediaの{section}で原文を確認](https://ja.wikipedia.org/wiki/{n}{anchor})")
+        lines.append(f"- [Wikipediaの{section}で原文を確認]({page_url})")
     return lines
 
 
@@ -2063,6 +2070,7 @@ def render_number_page(
     wikipedia_other_items: dict[int, list[str]] | None,
     wikipedia_other_items_legacy: dict[int, list[str]] | None,
     wikipedia_pins: dict[int, dict[str, list[str]]] | None = None,
+    wikipedia_list_items: dict[int, dict[str, str]] | None = None,
 ) -> str:
     n = info.n
 
@@ -2278,6 +2286,12 @@ def render_number_page(
         property_pins = (wikipedia_pins or {}).get(n, {}).get("property", [])
         props_pairs = _prioritize_cached_quotes(props_pairs, n, "property", property_pins)
         wikipedia_points.extend(_wikipedia_quote_lines(props_pairs, n, "性質"))
+    elif list_item := (wikipedia_list_items or {}).get(n):
+        # 単独の記事がない数は、リダイレクト先の数の一覧の1行を引用する。
+        anchor = urllib.parse.quote(list_item["section"].replace(" ", "_"))
+        wikipedia_points.extend(_wikipedia_quote_lines(
+            [list_item["text"]], n, "一覧",
+            f"https://ja.wikipedia.org/wiki/{NUMBER_LIST_TITLE}#{anchor}"))
 
     other_points: list[str] = []
 
@@ -2751,6 +2765,7 @@ def main() -> None:
     wikipedia_properties_legacy: dict[int, list[str]] | None = None
     wikipedia_other_items: dict[int, list[str]] | None = None
     wikipedia_other_items_legacy: dict[int, list[str]] | None = None
+    wikipedia_list_items: dict[int, dict[str, str]] | None = None
 
     pins_path = ROOT / "tools" / "wikipedia_ja_pins_v1.json"
     wikipedia_pins = _load_wikipedia_pins_config(pins_path)
@@ -2783,6 +2798,17 @@ def main() -> None:
         except Exception as e:  # noqa: BLE001
             print(f"[warn] Wikipedia other section fetch skipped: {e}")
 
+        try:
+            print("[phase] Wikipedia number list", flush=True)
+            wikipedia_list_items = load_or_build_wikipedia_number_list_items(
+                cache_path=ROOT / "tools" / "_cache" / "wikipedia_ja_number_list_v1.json",
+                numbers=numbers_to_generate,
+                refresh=args.refresh_wikipedia_sections,
+                offline=args.offline,
+            )
+        except Exception as e:  # noqa: BLE001
+            print(f"[warn] Wikipedia number list fetch skipped: {e}")
+
     # Generate pages
     with ProgressBar(len(numbers_to_generate), "number pages") as progress:
         for completed, n in enumerate(numbers_to_generate, start=1):
@@ -2798,6 +2824,7 @@ def main() -> None:
                     wikipedia_other_items,
                     wikipedia_other_items_legacy,
                     wikipedia_pins,
+                    wikipedia_list_items,
                 ),
             )
             progress.update(completed, detail=f"{n:03d}.md")

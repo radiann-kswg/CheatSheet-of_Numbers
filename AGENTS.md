@@ -184,6 +184,7 @@ Wikidata Query Service / Action API から以下を自動追記（ネットワ�
 - `--wikipedia-sections` で『性質』『その他』から短い引用を抽出。
   - キャッシュ更新: `--refresh-wikipedia-sections` / オフライン生成: `--offline`
   - キャッシュ: `tools/_cache/wikipedia_ja_properties_v1.json` ほか
+  - 単独の記事がない数（1021 など。「1000」の記事の一覧節へのリダイレクト）は、冒頭文がないときに限り、一覧の1行を『性質（要約）』へ引用する。キャッシュ: `tools/_cache/wikipedia_ja_number_list_v1.json`（一度取得したら `--refresh-wikipedia-sections` まで再取得しない）
 - 採用制御（ハードコード回避）:
   - 固有名詞のピン留め: `tools/wikipedia_ja_pins_v1.json`（本文内の部分一致）
   - 重要度閾値の上書き: `tools/wikipedia_ja_importance_overrides_v1.json`
