@@ -188,6 +188,8 @@ Wikidata Query Service / Action API から以下を自動追記（ネットワ�
   - 固有名詞のピン留め: `tools/wikipedia_ja_pins_v1.json`（本文内の部分一致）
   - 重要度閾値の上書き: `tools/wikipedia_ja_importance_overrides_v1.json`
   - 同ファイルの `issue_weights` は対象の数字・節・話題に一致した引用候補への加点。Issue 本文から設定する際は、同じ番号の作品名なども使って誤一致を確かめる。
+    - 数字を限定した規則（加点30）に一致する文は、本文に数字を書いていなくても候補に残る。`numbers` を省いた規則は過去の Issue の傾向として全数字に効く加点（15）で、話題名のない文（4×4=16点）が既定の閾値30を超える一方、個別の加点よりは低い。
+    - 引用キャッシュには選定済みの文しか残らないため、新しい規則で別の文を採るには該当番号を `--refresh-wikipedia-sections --only …` で取得し直す。取得し直すと原文照合済みの引用（`wikipedia_ja_verified_quotes_v1.json`）が外れることがあるので、差分を確認する。
 
 ### 追加・更新時の最低限手順
 

@@ -1,9 +1,22 @@
 {
   "meta": {
     "version": 1,
-    "note": "thresholds は番号・節別の採用閾値。issue_weights は指定した数字と節で正規表現に一致する候補への加点（1〜100）。複数一致では最大値を使う。英字の大小は区別しない。"
+    "note": "thresholds は番号・節別の採用閾値。issue_weights は指定した数字と節で正規表現に一致する候補への加点（1〜100）。numbers を省いた規則は全ての数字に効く。複数一致では最大値を使う。英字の大小は区別しない。Issue 個別の加点は30、Issue の傾向による全数字の加点は15とし、話題名のない文（知名度4×独自性4=16点）が既定の閾値30を超え、個別の加点よりは低くなるようにした。"
   },
   "issue_weights": [
+    {"issue": [1, 2, 6, 7, 9, 10], "kind": "property", "bonus": 15, "pattern": "循環節|循環小数|巡回数|回文|フィボナッチ|擬素数|トーシェント|双子素数|楕円曲線|連分数|近似値"},
+    {"issue": [3, 11, 14, 16], "kind": "other", "bonus": 15, "pattern": "波長|スペクトル|輝線|吸収線|ライマン|バルマー|レーザー|同位体|核種|半減期|原子核|静止エネルギー|電子ボルト|[kM]eV|黒体放射|NGC|メシエ|星雲|星団"},
+    {"issue": [8, 13], "kind": "other", "bonus": 15, "pattern": "集積回路|(?<![A-Za-z])IC(?![A-Za-z])|SRAM|EEPROM|CPU|マイクロプロセッサ|トランジスタ|\\d+ビット"},
+    {"issue": [2, 6, 7, 9, 10], "kind": "other", "bonus": 15, "pattern": "循環節|循環小数|回文|フィボナッチ|擬素数|楕円曲線|近似値"},
+    {"issue": 1, "numbers": [7, 162], "kind": "property", "bonus": 30, "pattern": "(?:4|四)(?:つ|個)の平方数の和"},
+    {"issue": 1, "numbers": [323], "kind": "property", "bonus": 30, "pattern": "双子素数の積"},
+    {"issue": 2, "numbers": [7], "kind": "property", "bonus": 30, "pattern": "(?=.*(?:22|二十二))(?=.*(?:円周率|π))(?=.*近似)"},
+    {"issue": 3, "numbers": [247], "kind": "other", "bonus": 30, "pattern": "NGC\\s*247"},
+    {"issue": 5, "numbers": [616, 666], "kind": "other", "bonus": 30, "pattern": "獣の数"},
+    {"issue": 5, "numbers": [400], "kind": "other", "bonus": 30, "pattern": "(?=.*グレゴリオ暦)(?=.*(?:うるう年|閏年))"},
+    {"issue": 5, "numbers": [81], "kind": "other", "bonus": 30, "pattern": "姓名判断"},
+    {"issue": 9, "numbers": [17, 19, 59, 61, 179, 181, 821, 823, 1019, 1021], "kind": "property", "bonus": 30, "pattern": "(?=.*双子素数)(?=.*(?:循環節|この仲間|該当|このような))|巡回数|循環節が\\s*n\\s*[−-]\\s*1"},
+    {"issue": 10, "numbers": [23, 27, 37, 851], "kind": "property", "bonus": 30, "pattern": "\\{999\\}|37\\s*=\\s*999|楕円曲線|循環節が\\s*n\\s*[−-]\\s*1|循環節の長さ(?:は|が)?\\s*(?:3|22|66)(?!\\d)"},
     {"issue": 6, "numbers": [717], "kind": "property", "bonus": 30, "pattern": "(?=.*回文)(?=.*(?:二進|2進|二つの素数|素因数|半素数))|1011001101"},
     {"issue": 7, "numbers": [8, 144], "kind": "property", "bonus": 30, "pattern": "(?=.*フィボナッチ)(?=.*(?:完全冪|完全べき|平方数|立方数))"},
     {"issue": 7, "numbers": [89, 109, 112, 1123, 1124], "kind": "property", "bonus": 30, "pattern": "(?=.*フィボナッチ)(?=.*(?:逆数|母関数|級数|交代和|sum|総和))|0\\.\\s*0112359"},
