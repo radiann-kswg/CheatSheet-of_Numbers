@@ -126,7 +126,9 @@ def _filter_candidates_relevant_to_number(
         if not s2:
             continue
         # Always keep pinned candidates, even if they don't contain number tokens.
-        if pins and any(p in s2 for p in pins):
+        # 数字を限定した Issue の加点規則に一致する文も、その数字の記事の話題として残す。
+        if (pins and any(p in s2 for p in pins)) or any(
+                pattern.search(s2) for pattern, _ in _issue_quote_rules().get((n, kind), ())):
             out.append(s2)
             continue
         # Ignore leading ordinal/parenthetical markers like "(603) ...".
@@ -480,7 +482,8 @@ def _issue_quote_rules() -> dict[tuple[int, str], list[tuple[re.Pattern[str], in
         if not 1 <= bonus <= 100:
             raise ValueError(f"Issue #{rule['issue']} の引用加点は1〜100で指定してください")
         pattern = re.compile(rule["pattern"], re.IGNORECASE)
-        for n in rule["numbers"]:
+        # numbers を省いた規則は、Issue 全体の傾向として全ての数字に効く。
+        for n in rule.get("numbers", [None]):
             rules.setdefault((n, rule["kind"]), []).append((pattern, bonus))
     return rules
 
@@ -489,8 +492,9 @@ def issue_quote_bonus(n: int | None, kind: str, text: str) -> int:
     """この数字・節の話題に一致したルールのうち最大の加点を返す。"""
     if n is None:
         return 0
-    rules = _issue_quote_rules().get((n, kind), ())
-    return max((bonus for pattern, bonus in rules if pattern.search(text)), default=0)
+    rules = _issue_quote_rules()
+    candidates = [*rules.get((n, kind), ()), *rules.get((None, kind), ())]
+    return max((bonus for pattern, bonus in candidates if pattern.search(text)), default=0)
 
 
 def _load_pins_config(pins_path: Path) -> dict[int, dict[str, list[str]]]:
@@ -1474,7 +1478,8 @@ def _candidate_sort_key(
         score, length_key = _heuristic_property_score(text), len(text)
     else:
         score, length_key = _heuristic_other_score(text), -len(text)
-    if n is None or (n, kind) not in _issue_quote_rules():
+    rules = _issue_quote_rules()
+    if n is None or ((n, kind) not in rules and (None, kind) not in rules):
         return False, score, length_key
 
     # 取得件数の上限で明示的なピンが加点候補に押し出されるのを防ぐ。

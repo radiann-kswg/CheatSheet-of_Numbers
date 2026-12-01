@@ -18,6 +18,7 @@ class IssueLoreTests(unittest.TestCase):
             "11": {159, 282, 392, 496, 497},
             "13": {112, 113, 281, 562, 563, 707, 1125},
             "14": {510, 511, 938, 939, 940},
+            "16": {102, 103, 121, 122, 949, 950, 972, 973, 1025, 1026},
         }
         for issue, numbers in expected.items():
             with self.subTest(issue=issue):
@@ -39,6 +40,8 @@ class IssueLoreTests(unittest.TestCase):
             (707, "13", ("実効値", r"1/\sqrt{2}", "-3.0103")),
             (562, "13", ("最小公倍数", "168", "5.62°", "**562**")),
             (940, "14", ("2022 CODATA", r"9.40 \times 10^{2}", "**940**")),
+            (1026, "16", ("ライマンβ線", "1025.7222", "**1026**")),
+            (950, "16", ("ライマンδ線", r"9.50 \times 10^{2}", "**950**")),
         ]
         for number, issue, terms in cases:
             with self.subTest(number=number):

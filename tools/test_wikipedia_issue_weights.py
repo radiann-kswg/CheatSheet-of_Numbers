@@ -38,10 +38,36 @@ class WikipediaIssueWeightTests(unittest.TestCase):
             (555, "other", "仮面ライダー555。", False),
             (555, "property", "NE555", False),
             (554, "other", "NE555", False),
+            (666, "other", "ヨハネ黙示録には666が獣の数字として記されている。", True),
+            (666, "other", "ジャケットにヨハネ黙示録の一文がある。", False),
+            (27, "property", "各位の和が27になるハーシャッド数の最小は999。", False),
+            (37, "property", r"\frac{1}{37} = \frac{27}{999}", True),
         ]
         for number, kind, text, matches in cases:
             with self.subTest(number=number, text=text):
-                self.assertEqual(wiki.issue_quote_bonus(number, kind, text) > 0, matches)
+                self.assertEqual(wiki.issue_quote_bonus(number, kind, text) >= 30, matches)
+
+    def test_issue_trends_lift_science_and_number_theory_on_every_page(self):
+        # 傾向の加点は話題名のない文を閾値30の上へ押し上げ、Issue 個別の加点よりは低い。
+        cases = [
+            (500, "other", "水素のライマンα線の波長は約121.6 nm。", 15),
+            (5, "other", "4ビットCPU。", 15),
+            (500, "other", "ビートルズのアルバム。", 0),
+            (500, "property", "1/500 の循環節。", 15),
+            (555, "other", "NE555は集積回路。", 30),
+        ]
+        for number, kind, text, bonus in cases:
+            with self.subTest(number=number, text=text):
+                self.assertEqual(wiki.issue_quote_bonus(number, kind, text), bonus)
+        self.assertGreaterEqual(4 * 4 + 15, wiki._IMPORTANCE_THRESHOLD)
+
+    def test_issue_topics_survive_the_number_relevance_filter(self):
+        # 記事中の文は数字を書かないことが多い。数字を限定した規則に一致すれば残す。
+        reptend = "循環節が n − 1 である巡回数を作る15番目の素数である。"
+        self.assertEqual(wiki._filter_candidates_relevant_to_number([reptend], 179, kind="property"), [reptend])
+        self.assertEqual(wiki._filter_candidates_relevant_to_number([reptend], 178, kind="property"), [])
+        trend_only = "波長の説明。"
+        self.assertEqual(wiki._filter_candidates_relevant_to_number([trend_only], 500, kind="other"), [])
 
     def test_new_candidates_cross_the_cutoff_and_manual_pins_keep_priority(self):
         show = "555を題名に含むテレビ番組・映画・漫画で長く親しまれている。"
