@@ -42,6 +42,21 @@ class WikipediaIssueWeightTests(unittest.TestCase):
             (666, "other", "ジャケットにヨハネ黙示録の一文がある。", False),
             (27, "property", "各位の和が27になるハーシャッド数の最小は999。", False),
             (37, "property", r"\frac{1}{37} = \frac{27}{999}", True),
+            (629, "other", "酸素分子が大気中につくるγ吸収帯。", True),
+            (629, "other", "629は酸素分子を描いた作品の題名。", False),
+            (630, "other", "酸素分子が大気中につくるγ吸収帯。", False),
+            (398, "other", "水は約4 °Cで密度が最大になる。", True),
+            (392, "other", "392リットルのコンテナを積む。", False),
+            (1105, "property", "2番目のカーマイケル数である。", True),
+            (1105, "other", "2番目のカーマイケル数である。", False),
+            (771, "property", "正771角形は目盛りのない定規とコンパスだけで作図できる。", True),
+            (771, "property", "正771角形の内角の和。", False),
+            (260, "property", "フランクリンが作った魔方陣の行の和である。", True),
+            (260, "other", "フランクリンの伝記は260頁。", False),
+            (82, "other", "陽子数82は原子核の魔法数である。", True),
+            (82, "other", "チームの魔法数といわれる背番号。", False),
+            (436, "property", "4つの平方数の和11通りで表せる。", True),
+            (436, "property", "436は平方数である。", False),
         ]
         for number, kind, text, matches in cases:
             with self.subTest(number=number, text=text):

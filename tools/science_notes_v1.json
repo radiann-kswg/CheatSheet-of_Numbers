@@ -43,9 +43,58 @@
     "m32": ["NASA・アンドロメダ銀河の伴銀河","https://science.nasa.gov/asset/hubble/survey-of-andromedas-satellite-galaxies/"],
     "c62": ["NASA・Caldwell 62","https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-62/"],
     "m76": ["NASA・Messier 76","https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-76/"],
-    "brucia": ["ハイデルベルク大学天文学センター","https://t3ext.zah.uni-heidelberg.de/institutes/astronomisches-rechen-institut/about-the-ari/minor-planets"]
+    "brucia": ["ハイデルベルク大学天文学センター","https://t3ext.zah.uni-heidelberg.de/institutes/astronomisches-rechen-institut/about-the-ari/minor-planets"],
+    "o2bands": ["Atmospheric Chemistry and Physics 21（2021）§3.1","https://acp.copernicus.org/articles/21/14927/2021/"],
+    "o2a": ["Remote Sensing 11（2019）§1・図1","https://www.mdpi.com/2072-4292/11/22/2702"],
+    "o2astronomy": ["ESPRESSOの地球大気吸収補正（2022年）","https://doi.org/10.1051/0004-6361/202243629"],
+    "o2infrared": ["Bertaux ほか、1.27 µm酸素吸収帯（2020年）","https://amt.copernicus.org/articles/13/3329/2020/"],
+    "o2shortinfrared": ["JQSRT・酸素の1.06 µm帯の分光測定","https://www.sciencedirect.com/science/article/pii/S0022285226000688"],
+    "tanaka": ["Tanaka ほか、Metrologia 38（2001年）","https://doi.org/10.1088/0026-1394/38/4/3"],
+    "nist_water": ["NISTIR 7383・水の密度計算","https://www.nist.gov/system/files/documents/2017/05/09/NISTIR_7383_2013-04-24_2015-01-14.pdf#page=14"],
+    "usgs_water": ["USGS・水の密度","https://www.usgs.gov/water-science-school/science/water-density?qt-science_center_objects=0"],
+    "usgs_lake": ["USGS・淡水湖の熱成層","https://pubs.usgs.gov/of/2004/1087/report.pdf#page=19"],
+    "litre1901": ["BIPM・1901年の第3回国際度量衡総会決議1","https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-1"],
+    "litre1964": ["BIPM・1964年の第12回国際度量衡総会決議6","https://www.bipm.org/en/committees/cg/cgpm/12-1964/resolution-6"],
+    "jlab_calcium": ["Jefferson Lab・カルシウム48と鉛208の核子数","https://www.jlab.org/scientists-measure-calcium-nucleis-thin-skin"],
+    "ci_lead": ["CIAAW・鉛の同位体質量表","https://ciaaw.org/lead.htm"],
+    "ornl_tin": ["Oak Ridge National Laboratory・スズ132の研究","https://www.ornl.gov/news/new-doubly-magic-research-reveals-role-nuclear-shell/"],
+    "nuclear_shell": ["The Nuclear Shell Model towards the Drip Lines（2022年）§2・図3・4","https://doi.org/10.3390/physics4020035"],
+    "ni48": ["Blank ほか・ニッケル48の観測（2000年）","https://doi.org/10.1103/PhysRevLett.84.1116"],
+    "ni78": ["Taniuchi ほか・ニッケル78の殻閉鎖と形状（2019年）","https://doi.org/10.1038/s41586-019-1155-x"],
+    "nd946": ["Optics Letters 19（1994年）pp. 192–194・946 nmの高調波","https://doi.org/10.1364/OL.19.000192"],
+    "nd1123": ["LAYERTEC・Ndレーザーの発振線と高調波","https://www.layertec.de/en/coatings/common-laser-types/weak-Nd-laser-coatings/"]
   },
   "entries": {
+    "0": [
+      {"issue": 8, "category": "ic_part_numbers", "text": "TIのSN74LS00・SN74HC00の機能番号00は、2入力NANDゲート4回路を指す。先頭の [74](074.md) が商用区分、LSとHCは異なるロジックファミリー。", "sources": ["ti_logic", "ti_ls00", "ti_hc00"]}
+    ],
+    "2": [
+      {"issue": 26, "category": "nuclear_shell", "text": "魔法数2が陽子数と中性子数の両方に現れる最小の例は [ヘリウム4](004.md)。", "sources": ["nuclear_shell"]}
+    ],
+    "4": [
+      {"issue": 21, "category": "water_properties", "text": "純水の密度が最大になる温度は標準大気圧で約4 °C。1901年の国際度量衡総会は、標準大気圧で最大密度にある純水1 kgの体積としてリットルを定義した。この定義は1964年に廃止された。[推奨式の値3.983035 °C](../3xx/398.md) は約4 °Cにあたる。", "sources": ["litre1901", "litre1964", "nist_water"]},
+      {"issue": 26, "category": "nuclear_shell", "text": "ヘリウム4は陽子2個と中性子2個を持つ安定な二重魔法核。陽子数と中性子数が同じ例には [酸素16](016.md)、[カルシウム40](040.md) もある。", "sources": ["nuclear_shell"]}
+    ],
+    "5": [
+      {"issue": 8, "category": "ic_part_numbers", "text": "TIの固定出力レギュレータでは、末尾の05が出力電圧の絶対値を示す。LM7805は+5 V、LM7905は−5 V。符号は [78](078.md) 系列と [79](079.md) 系列の違いで分かる。", "sources": ["ti78", "ti79"]}
+    ],
+    "8": [
+      {"issue": 26, "category": "nuclear_shell", "text": "魔法数8が陽子数と中性子数の両方に現れる例は [酸素16](016.md)。", "sources": ["nuclear_shell"]},
+      {"issue": 8, "category": "ic_part_numbers", "text": "TIのSN74HC08では末尾の08が2入力ANDゲート4回路の機能番号。2入力NANDゲート4回路は末尾 [00](000.md) で区別する。", "sources": ["ti_hc08", "ti_hc00"]}
+    ],
+    "12": [
+      {"issue": 8, "category": "ic_part_numbers", "text": "TIの固定出力レギュレータでは、末尾の12が出力電圧の絶対値を示す。LM7812は+12 V、LM7912は−12 V。符号は [78](078.md) 系列と [79](079.md) 系列の違いで分かる。", "sources": ["ti78", "ti79"]}
+    ],
+    "15": [
+      {"issue": 8, "category": "ic_part_numbers", "text": "TIの固定出力レギュレータでは、末尾の15が出力電圧の絶対値を示す。LM7815は+15 V、LM7915は−15 V。符号は [78](078.md) 系列と [79](079.md) 系列の違いで分かる。", "sources": ["ti78", "ti79"]}
+    ],
+    "16": [
+      {"issue": 26, "category": "nuclear_shell", "text": "酸素16は陽子8個と中性子8個を持つ安定な二重魔法核。[ヘリウム4](004.md)、[カルシウム40](040.md) と同様、両方の殻が同じ個数で閉じている。", "sources": ["nuclear_shell"]}
+    ],
+    "20": [
+      {"issue": 26, "category": "nuclear_shell", "text": "魔法数20は [カルシウム40](040.md) の陽子と中性子の個数で、[カルシウム48](048.md) では陽子の個数である。", "sources": ["nuclear_shell", "jlab_calcium"]},
+      {"issue": 8, "category": "ic_part_numbers", "text": "MicrochipのAT27C020で、末尾020は容量2 Mibit（256 KiB）を表す。同じ [27](027.md) 系列のAT27C256Rは256 Kibitなので、容量の単位は末尾の数字だけからは決まらない。", "sources": ["mc020", "mc27"]}
+    ],
     "24": [
       {"issue": 8, "category": "ic_part_numbers", "text": "Microchipの24LC256はI²Cを使うシリアルEEPROMで、256は記憶容量256 Kibit（32 KiB）に対応する。同容量でSPIを使う製品に[25LC256](025.md)がある。", "sources": ["mc24", "mc25"]}
     ],
@@ -56,53 +105,159 @@
       {"issue": 8, "category": "ic_part_numbers", "text": "MicrochipのAT27C256Rは一度だけ書き込めるOTP EPROMで、256 Kibit（32 KiB）を記憶する。同じ27系列のAT27C020では、020が表す容量は2 Mibit（256 KiB）になる。", "sources": ["mc27", "mc020"]}
     ],
     "28": [
-      {"issue": 8, "category": "ic_part_numbers", "text": "MicrochipのAT28C256は、電気的に消去・書き換えができるパラレルEEPROM。容量は[AT27C256R](027.md)と同じ256 Kibit（32 KiB）で、1回に8ビットを並列に読み出す。", "sources": ["mc28", "mc27"]}
+      {"issue": 8, "category": "ic_part_numbers", "text": "MicrochipのAT28C256は、電気的に消去・書き換えができるパラレルEEPROM。容量は[AT27C256R](027.md)と同じ256 Kibit（32 KiB）で、1回に8ビットを並列に読み出す。", "sources": ["mc28", "mc27"]},
+      {"issue": 26, "category": "nuclear_shell", "text": "魔法数28は [ニッケル56](056.md) の陽子と中性子の個数。[質量数48](048.md) の二重魔法核では、カルシウムの中性子数とニッケルの陽子数になる。", "sources": ["nuclear_shell", "jlab_calcium", "ni48"]}
+    ],
+    "31": [
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ31（M31）はアンドロメダ銀河。NGC側では [224](../2xx/224.md) に当たる。伴銀河の一つは [M32](032.md)。", "sources": ["openngc", "m32"]}
+    ],
+    "32": [
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ32（M32）は、NGC側では [221](../2xx/221.md)。アンドロメダ銀河 [M31](031.md) の伴銀河である。", "sources": ["openngc", "m32"]}
+    ],
+    "33": [
+      {"issue": 8, "category": "ic_part_numbers", "text": "STのL78L33AB・L78L33ACの33は、固定出力+3.3 Vを指す。[78](078.md) 系列の正電圧レギュレータで、整数の33 Vという読み方にはならない。", "sources": ["st78"]},
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ33（M33）は、NGC側では [598](../5xx/598.md) に当たる。", "sources": ["openngc"]}
+    ],
+    "34": [
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ34（M34）は、NGC側では [1039](../1xxx/1039.md) に当たる。", "sources": ["openngc"]}
+    ],
+    "38": [
+      {"issue": 5, "category": "pregnancy_duration", "text": "標準的な予定日の数え方では受精から約38週（[266日](../2xx/266.md)）。最終月経の初日からは約 [40週](040.md) を数える。", "sources": ["acog"]}
+    ],
+    "40": [
+      {"issue": 26, "category": "nuclear_shell", "text": "カルシウム40は陽子20個と中性子20個を持つ安定な二重魔法核。同じ元素の [カルシウム48](048.md) は中性子数28でも殻が閉じる。", "sources": ["nuclear_shell", "jlab_calcium"]},
+      {"issue": 5, "category": "pregnancy_duration", "text": "28日周期を仮定すると、最終月経の初日から出産予定日まで約40週（[280日](../2xx/280.md)）。起算日を受精日に移すと約 [38週](038.md) になる。", "sources": ["acog"]}
+    ],
+    "46": [
+      {"issue": 8, "category": "ic_part_numbers", "text": "Microchipの93LC46は、型番末尾の46が1 Kibitを表すMicrowire EEPROM。[93](093.md) のページで隣り合う容量コードを比較できる。", "sources": ["mc93small"]}
+    ],
+    "48": [
+      {"issue": 26, "category": "nuclear_shell", "text": "質量数48の二重魔法核には、陽子20個・中性子28個のカルシウム48と、陽子28個・中性子20個のニッケル48がある。二つの核種で陽子数と中性子数が入れ替わっている。", "sources": ["jlab_calcium", "ni48"]}
+    ],
+    "50": [
+      {"issue": 26, "category": "nuclear_shell", "text": "魔法数50は [スズ132](../1xx/132.md) では陽子の個数、[ニッケル78](078.md) では中性子の個数である。", "sources": ["ornl_tin", "ni78"]}
+    ],
+    "54": [
+      {"issue": 8, "category": "ic_part_numbers", "text": "TIの54系列は軍用区分の型番。例えばSN54LS00には、商用の [SN74LS00](074.md) と同じ2入力NANDゲートが4回路入る。", "sources": ["ti_logic", "ti_ls00"]}
+    ],
+    "56": [
+      {"issue": 26, "category": "nuclear_shell", "text": "ニッケル56は陽子28個と中性子28個を持つ放射性の二重魔法核。同じ元素の [ニッケル78](078.md) は陽子数を保ったまま中性子50個で殻が閉じる。", "sources": ["nuclear_shell", "ni78"]},
+      {"issue": 8, "category": "ic_part_numbers", "text": "Microchipの93LC56は、型番末尾の56が2 Kibitを表すMicrowire EEPROM。[93](093.md) のページで隣り合う容量コードを比較できる。", "sources": ["mc93small"]}
     ],
     "62": [
       {"issue": 8, "category": "ic_part_numbers", "text": "Cypressの非同期SRAM「CY62256N」の注文コードでは、62がMoBL SRAM系列、256が容量256 Kibit（32 KiB）を表す。CY62128EV30では区切りが変わり、621が系列、2が容量1 Mibit、8がデータ幅8ビット。131,072語×8ビットで128 KiBになる。", "sources": ["cy62256", "cy62128"]},
       {"issue": 8, "category": "ic_part_numbers", "text": "Alliance MemoryではAS6Cの後の6264・62256がデバイス番号。AS6C6264は8,192語×8ビットで64 Kibit（8 KiB）、AS6C62256は32,768語×8ビットで256 Kibit（32 KiB）。両方の注文型番にある「-55PCN」は、アクセス時間55 ns、幅600 milの28ピンPDIP、商用温度範囲0～70 °C、鉛フリーを順に示す。1番・26番ピンは前者では無接続（NC）・チップ選択端子CE2、後者ではアドレス端子A14・A13に割り当てられる。", "sources": ["as6264", "as62256"]},
       {"issue": 8, "category": "ic_part_numbers", "text": "日立にも8 KiBのHM6264と32 KiBのHM62256がある。同社のHM6208は65,536語×4ビット（32 KiB）、ISSIのIS62WV1288BLLは131,072語×8ビット（128 KiB）で、62に続く数字の読み方は各製品の資料で確かめられる。", "sources": ["hitachi_sram", "issi1288"]}
     ],
+    "64": [
+      {"issue": 8, "category": "ic_part_numbers", "text": "WinbondのW25Q64JVは64 Mibit（8 MiB）のSPI NORフラッシュ。64は容量を表し、[25](025.md) は系列名の一部である。", "sources": ["winbond25"]}
+    ],
+    "66": [
+      {"issue": 8, "category": "ic_part_numbers", "text": "Microchipの93LC66は、型番末尾の66が4 Kibitを表すMicrowire EEPROM。[93](093.md) のページで隣り合う容量コードを比較できる。", "sources": ["mc93small"]}
+    ],
     "74": [
-      {"issue": 8, "category": "ic_part_numbers", "text": "TIのロジックICでは接頭の74が商用区分（54は軍用区分）、続くLS・HCがロジックファミリー、末尾が機能番号を示す。SN74LS00とSN74HC00の00は2入力NANDゲート4回路、SN74HC08の08は2入力ANDゲート4回路を指す。", "sources": ["ti_logic", "ti_ls00", "ti_hc00", "ti_hc08"]}
+      {"issue": 8, "category": "ic_part_numbers", "text": "TIのロジックICでは接頭の74が商用区分（54は軍用区分）、続くLS・HCがロジックファミリー、末尾が機能番号を示す。SN74LS00とSN74HC00の00は2入力NANDゲート4回路、SN74HC08の08は2入力ANDゲート4回路を指す。", "sources": ["ti_logic", "ti_ls00", "ti_hc00", "ti_hc08"]},
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ74（M74）は、NGC側では [628](../6xx/628.md) に当たる。", "sources": ["openngc"]}
+    ],
+    "76": [
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "小あれい状星雲のメシエ76（M76）には、[NGC 650](../6xx/650.md) と [NGC 651](../6xx/651.md) の二つのNGC番号が付いている。", "sources": ["openngc", "m76"]},
+      {"issue": 8, "category": "ic_part_numbers", "text": "Microchipの93LC76は、型番末尾の76が8 Kibitを表すMicrowire EEPROM。[93](093.md) のページで隣り合う容量コードを比較できる。", "sources": ["mc93large"]}
+    ],
+    "77": [
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ77（M77）は、NGC側では [1068](../1xxx/1068.md) に当たる。", "sources": ["openngc"]}
     ],
     "78": [
-      {"issue": 8, "category": "ic_part_numbers", "text": "TIの固定出力レギュレータLM7805・LM7812・LM7815では、78に続く05・12・15が正の出力電圧（+5・+12・+15 V）に対応する。STの小電流品L78L33AB・L78L33ACでは33が+3.3 Vを表す。", "sources": ["ti78", "st78"]}
+      {"issue": 8, "category": "ic_part_numbers", "text": "TIの固定出力レギュレータLM7805・LM7812・LM7815では、78に続く05・12・15が正の出力電圧（+5・+12・+15 V）に対応する。STの小電流品L78L33AB・L78L33ACでは33が+3.3 Vを表す。", "sources": ["ti78", "st78"]},
+      {"issue": 26, "category": "nuclear_shell", "text": "ニッケル78は陽子28個・中性子50個で、非常に中性子に富む二重魔法核。低いエネルギーでは閉殻に由来する特徴が現れ、励起状態には変形した形状を示唆する兆候も見つかっている。", "sources": ["ni78", "nuclear_shell"]}
     ],
     "79": [
       {"issue": 8, "category": "ic_part_numbers", "text": "TIのLM7905・LM7912・LM7915は、負の電圧を出す固定出力レギュレータ。末尾の05・12・15は出力電圧の絶対値を表し、出力は順に−5・−12・−15 Vになる。正電圧の対応例は[78のページ](078.md)で比較できる。", "sources": ["ti79"]}
     ],
+    "82": [
+      {"issue": 26, "category": "nuclear_shell", "text": "82は陽子・中性子のどちらでも原子核の殻が閉じる魔法数の一つ。[鉛208](../2xx/208.md) の陽子が82個、[スズ132](../1xx/132.md) の中性子が82個で、同じ数が異なる種類の核子を数えている。", "sources": ["jlab_calcium", "ornl_tin"]}
+    ],
+    "86": [
+      {"issue": 8, "category": "ic_part_numbers", "text": "Microchipの93LC86は、型番末尾の86が16 Kibitを表すMicrowire EEPROM。[93](093.md) のページで隣り合う容量コードを比較できる。", "sources": ["mc93large"]}
+    ],
     "93": [
       {"issue": 8, "category": "ic_part_numbers", "text": "MicrochipのMicrowire EEPROMでは、93LC46・93LC56・93LC66・93LC76・93LC86の末尾2桁が容量コードで、順に1・2・4・8・16 Kibitを表す。1 Kibitの93LC46Aは128語×8ビット、93LC46Bは64語×16ビット、93LC46CはORG端子でこの2通りを選べる。", "sources": ["mc93small", "mc93large", "mc93org"]}
     ],
+    "100": [
+      {"issue": 26, "category": "nuclear_shell", "text": "スズ100は陽子50個と中性子50個からなる。両方とも従来の魔法数なので二重閉殻の候補とされ、[スズ132](../1xx/132.md) と比べると中性子数が32個少ない。", "sources": ["nuclear_shell", "ornl_tin"]}
+    ],
+    "103": [
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ103（M103）は、NGC側では [581](../5xx/581.md) に当たる。", "sources": ["openngc"]}
+    ],
+    "106": [
+      {"issue": 20, "category": "absorption_band", "text": "酸素分子の近赤外吸収帯の一つは約 $1.06\\,\\mathrm{\\mu m}$ で、その個々の吸収線の強度や広がりが測定されている。[1.27 µm帯](127.md) と合わせて、[629 nmのγ帯](../6xx/629.md) より長い波長に現れる酸素の吸収例である。", "sources": ["o2shortinfrared", "o2a"]}
+    ],
+    "110": [
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ110（M110）はアンドロメダ銀河の伴銀河で、NGC側では [205](../2xx/205.md) に当たる。", "sources": ["openngc", "m32"]}
+    ],
+    "126": [
+      {"issue": 26, "category": "nuclear_shell", "text": "126は [鉛208](../2xx/208.md) の中性子数。陽子数82とともに殻が閉じるため、鉛208は二重魔法核になる。", "sources": ["jlab_calcium", "nuclear_shell"]}
+    ],
+    "127": [
+      {"issue": 20, "category": "absorption_band", "text": "地球大気の酸素分子は近赤外でも約 $1.27\\,\\mathrm{\\mu m}$ に吸収帯を持つ。励起先は $a^1\\Delta_g$ で、[A帯](../7xx/762.md) の励起先 $b^1\\Sigma_g^+$ とは異なる。酸素の吸収を基準に温室効果気体の濃度を推定する分光観測にも使われる。", "sources": ["o2a", "o2infrared"]}
+    ],
+    "128": [
+      {"issue": 8, "category": "ic_part_numbers", "text": "CypressのCY62128EV30は131,072語×8ビットで128 KiB。注文コード表での区切りは「621｜2｜8」で、[62](../0xx/062.md) の同社別SRAM型番とは区切りや容量の表し方が異なる。", "sources": ["cy62128"]}
+    ],
+    "132": [
+      {"issue": 26, "category": "nuclear_shell", "text": "スズ132（$^{132}\\mathrm{Sn}$）は陽子 [50](../0xx/050.md) 個と中性子 [82](../0xx/082.md) 個を持つ二重魔法核。殻が二重に閉じていても放射性で、安定な [鉛208](../2xx/208.md) とは崩壊の有無が異なる。", "sources": ["ornl_tin", "nuclear_shell"]}
+    ],
     "205": [
-      {"category": "messier", "text": "NGC 205 のメシエ番号は M110。", "sources": ["openngc"]}
+      {"issue": 3, "category": "messier", "text": "NGC 205 のメシエ番号は M110。", "sources": ["openngc"]}
+    ],
+    "208": [
+      {"issue": 26, "category": "nuclear_shell", "text": "安定核種の鉛208（$^{208}\\mathrm{Pb}$）は、陽子 [82](../0xx/082.md) 個と中性子 [126](../1xx/126.md) 個の和が208になる。両方の個数で原子核の殻が閉じる二重魔法核である。208は核子の個数であり、CIAAWの同位体質量は $207.976652(8)\\,\\mathrm{Da}$。同じ82が中性子数に現れる例は [スズ132](../1xx/132.md)。", "sources": ["jlab_calcium", "ci_lead", "nuclear_shell"]}
     ],
     "221": [
-      {"category": "messier", "text": "NGC 221 はメシエ32（M32）で、アンドロメダ銀河の伴銀河。", "sources": ["openngc", "m32"]},
-      {"category": "isotope", "text": "フランシウム221（Fr-221）の半減期は約4.8分。ネプツニウム系列（4n+1系列）に属する。", "sources": ["nubase", "neptunium"]}
+      {"issue": 3, "category": "messier", "text": "NGC 221 はメシエ32（M32）で、アンドロメダ銀河の伴銀河。", "sources": ["openngc", "m32"]},
+      {"issue": 3, "category": "isotope", "text": "フランシウム221（Fr-221）の半減期は約4.8分。ネプツニウム系列（4n+1系列）に属する。", "sources": ["nubase", "neptunium"]}
     ],
     "224": [
-      {"category": "messier", "text": "NGC 224 のメシエ番号は M31。", "sources": ["openngc"]}
+      {"issue": 3, "category": "messier", "text": "NGC 224 のメシエ番号は M31。", "sources": ["openngc"]}
+    ],
+    "237": [
+      {"issue": 3, "category": "wavelength", "text": "Nd:YAGレーザーの [946 nm](../9xx/946.md) 発振線の第4高調波は約237 nmの紫外光。公称基本波長から計算すると946÷4＝236.5 nm。", "sources": ["nd946"]}
     ],
     "247": [
-      {"category": "ngc", "text": "NGC 247 は星がまばらな領域の見た目から「針の穴銀河」（Needle’s Eye Galaxy）とも呼ばれる。", "sources": ["c62"]},
-      {"category": "isotope", "text": "キュリウム247（Cm-247）の半減期は約1560万年で、キュリウムの既知の同位体で最も長い。", "sources": ["ciaaw"]},
-      {"category": "isotope", "text": "バークリウム247（Bk-247）の半減期は約1380年。バークリウムで半減期が測定されている同位体のうち最も長い。", "sources": ["ciaaw"]}
+      {"issue": 3, "category": "ngc", "text": "NGC 247 は星がまばらな領域の見た目から「針の穴銀河」（Needle’s Eye Galaxy）とも呼ばれる。", "sources": ["c62"]},
+      {"issue": 3, "category": "isotope", "text": "キュリウム247（Cm-247）の半減期は約1560万年で、キュリウムの既知の同位体で最も長い。", "sources": ["ciaaw"]},
+      {"issue": 3, "category": "isotope", "text": "バークリウム247（Bk-247）の半減期は約1380年。バークリウムで半減期が測定されている同位体のうち最も長い。", "sources": ["ciaaw"]}
+    ],
+    "256": [
+      {"issue": 8, "category": "ic_part_numbers", "text": "Microchipの24LC256（I²C）・25LC256（SPI）・AT27C256R（OTP EPROM）・AT28C256（パラレルEEPROM）はいずれも256 Kibit（32 KiB）。末尾が同じでも、接続方法や書き換えの仕組みは製品ごとに異なる。", "sources": ["mc24", "mc25", "mc27", "mc28"]}
     ],
     "266": [
-      {"category": "isotope", "text": "マイトネリウム266（Mt-266）は、1982年にドイツのGSIで初めて観測された原子番号109の元素の同位体。", "sources": ["gsi"]},
-      {"category": "wavelength", "text": "Nd:YAGレーザーの基本波（1064 nm）の第4高調波は波長266 nmの深紫外光。", "sources": ["laser"]},
-      {"category": "pregnancy_duration", "text": "出産予定日は受精日から約266日（38週）が目安。28日周期を仮定し、最終月経の初日を起点にすると約280日（40週）となる。", "sources": ["acog"]}
+      {"issue": 3, "category": "isotope", "text": "マイトネリウム266（Mt-266）は、1982年にドイツのGSIで初めて観測された原子番号109の元素の同位体。", "sources": ["gsi"]},
+      {"issue": 3, "category": "wavelength", "text": "Nd:YAGレーザーの基本波（1064 nm）の第4高調波は波長266 nmの深紫外光。", "sources": ["laser"]},
+      {"issue": 5, "category": "pregnancy_duration", "text": "出産予定日は受精日から約266日（38週）が目安。28日周期を仮定し、最終月経の初日を起点にすると約280日（40週）となる。", "sources": ["acog"]}
+    ],
+    "280": [
+      {"issue": 5, "category": "pregnancy_duration", "text": "最終月経の初日を基準とする出産予定日までの目安280日は40週。受精日を基準にすると約 [266日](266.md) が目安になる。", "sources": ["acog"]}
     ],
     "323": [
-      {"category": "minor_planet", "text": "マックス・ヴォルフによる1891年のブルチア発見は、写真観測による最初の小惑星発見だった。", "sources": ["brucia"]}
+      {"issue": 3, "category": "minor_planet", "text": "マックス・ヴォルフによる1891年のブルチア発見は、写真観測による最初の小惑星発見だった。", "sources": ["brucia"]}
     ],
     "355": [
-      {"category": "wavelength", "text": "Nd:YAGレーザーの基本波（1064 nm）の第3高調波は紫外光で、波長は $1064/3 \\approx 354.7$ nm。公称値は355 nm。", "sources": ["laser"]}
+      {"issue": 3, "category": "wavelength", "text": "Nd:YAGレーザーの基本波（1064 nm）の第3高調波は紫外光で、波長は $1064/3 \\approx 354.7$ nm。公称値は355 nm。", "sources": ["laser"]}
+    ],
+    "391": [
+      {"issue": 21, "category": "water_properties", "text": "水の最大密度の温度 [3.983035 °C](398.md) を華氏に換算すると39.169463 °F。小数点を除いた先頭3桁は391で、有効数字3桁に丸めると [39.2 °F](392.md) になる。", "sources": ["nist_water", "usgs_water"]}
+    ],
+    "392": [
+      {"issue": 21, "category": "water_properties", "text": "水の最大密度の温度は華氏で約39.2 °F。[3.983035 °C](398.md) を $t_{\\mathrm{F}}=9t_{\\mathrm{C}}/5+32$ で換算した39.169463 °Fを有効数字3桁に丸めた値である。", "sources": ["nist_water", "usgs_water"]}
+    ],
+    "398": [
+      {"issue": 21, "category": "water_properties", "text": "標準大気圧101,325 Paで、標準平均海水（SMOW）に相当する同位体組成の脱気した純水は、Tanaka ほかの推奨式で3.983035 °Cのとき最大密度となる。有効数字3桁で3.98 °C。0 °Cに近い液体の水は約 [4 °C](../0xx/004.md) の水より密度が低く、氷の下により温かい水が残り得る理由の一つである。同じ温度は約 [39.2 °F](392.md)、[277 K](../2xx/277.md)。", "sources": ["tanaka", "nist_water", "usgs_lake"]}
+    ],
+    "473": [
+      {"issue": 3, "category": "wavelength", "text": "Nd:YAGレーザーの [946 nm](../9xx/946.md) 発振線を周波数2倍にすると、波長473 nmの青色光になる。", "sources": ["nd946"]}
     ],
     "532": [
-      {"category": "wavelength", "text": "Nd:YAGレーザーの基本波（1064 nm）の第2高調波は波長532 nmの緑色光。", "sources": ["laser"]}
+      {"issue": 3, "category": "wavelength", "text": "Nd:YAGレーザーの基本波（1064 nm）の第2高調波は波長532 nmの緑色光。", "sources": ["laser"]}
     ],
     "555": [
       {"issue": 8, "category": "ic_part_numbers", "text": "タイマIC「NE555」の設計者Hans Camenzindは、Signetics社が使っていた500番台の中から、マーケティング責任者Art Furyが555を選んだと回想している。NE555はタイマを1回路備え、[NE556](556.md)は2回路を備える。", "sources": ["camenzind", "ti555", "ti556"]}
@@ -110,20 +265,38 @@
     "556": [
       {"issue": 8, "category": "ic_part_numbers", "text": "NE556は独立に使えるタイマ2回路を一つのパッケージに収めたIC。単体の[NE555](555.md)から型番が一つ進むと、内蔵するタイマは二つになる。", "sources": ["ti555", "ti556"]}
     ],
+    "561": [
+      {"issue": 3, "category": "wavelength", "text": "Nd:YAGの [約1123 nm](../1xxx/1123.md) の発振線の第2高調波は、メーカーの光学部品ガイドで約561 nmと案内されている。", "sources": ["nd1123"]}
+    ],
+    "580": [
+      {"issue": 20, "category": "absorption_band", "text": "酸素分子のδ吸収帯は代表波長が約 $5.80\\times10^2$ nm。$b^1\\Sigma_g^+$ の振動準位3に至り、[γ帯](../6xx/629.md) より短波長にある。酸素分子同士の衝突が作る吸収も近い波長に重なる。", "sources": ["o2bands"]}
+    ],
     "581": [
-      {"category": "messier", "text": "NGC 581 のメシエ番号は M103。", "sources": ["openngc"]}
+      {"issue": 3, "category": "messier", "text": "NGC 581 のメシエ番号は M103。", "sources": ["openngc"]}
     ],
     "598": [
-      {"category": "messier", "text": "NGC 598 のメシエ番号は M33。", "sources": ["openngc"]}
+      {"issue": 3, "category": "messier", "text": "NGC 598 のメシエ番号は M33。", "sources": ["openngc"]}
     ],
     "628": [
-      {"category": "messier", "text": "NGC 628 のメシエ番号は M74。", "sources": ["openngc"]}
+      {"issue": 3, "category": "messier", "text": "NGC 628 のメシエ番号は M74。", "sources": ["openngc"]}
+    ],
+    "629": [
+      {"issue": 20, "category": "absorption_band", "text": "酸素分子 $\\mathrm{O}_2$ の地球大気γ吸収帯は代表波長が約629 nm。基底の $X^3\\Sigma_g^-$ の振動準位 $v''=0$ から、励起状態 $b^1\\Sigma_g^+$ の $v'=2$ への遷移に対応する。回転準位ごとの多数の線からなる帯で、地上からの天体分光にも現れる。同じ系列は [A帯](../7xx/762.md)、[B帯](688.md)、[δ帯](../5xx/580.md)。", "sources": ["o2bands", "o2astronomy"]}
     ],
     "650": [
-      {"category": "messier", "text": "NGC 650 は小あれい状星雲 M76 に付された二つの番号（NGC 650・651）の一つ。", "sources": ["openngc", "m76"]}
+      {"issue": 3, "category": "messier", "text": "NGC 650 は小あれい状星雲 M76 に付された二つの番号（NGC 650・651）の一つ。", "sources": ["openngc", "m76"]}
     ],
     "651": [
-      {"category": "messier", "text": "NGC 651 は小あれい状星雲 M76 に付された二つの番号（NGC 650・651）の一つ。", "sources": ["openngc", "m76"]}
+      {"issue": 3, "category": "messier", "text": "NGC 651 は小あれい状星雲 M76 に付された二つの番号（NGC 650・651）の一つ。", "sources": ["openngc", "m76"]}
+    ],
+    "688": [
+      {"issue": 20, "category": "absorption_band", "text": "酸素分子のB吸収帯は代表波長が約688 nm。基底の振動準位0から $b^1\\Sigma_g^+$ の振動準位1に至る。波長は [A帯の762 nm](../7xx/762.md) と [γ帯の629 nm](629.md) の間にある。", "sources": ["o2bands", "o2a"]}
+    ],
+    "762": [
+      {"issue": 20, "category": "absorption_band", "text": "酸素分子のA吸収帯は代表波長が約762 nm。$b^1\\Sigma_g^+$ の振動準位 $v'=0$ に至る帯で、同じ電子遷移の [B帯](../6xx/688.md)、[γ帯](../6xx/629.md)、[δ帯](../5xx/580.md) では上側の振動準位と光子エネルギーが増して波長が短くなる。", "sources": ["o2a", "o2bands"]}
+    ],
+    "804": [
+      {"issue": 8, "category": "ic_part_numbers", "text": "TIのADC0804-Nは1チャネルの8ビットA/D変換器で、変換値は並列出力される。[ADC0834-N](834.md) の末尾4は4チャネルを示すため、末尾の数字は系列ごとに読む必要がある。", "sources": ["ti0804", "ti083x"]}
     ],
     "831": [
       {"issue": 8, "category": "ic_part_numbers", "text": "TIのADC0831-Nは、差動入力1チャネルの電圧を8ビットの数値に変換してシリアル出力するA/D変換器。0831の末尾の1は、二つの入力端子を一組として測る1チャネルに対応する。", "sources": ["ti083x"]}
@@ -137,14 +310,20 @@
     "838": [
       {"issue": 8, "category": "ic_part_numbers", "text": "TIのシリアルA/D変換器ADC0838-Nでは、末尾の8が切り替えられるアナログ入力8チャネルに対応する。変換の分解能は系列共通の8ビットで、[4チャネル品](834.md)でも変わらない。", "sources": ["ti083x"]}
     ],
+    "946": [
+      {"issue": 3, "category": "wavelength", "text": "Nd:YAGレーザーは [1064 nm](../1xxx/1064.md) と別の遷移で946 nmでも発振する。946 nmからは第2高調波の [473 nm](../4xx/473.md) と第4高調波の [約237 nm](../2xx/237.md) が得られる。", "sources": ["nd946"]}
+    ],
     "1039": [
-      {"category": "messier", "text": "NGC 1039 のメシエ番号は M34。", "sources": ["openngc"]}
+      {"issue": 3, "category": "messier", "text": "NGC 1039 のメシエ番号は M34。", "sources": ["openngc"]}
     ],
     "1064": [
-      {"category": "wavelength", "text": "Nd:YAGレーザーの代表的な基本波は波長1064 nmの近赤外光。", "sources": ["laser"]}
+      {"issue": 3, "category": "wavelength", "text": "Nd:YAGレーザーの代表的な基本波は波長1064 nmの近赤外光。", "sources": ["laser"]}
     ],
     "1068": [
-      {"category": "messier", "text": "NGC 1068 のメシエ番号は M77。", "sources": ["openngc"]}
+      {"issue": 3, "category": "messier", "text": "NGC 1068 のメシエ番号は M77。", "sources": ["openngc"]}
+    ],
+    "1123": [
+      {"issue": 3, "category": "wavelength", "text": "Nd:YAGには [1064 nm](1064.md) のほかに約1123 nmの弱い発振線があり、近くの [561 nm](../5xx/561.md) の光に周波数変換できる。", "sources": ["nd1123"]}
     ]
   }
 }

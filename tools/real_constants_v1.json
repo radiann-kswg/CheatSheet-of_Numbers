@@ -368,6 +368,280 @@
         "NIST Basic Atomic Spectroscopic Data、H I 1215.66824 Å": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2_a.htm#1215.66824",
         "NIST Basic Atomic Spectroscopic Data、H I 1215.67364 Å": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2_a.htm#1215.67364"
       }
+    },
+    {
+      "issue": 21,
+      "name": "水が最大密度になる温度（K）",
+      "symbol": "t + 273.15",
+      "decimal": "277.133035",
+      "description": "標準大気圧101,325 Paで、標準平均海水（SMOW）と同じ同位体組成の脱気した純水の密度は、Tanaka ほかの推奨式で [3.983035 °C](../3xx/398.md) のとき最大になる。ケルビンでは273.15を足して277.133035 Kとなる。",
+      "sources": {
+        "Tanaka ほか、Metrologia 38（2001年）": "https://doi.org/10.1088/0026-1394/38/4/3",
+        "NISTIR 7383・水の密度計算": "https://www.nist.gov/system/files/documents/2017/05/09/NISTIR_7383_2013-04-24_2015-01-14.pdf#page=14"
+      }
+    },
+    {
+      "issue": 21,
+      "name": "純水の最大密度（kg/m³）",
+      "symbol": "ρmax",
+      "decimal": "999.974950",
+      "description": "標準大気圧101,325 Paで、標準平均海水（SMOW）と同じ同位体組成の、脱気した純水の推奨式の最大密度。温度は約 [4 °C](../0xx/004.md)。先頭3桁の999と、3桁への四捨五入で繰り上がる100は別の数字列になる。",
+      "sources": {
+        "Tanaka ほか、Metrologia 38（2001年）": "https://doi.org/10.1088/0026-1394/38/4/3",
+        "NISTIR 7383・水の密度計算": "https://www.nist.gov/system/files/documents/2017/05/09/NISTIR_7383_2013-04-24_2015-01-14.pdf#page=14"
+      }
+    },
+    {
+      "issue": 11,
+      "name": "ウィーンの波長表示の変位定数（m K）",
+      "symbol": "λmaxT",
+      "decimal": "0.00289777195518517266",
+      "description": "黒体放射を単位波長あたりで測ったピークでは、波長と絶対温度の積が一定。無次元のピーク [496](../4xx/496.md) の値を $x$ とすると $hc/(k_{\\mathrm B}x)$ からこの定数が得られる。",
+      "sources": {
+        "NIST・2022 CODATA 推奨値一覧「Wien displacement law constants」": "https://physics.nist.gov/cuu/pdf/all.pdf#page=7"
+      }
+    },
+    {
+      "issue": 11,
+      "name": "ウィーンの周波数表示の変位定数（Hz/K）",
+      "symbol": "νmax/T",
+      "decimal": "58789257576.468249466",
+      "description": "黒体放射を単位周波数あたりで測ったピークでは、周波数が絶対温度に比例する。比例定数は無次元のピーク [282](../2xx/282.md) の値を $x$ として $xk_{\\mathrm B}/h$ から求まる。",
+      "sources": {
+        "NIST・2022 CODATA 推奨値一覧「Wien displacement law constants」": "https://physics.nist.gov/cuu/pdf/all.pdf#page=7"
+      }
+    },
+    {
+      "issue": 13,
+      "name": "対称三角波の実効値とピーク値の比",
+      "symbol": "1/√3",
+      "decimal": "0.5773502691896258",
+      "description": "直流成分のない対称三角波では、1周期を通じて振幅を $-A$ から $A$ まで一様に通過する。二乗平均は $A^2/3$ なので実効値は $A/\\sqrt{3}$、ピーク値との比は約0.577。[正弦波](../7xx/707.md) の比は $1/\\sqrt{2}$。",
+      "sources": {
+        "Keithley Model 175-AV マニュアル §2.8.1": "https://download.tek.com/manual/175_AV_901_01C.pdf#page=34"
+      }
+    },
+    {
+      "issue": 13,
+      "name": "1ビット位相制御の公称刻み",
+      "symbol": "360°/2",
+      "decimal": "180.00000",
+      "description": "一周360°を1ビットの2段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "sources": {
+        "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
+      }
+    },
+    {
+      "issue": 13,
+      "name": "2ビット位相制御の公称刻み",
+      "symbol": "360°/4",
+      "decimal": "90.00000",
+      "description": "一周360°を2ビットの4段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "sources": {
+        "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
+      }
+    },
+    {
+      "issue": 13,
+      "name": "3ビット位相制御の公称刻み",
+      "symbol": "360°/8",
+      "decimal": "45.00000",
+      "description": "一周360°を3ビットの8段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "sources": {
+        "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
+      }
+    },
+    {
+      "issue": 13,
+      "name": "4ビット位相制御の公称刻み",
+      "symbol": "360°/16",
+      "decimal": "22.500000000",
+      "description": "一周360°を4ビットの16段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "sources": {
+        "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
+      }
+    },
+    {
+      "issue": 13,
+      "name": "8ビット位相制御の公称刻み",
+      "symbol": "360°/256",
+      "decimal": "1.406250000",
+      "description": "一周360°を8ビットの256段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "sources": {
+        "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
+      }
+    },
+    {
+      "issue": 13,
+      "name": "9ビット位相制御の公称刻み",
+      "symbol": "360°/512",
+      "decimal": "0.703125000",
+      "description": "一周360°を9ビットの512段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "sources": {
+        "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
+      }
+    },
+    {
+      "issue": 13,
+      "name": "10ビット位相制御の公称刻み",
+      "symbol": "360°/1024",
+      "decimal": "0.351562500",
+      "description": "一周360°を10ビットの1024段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "sources": {
+        "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
+      }
+    },
+    {
+      "issue": 13,
+      "name": "11ビット位相制御の公称刻み",
+      "symbol": "360°/2048",
+      "decimal": "0.175781250",
+      "description": "一周360°を11ビットの2048段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "sources": {
+        "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
+      }
+    },
+    {
+      "issue": 13,
+      "name": "12ビット位相制御の公称刻み",
+      "symbol": "360°/4096",
+      "decimal": "0.087890625",
+      "description": "一周360°を12ビットの4096段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "sources": {
+        "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
+      }
+    },
+    {
+      "issue": 14,
+      "name": "ミュー粒子の静止エネルギー（MeV）",
+      "symbol": "mμ c²",
+      "decimal": "105.6583755",
+      "description": "電子と同じレプトンであるミュー粒子の質量に対応する静止エネルギー。2022 CODATA推奨値は $105.6583755(23)$ MeVで、[電子](../5xx/511.md) の約207倍。",
+      "sources": {
+        "NIST・2022 CODATA 推奨値一覧": "https://physics.nist.gov/cuu/pdf/all.pdf"
+      }
+    },
+    {
+      "issue": 14,
+      "name": "タウ粒子の静止エネルギー（MeV）",
+      "symbol": "mτ c²",
+      "decimal": "1776.86",
+      "description": "電子やミュー粒子と同じレプトンであるタウ粒子の静止エネルギー。2022 CODATA推奨値は $1776.86(12)$ MeVで、[ミュー粒子](../1xxx/1057.md) より大きい。",
+      "sources": {
+        "NIST・2022 CODATA 推奨値一覧": "https://physics.nist.gov/cuu/pdf/all.pdf"
+      }
+    },
+    {
+      "issue": 14,
+      "name": "重陽子の静止エネルギー（MeV）",
+      "symbol": "m_d c²",
+      "decimal": "1875.61294500",
+      "description": "重水素の原子核（陽子1個・中性子1個）の静止エネルギーで、2022 CODATA推奨値は $1875.61294500(58)$ MeV。[陽子](../9xx/938.md) と [中性子](../9xx/939.md) の静止エネルギーを足した値との差は、核の結合エネルギーに当たる。",
+      "sources": {
+        "NIST・2022 CODATA 推奨値一覧": "https://physics.nist.gov/cuu/pdf/all.pdf"
+      }
+    },
+    {
+      "issue": 14,
+      "name": "トリトンの静止エネルギー（MeV）",
+      "symbol": "m_t c²",
+      "decimal": "2808.92113668",
+      "description": "三重水素の原子核（陽子1個・中性子2個）の静止エネルギーで、2022 CODATA推奨値は $2808.92113668(88)$ MeV。[ヘリオン](../2xx/281.md) は陽子と中性子の個数が逆になる。",
+      "sources": {
+        "NIST・2022 CODATA 推奨値一覧": "https://physics.nist.gov/cuu/pdf/all.pdf"
+      }
+    },
+    {
+      "issue": 14,
+      "name": "ヘリオンの静止エネルギー（MeV）",
+      "symbol": "m_h c²",
+      "decimal": "2808.39161112",
+      "description": "ヘリウム3の原子核（陽子2個・中性子1個）の静止エネルギーで、2022 CODATA推奨値は $2808.39161112(88)$ MeV。核子が3個という点はトリトンと共通し、有効数字3桁の数字列は両方とも281になる。",
+      "sources": {
+        "NIST・2022 CODATA 推奨値一覧": "https://physics.nist.gov/cuu/pdf/all.pdf"
+      }
+    },
+    {
+      "issue": 14,
+      "name": "アルファ粒子の静止エネルギー（MeV）",
+      "symbol": "mα c²",
+      "decimal": "3727.3794118",
+      "description": "[ヘリウム4](../0xx/004.md) の原子核（陽子2個・中性子2個）の静止エネルギーで、2022 CODATA推奨値は $3727.3794118(12)$ MeV。",
+      "sources": {
+        "NIST・2022 CODATA 推奨値一覧": "https://physics.nist.gov/cuu/pdf/all.pdf"
+      }
+    },
+    {
+      "issue": 14,
+      "name": "中性子と陽子の静止エネルギー差（MeV）",
+      "symbol": "(mₙ−mₚ)c²",
+      "decimal": "1.29333251",
+      "description": "2022 CODATA推奨値で [中性子](../9xx/939.md) の静止エネルギーは [陽子](../9xx/938.md) より $1.29333251(38)$ MeV大きい。先にそれぞれ3桁に丸めた値では、この差をその精度で求められない。",
+      "sources": {
+        "NIST・2022 CODATA 推奨値一覧": "https://physics.nist.gov/cuu/pdf/all.pdf"
+      }
+    },
+    {
+      "issue": 16,
+      "name": "水素のライマンε線の真空波長（Å）",
+      "symbol": "Lε, n=6→1",
+      "decimal": "937.8034",
+      "description": "中性水素の電子が主量子数 $n=6$ から $n=1$ へ移るときのライマンε線。NISTの真空波長は 937.8034 Å で、[δ線](../9xx/950.md) より短く、[系列限界](../9xx/912.md) に近い。",
+      "sources": {
+        "NIST Basic Atomic Spectroscopic Data「Strong Lines of Hydrogen」": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2_a.htm"
+      }
+    },
+    {
+      "issue": 16,
+      "name": "水素のライマンζ線の真空波長（Å）",
+      "symbol": "Lζ, n=7→1",
+      "decimal": "930.7482",
+      "description": "中性水素の電子が主量子数 $n=7$ から $n=1$ へ移るときのライマンζ線。NISTの真空波長は 930.7482 Å で、[δ線](../9xx/950.md) より短く、[系列限界](../9xx/912.md) に近い。",
+      "sources": {
+        "NIST Basic Atomic Spectroscopic Data「Strong Lines of Hydrogen」": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2_a.htm"
+      }
+    },
+    {
+      "issue": 16,
+      "name": "水素のライマンη線の真空波長（Å）",
+      "symbol": "Lη, n=8→1",
+      "decimal": "926.2256",
+      "description": "中性水素の電子が主量子数 $n=8$ から $n=1$ へ移るときのライマンη線。NISTの真空波長は 926.2256 Å で、[δ線](../9xx/950.md) より短く、[系列限界](../9xx/912.md) に近い。",
+      "sources": {
+        "NIST Basic Atomic Spectroscopic Data「Strong Lines of Hydrogen」": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2_a.htm"
+      }
+    },
+    {
+      "issue": 16,
+      "name": "水素のライマン系列の短波長限界（Å）",
+      "symbol": "1/波数",
+      "decimal": "911.7534638",
+      "description": "中性水素の基底状態の電離波数はNISTの表で $109678.7717\\,\\mathrm{cm}^{-1}$。その逆数をÅに換算すると、励起側の主量子数を大きくしたときに [ライマン線](../1xxx/1026.md) が近づく下限の波長になる。",
+      "sources": {
+        "NIST Basic Atomic Spectroscopic Data「Atomic Data for Hydrogen」": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable1.htm"
+      }
+    },
+    {
+      "issue": 11,
+      "name": "黒体放射の対数帯域ピークの波長と温度の積（m K）",
+      "symbol": "λlog T",
+      "decimal": "0.003669702865050074",
+      "description": "同じ周波数比ごとにエネルギーを数えると、ピークの無次元値は [392](../3xx/392.md) の $x=3.920690394\\ldots$。対応する波長と温度の積 $hc/(k_{\\mathrm B}x)$ は、単位波長あたりで最大になる [ウィーンの定数](../2xx/290.md) より大きい。",
+      "sources": {
+        "Romanian Reports in Physics 73（2021年）Art. 906、式 (39) の前後": "https://rrp.nipne.ro/2021/AN73906.pdf#page=8",
+        "NIST・2022 CODATA 推奨値一覧「Wien displacement law constants」": "https://physics.nist.gov/cuu/pdf/all.pdf#page=7"
+      }
+    },
+    {
+      "issue": 11,
+      "name": "黒体放射の対数帯域ピークの周波数と温度の比（Hz/K）",
+      "symbol": "νlog/T",
+      "decimal": "81693932458.4551169798",
+      "description": "同じ周波数比ごとにエネルギーを数えたピークの無次元値 [392](../3xx/392.md) を $x$ とすると、周波数と温度の比は $x k_{\\mathrm B}/h$。単位周波数あたりで最大になる [ウィーンの周波数表示](../5xx/588.md) より高い周波数になる。",
+      "sources": {
+        "Romanian Reports in Physics 73（2021年）Art. 906、式 (39) の前後": "https://rrp.nipne.ro/2021/AN73906.pdf#page=8",
+        "NIST・2022 CODATA 推奨値一覧「Wien displacement law constants」": "https://physics.nist.gov/cuu/pdf/all.pdf#page=7"
+      }
     }
   ]
 }

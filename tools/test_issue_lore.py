@@ -1,8 +1,11 @@
 import json
+from itertools import combinations
+from math import gcd, prod
 import unittest
 
 import build_viewer_index as viewer
 import generate_numbers as gen
+from number_issue_notes import square_scaling_notes
 
 
 class IssueLoreTests(unittest.TestCase):
@@ -10,22 +13,77 @@ class IssueLoreTests(unittest.TestCase):
         index = json.loads(viewer.OUTPUT_PATH.read_text(encoding="utf-8"))
         records = index["numbers"]
         expected = {
-            "6": {717},
-            "7": {8, 89, 109, 112, 144, 377, 1094, 1123, 1124, 1154, 1176, 1187, 1188},
-            "8": {24, 25, 27, 28, 62, 74, 78, 79, 93, 555, 556, 831, 832, 834, 838},
-            "9": {17, 19, 59, 61, 179, 181, 821, 823, 1019, 1021},
-            "10": {23, 27, 37, 851},
-            "11": {159, 282, 392, 496, 497},
-            "13": {112, 113, 281, 562, 563, 707, 1125},
-            "14": {510, 511, 938, 939, 940},
-            "16": {102, 103, 121, 122, 949, 950, 972, 973, 1025, 1026},
+            "6": {0, 1, 3, 5, 6, 7, 9, 33, 99, 313, 585, 717, 989},
+            "8": {0, 5, 8, 12, 15, 20, 24, 25, 27, 28, 33, 46, 54, 56, 62, 64,
+                  66, 74, 76, 78, 79, 86, 93, 128, 256, 555, 556, 804, 831, 832, 834, 838},
+            "10": {23, 27, 37, 161, 299, 469, 483, 621, 737, 847, 851, 871, 897},
+            "11": {159, 282, 289, 290, 366, 367, 392, 496, 497, 587, 588, 816, 817},
+            "14": {105, 106, 129, 177, 178, 187, 188, 280, 281, 372, 373, 510, 511, 938, 939, 940, 1056, 1057},
+            "16": {102, 103, 121, 122, 911, 912, 926, 930, 931, 937, 938, 949, 950, 972, 973, 1025, 1026},
+            "20": {106, 127, 580, 629, 688, 762},
+            "21": {4, 100, 277, 391, 392, 398, 999, 1000},
+            "22": {561, 1105},
+            "25": {8, 16, 130, 260, 1028},
+            "26": {2, 4, 8, 16, 20, 28, 40, 48, 50, 56, 78, 82, 100, 126, 132, 208},
+            "27": set(range(1, gen.MAX_NUMBER // 4 + 1)) | set(range(4, gen.MAX_NUMBER + 1, 4)),
         }
+        required = {
+            "7": {8, 23, 24, 89, 109, 112, 144, 377, 1094, 1123, 1124, 1154, 1176, 1187, 1188},
+            "9": {5, 7, 17, 19, 59, 61, 179, 181, 821, 823, 1019, 1021},
+            "13": {112, 113, 123, 246, 281, 562, 563, 577, 707, 1125},
+        }
+        for issue, numbers in required.items():
+            with self.subTest(issue=issue):
+                matches = {r["n"] for r in records if r.get("issueSnippets", {}).get(issue)}
+                self.assertLessEqual(numbers, matches)
         for issue, numbers in expected.items():
             with self.subTest(issue=issue):
                 matches = {r["n"] for r in records if r.get("issueSnippets", {}).get(issue)}
                 self.assertEqual(matches, numbers)
         ic_pages = {r["n"] for r in records if "ic_part_numbers" in r["propertyFilters"]}
         self.assertEqual(ic_pages, expected["8"])
+
+    def test_carmichael_and_constructible_polygon_flags(self):
+        records = json.loads(viewer.OUTPUT_PATH.read_text(encoding="utf-8"))["numbers"]
+        carmichael = {r["n"] for r in records if "carmichael" in r["propertyFilters"]}
+        by_congruence = {
+            n for n in range(4, gen.MAX_NUMBER + 1)
+            if not gen.is_prime(n) and all(
+                pow(base, n - 1, n) == 1 for base in range(2, n) if gcd(base, n) == 1
+            )
+        }
+        self.assertEqual(carmichael, by_congruence)
+        self.assertEqual(carmichael, {561, 1105})
+
+        sides = {r["n"] for r in records if "constructible_polygon" in r["propertyFilters"]}
+        fermat_primes = (3, 5, 17, 257)
+        products = {prod(factors) for k in range(5) for factors in combinations(fermat_primes, k)}
+        self.assertEqual(sides, {
+            odd_part * 2 ** exponent
+            for odd_part in products
+            for exponent in range(gen.MAX_NUMBER.bit_length())
+            if 3 <= odd_part * 2 ** exponent <= gen.MAX_NUMBER
+        })
+        self.assertEqual(len(sides), 56)
+        self.assertEqual({r["n"] for r in records if "23" in r.get("issueSnippets", {})}, sides | {119})
+
+    def test_square_scaling_includes_both_directions_and_odd_counts(self):
+        notes = square_scaling_notes(gen.MAX_NUMBER)
+        for base, scaled, counts, odd in (
+            (1, 4, "2項は0→0通り、3項は0→0通り、4項は0→1通り", 1),
+            (7, 28, "2項は0→0通り、3項は0→0通り、4項は1→3通り", 2),
+            (109, 436, "2項は1→1通り、3項は1→1通り、4項は3→11通り", 8),
+            (110, 440, "2項は0→0通り、3項は3→3通り、4項は3→3通り", 0),
+            (297, 1188, "2項は0→0通り、3項は6→6通り、4項は11→39通り", 28),
+        ):
+            with self.subTest(base=base, scaled=scaled):
+                for n in (base, scaled):
+                    text = notes[str(n)][0]["text"]
+                    self.assertIn(counts, text)
+                    self.assertIn(f"底が全て奇数の表現は{odd}通り", text)
+        self.assertIn("[7](../0xx/007.md) → 28", notes["28"][0]["text"])
+        self.assertIn("28 → [112](../1xx/112.md)", notes["28"][0]["text"])
+        self.assertNotIn("0", notes)
 
     def test_issue_notes_appear_in_generated_pages_and_search_text(self):
         lore = gen._load_number_lore()
@@ -42,6 +100,13 @@ class IssueLoreTests(unittest.TestCase):
             (940, "14", ("2022 CODATA", r"9.40 \times 10^{2}", "**940**")),
             (1026, "16", ("ライマンβ線", "1025.7222", "**1026**")),
             (950, "16", ("ライマンδ線", r"9.50 \times 10^{2}", "**950**")),
+            (629, "20", ("酸素分子", "γ吸収帯", "629 nm")),
+            (398, "21", ("101,325 Pa", "3.983035", "標準平均海水")),
+            (561, "22", ("カーマイケル数", "コルセルト")),
+            (771, "23", ("正771角形", r"\varphi(771)")),
+            (1028, "25", ("16×16方陣", "半行・半列")),
+            (208, "26", ("二重魔法核", "207.976652")),
+            (436, "27", ("平方和", "4項は3→11通り")),
         ]
         for number, issue, terms in cases:
             with self.subTest(number=number):

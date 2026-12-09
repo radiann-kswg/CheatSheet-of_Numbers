@@ -14,6 +14,15 @@ from pathlib import Path
 import re
 import urllib.parse
 
+from number_issue_notes import (
+    add_fibonacci_notes,
+    add_palindrome_notes,
+    add_reciprocal_notes,
+    add_rotation_notes,
+    add_twin_product_notes,
+    page_link,
+    square_scaling_notes,
+)
 from number_range import MAX_NUMBER, number_folder
 from progress import ProgressBar, ProgressSpinner
 from real_digit_notes import build_real_digit_notes
@@ -1381,6 +1390,19 @@ def _seq_wagstaff_prime() -> set[int]:
 
 
 # 数列名 → (集合を作る関数, 定義の説明文)
+def _seq_carmichael() -> set[int]:
+    hits = set()
+    for n in range(2, _SEQ_LIMIT):
+        factors = prime_factorization(n)
+        if len(factors) > 1 and all(exponent == 1 and (n - 1) % (p - 1) == 0 for p, exponent in factors):
+            hits.add(n)
+    return hits
+
+
+def _seq_constructible_polygon_sides() -> set[int]:
+    return {n for n in range(3, _SEQ_LIMIT) if ((phi := _seq_totient(n)) & (phi - 1)) == 0}
+
+
 _SEQUENCE_SPECS: list[tuple[str, "typing.Callable[[], set[int]]", str]] = [
     ("矩形数", lambda: {i * (i + 1) for i in range(1, 40)},
      "連続する 2 整数の積 $k(k+1)$ で表される数（長方形数）。（OEIS [A002378](https://oeis.org/A002378)）"),
@@ -1502,6 +1524,10 @@ _SEQUENCE_SPECS: list[tuple[str, "typing.Callable[[], set[int]]", str]] = [
      "差が 2 の二つの素数 $p$ と $p+2$ の積で表される数。（OEIS [A037074](https://oeis.org/A037074)）"),
     ("3平方数の和で表せない数", _seq_require_four_squares,
      "平方数（0 を含む）を三つ足しても表せず、四つ必要な正整数。ルジャンドルの三平方定理により $4^a(8b+7)$（$a,b$ は非負整数）の形と一致する。（OEIS [A004215](https://oeis.org/A004215)）"),
+    ("カーマイケル数", _seq_carmichael,
+     "互いに素な任意の整数 $a$ に対して $a^{n-1} \\equiv 1 \\pmod n$ となる合成数 $n$。コルセルトの判定条件では、平方因子がなく、全ての素因数 $p$ の $p-1$ が $n-1$ を割り切る。（OEIS [A002997](https://oeis.org/A002997)）"),
+    ("作図可能な正多角形の辺数", _seq_constructible_polygon_sides,
+     "目盛りのない定規とコンパスで正 $n$ 角形が作図できる辺数 $n\\ge3$。ガウス・ワンツェルの定理により、2の累乗と相異なるフェルマー素数の積で書ける数に限る。（OEIS [A003401](https://oeis.org/A003401)、辺数1・2を除く）"),
 ]
 
 
@@ -1644,6 +1670,9 @@ def _load_wolfram_enrichment() -> dict:
 SCIENCE_FILTER_LABELS = {
     "isotope": "核種（質量数）",
     "wavelength": "レーザー波長",
+    "absorption_band": "分子の吸収帯",
+    "water_properties": "水の物性",
+    "nuclear_shell": "原子核の殻構造",
     "messier": "メシエ天体",
     "pregnancy_duration": "妊娠期間",
     "ic_part_numbers": "IC型番",
@@ -2088,8 +2117,27 @@ def _load_number_math_notes() -> dict[str, list[dict]]:
     notes = json.loads(path.read_text(encoding="utf-8"))["entries"]
     constants_path = ROOT / "tools" / "real_constants_v1.json"
     constants = json.loads(constants_path.read_text(encoding="utf-8"))["constants"]
-    for key, extra in build_real_digit_notes(constants, MAX_NUMBER).items():
-        notes.setdefault(key, []).extend(extra)
+    polygon_notes = {
+        str(n): [{
+            "issue": 23,
+            "title": f"正{n}角形の作図とトーシェント関数",
+            "text": f"この辺数では $\\varphi({n})={_seq_totient(n)}$ が2の累乗になる。"
+                    f"奇数の辺数の一覧と、作図できない119辺との比較は {page_link(771)} を参照。",
+            "sources": {
+                "Wantzel（1837年）§IV、pp. 369–370": "https://www.numdam.org/item/JMPA_1837_1_2__366_0/",
+            },
+        }]
+        for n in sorted(_seq_constructible_polygon_sides() - {771})
+    }
+    for related in (build_real_digit_notes(constants, MAX_NUMBER), polygon_notes, square_scaling_notes(MAX_NUMBER)):
+        for key, extra in related.items():
+            notes.setdefault(key, []).extend(extra)
+    primes = {n for n in range(2, _SEQ_LIMIT) if is_prime(n)}
+    add_twin_product_notes(notes, MAX_NUMBER, primes)
+    add_rotation_notes(notes, MAX_NUMBER)
+    add_palindrome_notes(notes, MAX_NUMBER, prime_factorization)
+    add_reciprocal_notes(notes, MAX_NUMBER, primes, prime_factorization)
+    add_fibonacci_notes(notes, MAX_NUMBER, primes)
     return notes
 
 
@@ -2247,7 +2295,7 @@ def render_number_page(
         category = note["category"]
         links = [f"[{science_sources[key][0]}]({science_sources[key][1]})" for key in note["sources"]]
         detail = f"{note['text']}（{'、'.join(links)}）"
-        topic = "ngc" if category == "messier" else category
+        topic = "ngc" if category == "messier" and note.get("attach_to_ngc", True) else category
         if topic in astronomy_rows:
             science_lines[astronomy_rows[topic]] += " " + detail
         else:

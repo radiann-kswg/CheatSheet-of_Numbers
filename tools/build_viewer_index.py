@@ -131,6 +131,8 @@ PROPERTY_FILTER_DEFS = [
     {"key": "nontotient", "label": "ノントーシェント数"},
     {"key": "twin_prime_product", "label": "双子素数の積"},
     {"key": "requires_four_squares", "label": "3平方数の和で表せない数"},
+    {"key": "carmichael", "label": "カーマイケル数"},
+    {"key": "constructible_polygon", "label": "作図可能な正多角形の辺数"},
 ]
 
 # math_flag_details のフラグ名 → propertyFilters キー
@@ -220,6 +222,8 @@ FLAG_NAME_TO_KEY = {
     "ノントーシェント数": "nontotient",
     "双子素数の積": "twin_prime_product",
     "3平方数の和で表せない数": "requires_four_squares",
+    "カーマイケル数": "carmichael",
+    "作図可能な正多角形の辺数": "constructible_polygon",
 }
 
 _PROP_LABELS = {d["key"]: d["label"] for d in PROPERTY_FILTER_DEFS}
