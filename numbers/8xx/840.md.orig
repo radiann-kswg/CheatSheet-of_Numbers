@@ -1,0 +1,123 @@
+# 840（840）
+
+前: [839](839.md) / 次: [841](841.md)
+
+> 分類: 合成数 / 偶数
+
+## リポジトリ内リンク
+
+- 入口: [index.md](../../index.md)
+
+| -100 | -10 | -1 | +1 | +10 | +100 |
+| --- | --- | --- | --- | --- | --- |
+| [740](../7xx/740.md) | [830](830.md) | [839](839.md) | [841](841.md) | [850](850.md) | [940](../9xx/940.md) |
+
+## 概要
+
+- **フラグ（数学）**: 過剰数 / ハーシャッド数 / 高度合成数 / 疑似完全数 / 超過剰数 / トーシェント数 / ブラジル数
+- **フラグ（科学・技術）**: 小惑星 / NGC天体（銀河）
+- **フラグ（規格・コード）**: ISO 3166-1
+- **フラグ（文化・いわれ）**: 数秘術 / エンジェルナンバー / ヘブライ数字
+- 各フラグの詳しい解説は、ページ内の対応するセクション（『数学的性質』のフラグの解説 / 『科学・技術』 / 『規格・コード』 / 『数秘・占術・文化のいわれ』）を参照してください（解説は各セクション 1 箇所に集約し、重複させません）。
+
+## 数学的性質
+
+- **素因数分解**: $2^{3} \times 3 \times 5 \times 7$
+- **各位の和**: 12
+- **約数の個数**: 32
+- **約数の和**: 2880
+- **真の約数の和**: 2040
+- **オイラーのトーシェント関数** $\varphi(840)$: 192
+- **フラグの解説**（概要のフラグに対応。機械導出・検算済み）:
+  - **過剰数**: 約数の総和が自身の 2 倍を上回る数。$\sigma(840) = 2880 \gt 1680 = 2 \times 840$。
+  - **ハーシャッド数**: 各位の和で割り切れる数。$840 \div 12 = 70$。
+  - **高度合成数**: それ未満のどの自然数よりも約数の個数が多い数。
+  - **疑似完全数**: 真の約数のうちいくつかの和で自身をちょうど表せる数（半完全数）。（OEIS [A005835](https://oeis.org/A005835)） コメント（OEIS の当該数列より和訳・要約、CC BY-SA 4.0）: 過剰数なのに疑似完全数でない数は『不思議数（weird number）』と呼ばれる。
+  - **超過剰数**: $\sigma(n)/n$ がそれ未満のどの数よりも大きい数。（OEIS [A004394](https://oeis.org/A004394)） コメント（OEIS の当該数列より和訳・要約、CC BY-SA 4.0）: 高度合成数と似るが別の数列で、どちらも他方の部分列にはならない。
+  - **トーシェント数**: ある $m$ について $\varphi(m)$ の値として現れうる数。（OEIS [A002202](https://oeis.org/A002202)） コメント（OEIS の当該数列より和訳・要約、CC BY-SA 4.0）: 2 より大きい奇数はこの数列に現れない。
+  - **ブラジル数**: $2 \le b \le n-2$ を満たす基数 $b$ のどれかで、$n$ が2桁以上のゾロ目になる。（OEIS [A125134](https://oeis.org/A125134)）
+
+### この数にまつわる数学
+
+- **平方和の表現数と4倍**　正の整数の平方を使い、順序を区別せず繰り返しを許す。[210](../2xx/210.md) → 840 では2項は0→0通り、3項は2→2通り、4項は14→14通り。4倍側の底が全て奇数の表現は0通り。底の偶奇による違いは[436](../4xx/436.md)を参照。（[平方の剰余と三平方和（Michael Stoll, Introductory Number Theory）](https://mathe2.uni-bayreuth.de/stoll/lecture-notes/IntroductoryNumberTheory.pdf#page=26)）
+- **自己フィボナッチ約数**　最初に $F_k$ が 840 で割り切れる正の添字は 120。$120$ が $840$ を割り切るため、$F_{840}$ も 840 で割り切れる。収録範囲で最大の例は [1176](../1xxx/1176.md)。（[Fulton・Morris「On arithmetical functions related to the Fibonacci numbers」（1969年）](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/16/2/96941/on-arithmetical-functions-related-to-the-fibonacci-numbers)、[Dishong・Renault「The Fibonacci sequence under a modulus」§§1, 3](https://msp.org/involve/2018/11-5/involve-v11-n5-p04-p.pdf)）
+
+## 表記
+
+- **2進**: `1101001000`
+- **8進**: `1510`
+- **16進**: `348`
+- **ローマ数字**: `DCCCXL`
+
+## Wikipedia（要点）
+
+Wikipedia の『性質』『その他』は有用な入口ですが、本文の長文転載は避け、要点のみ要約してリンクします。
+
+### 性質（要約）
+
+- Wikipedia『性質』より（短い引用・整形）: 「$8^{3} + 4^{3} + 0^{3} = 576 = 24^{2}$ $840 = 20 \times σ(20)$ (ただし $σ$ は約数関数) $n = 20$ のときの $n \times σ (n)$ の値とみたとき1つ前は380、次は672。」（出典: https://ja.wikipedia.org/wiki/840#%E6%80%A7%E8%B3%AA / CC BY-SA / 表記を整形）
+- Wikipedia『性質』より（短い引用・整形）: 「$840 = 8^{2} + 10^{2} + 26^{2} = 10^{2} + 16^{2} + 22^{2}$ 3つの平方数の和2通りで表せる167番目の数である。」（出典: https://ja.wikipedia.org/wiki/840#%E6%80%A7%E8%B3%AA / CC BY-SA / 表記を整形）
+- Wikipedia『性質』より（短い引用・整形）: 「$840 = 7 \times 8 \times 15$ $n = 7$ のときの n (n + 1)(2n + 1) の値とみたとき1つ前は546、次は1224。」（出典: https://ja.wikipedia.org/wiki/840#%E6%80%A7%E8%B3%AA / CC BY-SA / 表記を整形）
+- Wikipedia『性質』より（短い引用・整形）: 「$840 = 2^{3} \times 3 \times 5 \times 7$ 4つの異なる素因数の積で $p ^{3} \times q \times r \times s$ の形で表せる最小の数である。」（出典: https://ja.wikipedia.org/wiki/840#%E6%80%A7%E8%B3%AA / CC BY-SA / 表記を整形）
+- Wikipedia『性質』より（短い引用・整形）: 「$840 = 31^{2} - 121$ $n = 31$ のときの $n^{2} - 11^{2}$ の値とみたとき1つ前は779、次は903。」（出典: https://ja.wikipedia.org/wiki/840#%E6%80%A7%E8%B3%AA / CC BY-SA / 表記を整形）
+- Wikipedia『性質』より（短い引用・整形）: 「$n = 840$ のとき n と n − 1 および n と n + 1 を並べた数が素数になる19番目の数である。」（出典: https://ja.wikipedia.org/wiki/840#%E6%80%A7%E8%B3%AA / CC BY-SA / 表記を整形）
+
+### その他（要約）
+
+- Wikipedia『その他』より（短い引用）: 「トランス・ワールド航空840便ハイジャック事件は、1969年におきたハイジャック事件。」（出典: https://ja.wikipedia.org/wiki/840#%E3%81%9D%E3%81%AE%E4%BB%96 / CC BY-SA）
+- Wikipedia『その他』より（短い引用）: 「エリック・サティが作曲したヴェクサシオンでは840回の繰り返しがある。」（出典: https://ja.wikipedia.org/wiki/840#%E3%81%9D%E3%81%AE%E4%BB%96 / CC BY-SA）
+- Wikipedia『その他』より（短い引用）: 「840フォワードは、いすゞ・フォワード3代目の愛称。」（出典: https://ja.wikipedia.org/wiki/840#%E3%81%9D%E3%81%AE%E4%BB%96 / CC BY-SA）
+- Wikipedia『その他』より（短い引用）: 「840iは、ドイツのBMWの8シリーズの一車種。」（出典: https://ja.wikipedia.org/wiki/840#%E3%81%9D%E3%81%AE%E4%BB%96 / CC BY-SA）
+- Wikipedia『その他』より（短い引用）: 「ISO 3166-1（JIS X 0304）国名コードの840は、アメリカ合衆国。」（出典: https://ja.wikipedia.org/wiki/840#%E3%81%9D%E3%81%AE%E4%BB%96 / CC BY-SA）
+- Wikipedia『その他』より（短い引用）: 「開発コード840（ハ・シ・レ）による。」（出典: https://ja.wikipedia.org/wiki/840#%E3%81%9D%E3%81%AE%E4%BB%96 / CC BY-SA）
+- Wikipedia『その他』より（短い引用）: 「語呂合わせで840を使用する。」（出典: https://ja.wikipedia.org/wiki/840#%E3%81%9D%E3%81%AE%E4%BB%96 / CC BY-SA）
+
+### Wikidata（CC0）
+
+- Wikidata: https://www.wikidata.org/wiki/Q828726
+
+## 科学・技術（例）
+
+- **小惑星**: 小惑星番号 840 の小惑星は、1916年に発見された、「840 Zenobia」（一次情報: [JPL Small-Body Database](https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=840)。名称・発見年データ: Wolfram Knowledgebase）
+- **天文（NGC）**: NGC 840 はくじら座にある銀河に分類される天体です（[NGC天体一覧](https://en.wikipedia.org/wiki/List_of_NGC_objects_(1%E2%80%931000))参照。分類・星座データ: Wolfram Knowledgebase）
+
+## 規格・コード（技術運用の例）
+
+### ISO 3166-1 numeric（国・地域の3桁コード）
+- ISO 3166-1 の数値コードとして、この数字が割り当てられている場合があります（一次情報は Wikidata へ）。
+- アメリカ合衆国（https://www.wikidata.org/wiki/Q30）
+### 7400シリーズ（汎用ロジックICのロジック番号として）
+- 7400シリーズのロジック番号は 2桁（00/04/74 など）や代表的な3桁（245/374 など）が中心です。
+- `840` が直接のロジック番号として一般的かはシリーズ/メーカーに依存するため、まず一覧で該当有無を確認してください。
+- 一覧（一次情報への入口）: https://en.wikipedia.org/wiki/List_of_7400-series_integrated_circuits
+
+## 文化・言語（例）
+
+- **日本語（漢数字）**: 八百四十
+- **日本語（大字）**: 捌佰肆拾
+- **日本語（読み）**: はっぴゃくよんじゅう
+- **英語**: eight hundred forty
+- **西暦**: [840年](https://ja.wikipedia.org/wiki/840%E5%B9%B4)（ユリウス暦）の出来事は Wikipedia 参照
+
+## 数秘・占術・文化のいわれ
+
+このセクションは、数秘術・占い・語呂合わせなど**科学的根拠のない文化的な『いわれ』**を、百科事典的な要約として収録するものです（効果や真偽を主張するものではありません）。断定を避け、一次情報へのリンクを付します。
+
+### 数秘術・エンジェルナンバー（機械導出）
+
+- **数秘術（現代数秘/カバラ式の還元値）**: 8 + 4 + 0 = 12 → 1 + 2 = 3 — 還元値 **3** の象意は「創造・表現・楽観」とされる（[数秘術](https://ja.wikipedia.org/wiki/%E6%95%B0%E7%A7%98%E8%A1%93)参照）
+- **エンジェルナンバー**: 「840」は桁の 8（豊かさ・循環）・4（安定・基盤）・0（無限の可能性・始まり） を組み合わせて読むとされる（一般的な解釈の要約。[Angel numbers](https://en.wikipedia.org/wiki/Angel_numbers)参照）
+- **ヘブライ数字（ゲマトリア数価）**: 840 は תת״מ と表記される（[Hebrew numerals](https://en.wikipedia.org/wiki/Hebrew_numerals)参照）
+
+## 参考
+
+- Wikipedia（日本語）: https://ja.wikipedia.org/wiki/840
+- Wikipedia（英語）: https://en.wikipedia.org/wiki/840
+- OEIS 検索: https://oeis.org/search?q=840&language=english
+- 数列の一覧（OEIS, CC BY-SA 4.0）: 各フラグに付した A 番号から個別の数列ページへ辿れます。
+
+## 出典・ライセンス
+
+- 本ページは CC BY-SA 4.0 のリポジトリ内コンテンツです。
+- Wikipedia のテキストは CC BY-SA（表示-継承）で提供されています。Wikipedia 本文を引用/転載する場合は、出典URL・ライセンス・変更有無を明記してください。
+- Wikidata の構造化データは CC0 です（本ページの一部データに利用）。

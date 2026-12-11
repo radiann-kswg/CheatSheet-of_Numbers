@@ -57,6 +57,16 @@ class WikipediaIssueWeightTests(unittest.TestCase):
             (82, "other", "チームの魔法数といわれる背番号。", False),
             (436, "property", "4つの平方数の和11通りで表せる。", True),
             (436, "property", "436は平方数である。", False),
+            (777, "property", "6進法で表すと3333となり、同じ数字が並ぶ。", True),
+            (777, "property", "777は3の倍数である。", False),
+            (993, "property", "ブラジル数である。", True),
+            (993, "other", "ブラジル数である。", False),
+            (232, "property", "立方体を11回の平面で切断したときの最大の分割数である。", True),
+            (232, "property", "円を21本の直線で切ったときにできる最大の領域数。", True),
+            (175, "property", "空間を10枚の平面で分割したときの領域の数。", True),
+            (175, "property", "ケーキの値段が175円。", False),
+            (176, "other", "ケーキ数である。", False),
+            (191, "property", "191は回文素数である。", False),
         ]
         for number, kind, text, matches in cases:
             with self.subTest(number=number, text=text):
