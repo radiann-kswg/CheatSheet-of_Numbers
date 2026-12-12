@@ -15,6 +15,13 @@ class WikipediaQuotePageTests(unittest.TestCase):
         self.assertIn("短い引用・整形", lines[-1])
         self.assertNotIn("oldid=", lines[-1])
 
+    def test_repunit_bit_width_is_not_an_exponent(self):
+        damaged = "255 = 2 8 − 1 8ビットの2進数で表すと 11111111 とレピュニットになる。"
+        line, = gen._wikipedia_quote_lines([damaged], 255, "性質")
+        self.assertIn("$255=2^8-1$。8ビット", line)
+        self.assertIn("$11111111_2$", line)
+        self.assertIn("oldid=106089773", line)
+
     def test_all_verified_excerpts_have_usable_text_and_unique_cache_keys(self):
         for n, source in gen._verified_wikipedia_quotes().items():
             self.assertGreater(source["revision"], 0)
