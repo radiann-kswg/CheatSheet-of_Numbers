@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "checked": "2026-11-23",
-    "notes": "各項の日本語は事実に基づく独自記述。核種の半減期は Wolfram Knowledgebase と評価値を照合。NGC とメシエ番号の対応は Mattia Verga / OpenNGC（CC BY-SA 4.0）の NGC 1〜1188 を抽出し、重複番号 NGC 651 を照合したもの。",
+    "notes": "各項の日本語は事実に基づく独自記述。核種の半減期は Wolfram Knowledgebase と評価値を照合。NGC とメシエ番号の対応は Mattia Verga / OpenNGC（CC BY-SA 4.0）の NGC 1〜1999 を抽出し、重複番号 NGC 651 を照合したもの。NGC 1189〜1999 の対応は2026-12-17に確認。",
     "openngc_license": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "sources": {
@@ -68,6 +68,9 @@
     "0": [
       {"issue": 8, "category": "ic_part_numbers", "text": "TIのSN74LS00・SN74HC00の機能番号00は、2入力NANDゲート4回路を指す。先頭の [74](074.md) が商用区分、LSとHCは異なるロジックファミリー。", "sources": ["ti_logic", "ti_ls00", "ti_hc00"]}
     ],
+    "1": [
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ1（M1）は、NGC側では [1952](../19xx/1952.md) に当たる。", "sources": ["openngc"]}
+    ],
     "2": [
       {"issue": 26, "category": "nuclear_shell", "text": "魔法数2が陽子数と中性子数の両方に現れる最小の例は [ヘリウム4](004.md)。", "sources": ["nuclear_shell"]}
     ],
@@ -121,12 +124,22 @@
     "34": [
       {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ34（M34）は、NGC側では [1039](../10xx/1039.md) に当たる。", "sources": ["openngc"]}
     ],
+    "36": [
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ36（M36）は、NGC側では [1960](../19xx/1960.md) に当たる。", "sources": ["openngc"]}
+    ],
     "38": [
-      {"issue": 5, "category": "pregnancy_duration", "text": "標準的な予定日の数え方では受精から約38週（[266日](../2xx/266.md)）。最終月経の初日からは約 [40週](040.md) を数える。", "sources": ["acog"]}
+      {"issue": 5, "category": "pregnancy_duration", "text": "標準的な予定日の数え方では受精から約38週（[266日](../2xx/266.md)）。最終月経の初日からは約 [40週](040.md) を数える。", "sources": ["acog"]},
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ38（M38）は、NGC側では [1912](../19xx/1912.md) に当たる。", "sources": ["openngc"]}
     ],
     "40": [
       {"issue": 26, "category": "nuclear_shell", "text": "カルシウム40は陽子20個と中性子20個を持つ安定な二重魔法核。同じ元素の [カルシウム48](048.md) は中性子数28でも殻が閉じる。", "sources": ["nuclear_shell", "jlab_calcium"]},
       {"issue": 5, "category": "pregnancy_duration", "text": "28日周期を仮定すると、最終月経の初日から出産予定日まで約40週（[280日](../2xx/280.md)）。起算日を受精日に移すと約 [38週](038.md) になる。", "sources": ["acog"]}
+    ],
+    "42": [
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ42（M42）は、NGC側では [1976](../19xx/1976.md) に当たる。", "sources": ["openngc"]}
+    ],
+    "43": [
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ43（M43）は、NGC側では [1982](../19xx/1982.md) に当たる。", "sources": ["openngc"]}
     ],
     "46": [
       {"issue": 8, "category": "ic_part_numbers", "text": "Microchipの93LC46は、型番末尾の46が1 Kibitを表すMicrowire EEPROM。[93](093.md) のページで隣り合う容量コードを比較できる。", "sources": ["mc93small"]}
@@ -171,7 +184,8 @@
       {"issue": 26, "category": "nuclear_shell", "text": "ニッケル78は陽子28個・中性子50個で、非常に中性子に富む二重魔法核。低いエネルギーでは閉殻に由来する特徴が現れ、励起状態には変形した形状を示唆する兆候も見つかっている。", "sources": ["ni78", "nuclear_shell"]}
     ],
     "79": [
-      {"issue": 8, "category": "ic_part_numbers", "text": "TIのLM7905・LM7912・LM7915は、負の電圧を出す固定出力レギュレータ。末尾の05・12・15は出力電圧の絶対値を表し、出力は順に−5・−12・−15 Vになる。正電圧の対応例は[78のページ](078.md)で比較できる。", "sources": ["ti79"]}
+      {"issue": 8, "category": "ic_part_numbers", "text": "TIのLM7905・LM7912・LM7915は、負の電圧を出す固定出力レギュレータ。末尾の05・12・15は出力電圧の絶対値を表し、出力は順に−5・−12・−15 Vになる。正電圧の対応例は[78のページ](078.md)で比較できる。", "sources": ["ti79"]},
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ79（M79）は、NGC側では [1904](../19xx/1904.md) に当たる。", "sources": ["openngc"]}
     ],
     "82": [
       {"issue": 26, "category": "nuclear_shell", "text": "82は陽子・中性子のどちらでも原子核の殻が閉じる魔法数の一つ。[鉛208](../2xx/208.md) の陽子が82個、[スズ132](../1xx/132.md) の中性子が82個で、同じ数が異なる種類の核子を数えている。", "sources": ["jlab_calcium", "ornl_tin"]}
@@ -324,6 +338,24 @@
     ],
     "1123": [
       {"issue": 3, "category": "wavelength", "text": "Nd:YAGには [1064 nm](../10xx/1064.md) のほかに約1123 nmの弱い発振線があり、近くの [561 nm](../5xx/561.md) の光に周波数変換できる。", "sources": ["nd1123"]}
+    ],
+    "1904": [
+      {"issue": 3, "category": "messier", "text": "NGC 1904 のメシエ番号は [M79](../0xx/079.md)。", "sources": ["openngc"]}
+    ],
+    "1912": [
+      {"issue": 3, "category": "messier", "text": "NGC 1912 のメシエ番号は [M38](../0xx/038.md)。", "sources": ["openngc"]}
+    ],
+    "1952": [
+      {"issue": 3, "category": "messier", "text": "NGC 1952 のメシエ番号は [M1](../0xx/001.md)。", "sources": ["openngc"]}
+    ],
+    "1960": [
+      {"issue": 3, "category": "messier", "text": "NGC 1960 のメシエ番号は [M36](../0xx/036.md)。", "sources": ["openngc"]}
+    ],
+    "1976": [
+      {"issue": 3, "category": "messier", "text": "NGC 1976 のメシエ番号は [M42](../0xx/042.md)。", "sources": ["openngc"]}
+    ],
+    "1982": [
+      {"issue": 3, "category": "messier", "text": "NGC 1982 のメシエ番号は [M43](../0xx/043.md)。", "sources": ["openngc"]}
     ]
   }
 }

@@ -80,6 +80,20 @@ class IssueLoreTests(unittest.TestCase):
             with self.subTest(number=number):
                 self.assertIn(flag, records[number]["searchText"])
 
+    def test_astronomy_catalog_and_ngc_list_boundaries(self):
+        data = gen._load_wolfram_enrichment()
+        keys = {str(n) for n in range(1, gen.MAX_NUMBER + 1)}
+        self.assertEqual(set(data["minor_planets"]), keys)
+        self.assertEqual(set(data["minor_planet_discovery_years"]), keys)
+        self.assertEqual(data["ngc"]["range"], [1, gen.MAX_NUMBER])
+        self.assertFalse(set(data["ngc_constellations"].values()) - gen.CONSTELLATION_JA.keys())
+        for n, interval in [(1000, "1%E2%80%931000"), (1001, "1001%E2%80%932000")]:
+            page = gen.render_number_page(gen.build_info(n), None, None, None, None, None, None)
+            self.assertIn(f"List_of_NGC_objects_({interval})", page)
+        page = gen.render_number_page(gen.build_info(1999), None, None, None, None, None, None)
+        self.assertIn("1999 Hirayama", page)
+        self.assertIn("NGC 1999 はオリオン座にある星雲", page)
+
     def test_ramanujan_taxicab_number_without_wikipedia(self):
         title = "ラマヌジャンのタクシー数"
         records = json.loads(viewer.OUTPUT_PATH.read_text(encoding="utf-8"))["numbers"]

@@ -1660,7 +1660,7 @@ NGC_TYPE_JA = {
     "Star": "恒星（または星の重なり）",
 }
 
-NGC_LIST_URL = "https://en.wikipedia.org/wiki/List_of_NGC_objects_(1%E2%80%931000)"
+NGC_LIST_URL = "https://en.wikipedia.org/wiki/List_of_NGC_objects_({}%E2%80%93{})"
 
 
 def _load_wolfram_enrichment() -> dict:
@@ -1769,6 +1769,17 @@ CONSTELLATION_JA = {
     "Horologium": "とけい座",
     "Cepheus": "ケフェウス座",
     "Perseus": "ペルセウス座",
+    "Auriga": "ぎょしゃ座",
+    "Caelum": "ちょうこくぐ座",
+    "Camelopardalis": "きりん座",
+    "Columba": "はと座",
+    "Dorado": "かじき座",
+    "Lepus": "うさぎ座",
+    "Mensa": "テーブルさん座",
+    "Orion": "オリオン座",
+    "Pictor": "がか座",
+    "Reticulum": "レチクル座",
+    "Taurus": "おうし座",
 }
 
 # 現代数秘術（ピタゴラス式）の還元値の一般的な象意（要約）
@@ -2282,19 +2293,21 @@ def render_number_page(
                 "。名称・発見年データ: Wolfram Knowledgebase）"
             )
         if ngc_type:
+            first = (n - 1) // 1000 * 1000 + 1
+            ngc_url = NGC_LIST_URL.format(first, first + 999)
             astronomy_rows["ngc"] = len(science_lines)
             _const = (_enrich.get("ngc_constellations") or {}).get(str(n))
             _const_ja = CONSTELLATION_JA.get(_const or "", _const)
             _const_text = f"{_const_ja}にある" if _const_ja else ""
             if ngc_type == "?":
                 science_lines.append(
-                    f"- **天文（NGC）**: NGC {n} は同定が難しい・欠番とされることがある番号です"
-                    f"（[NGC天体一覧]({NGC_LIST_URL})参照）"
+                    f"- **天文（NGC）**: NGC {n} は Wolfram Knowledgebase で天体を特定できませんでした"
+                    f"（[NGC天体一覧]({ngc_url})参照）"
                 )
             else:
                 science_lines.append(
                     f"- **天文（NGC）**: NGC {n} は{_const_text}{NGC_TYPE_JA.get(ngc_type, ngc_type)}に分類される天体です"
-                    f"（[NGC天体一覧]({NGC_LIST_URL})参照。分類・星座データ: Wolfram Knowledgebase）"
+                    f"（[NGC天体一覧]({ngc_url})参照。分類・星座データ: Wolfram Knowledgebase）"
                 )
 
     science_sources = _load_science_notes()["sources"]
