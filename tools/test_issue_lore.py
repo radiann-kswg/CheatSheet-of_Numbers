@@ -16,13 +16,14 @@ class IssueLoreTests(unittest.TestCase):
             "6": {0, 1, 3, 5, 6, 7, 9, 33, 99, 313, 585, 717, 989},
             "8": {0, 5, 8, 12, 15, 20, 24, 25, 27, 28, 33, 46, 54, 56, 62, 64,
                   66, 74, 76, 78, 79, 86, 93, 128, 256, 555, 556, 804, 831, 832, 834, 838},
-            "10": {23, 27, 37, 161, 299, 469, 483, 621, 737, 847, 851, 871, 897},
-            "11": {159, 282, 289, 290, 366, 367, 392, 496, 497, 587, 588, 816, 817},
-            "14": {105, 106, 129, 177, 178, 187, 188, 280, 281, 372, 373, 510, 511, 938, 939, 940, 1056, 1057},
-            "16": {102, 103, 121, 122, 911, 912, 926, 930, 931, 937, 938, 949, 950, 972, 973, 1025, 1026},
+            "10": {23, 27, 37, 161, 299, 469, 483, 621, 737, 847, 851, 871, 897, 1407, 1449, 1541, 1573, 1771},
+            "11": {159, 282, 289, 290, 366, 367, 392, 496, 497, 587, 588, 816, 817, 1593, 1594},
+            "14": {105, 106, 129, 177, 178, 187, 188, 280, 281, 372, 373, 510, 511, 938, 939, 940, 1056, 1057,
+                   1293, 1776, 1777, 1875, 1876},
+            "16": {102, 103, 121, 122, 911, 912, 926, 930, 931, 937, 938, 949, 950, 972, 973, 1025, 1026, 1215, 1216},
             "20": {106, 127, 580, 629, 688, 762},
             "21": {4, 100, 277, 391, 392, 398, 999, 1000},
-            "22": {561, 1105},
+            "22": {561, 1105, 1729},
             "25": {8, 16, 130, 260, 1028},
             "26": {2, 4, 8, 16, 20, 28, 40, 48, 50, 56, 78, 82, 100, 126, 132, 208},
             "27": set(range(1, gen.MAX_NUMBER // 4 + 1)) | set(range(4, gen.MAX_NUMBER + 1, 4)),
@@ -53,7 +54,7 @@ class IssueLoreTests(unittest.TestCase):
             )
         }
         self.assertEqual(carmichael, by_congruence)
-        self.assertEqual(carmichael, {561, 1105})
+        self.assertEqual(carmichael, {561, 1105, 1729})
 
         sides = {r["n"] for r in records if "constructible_polygon" in r["propertyFilters"]}
         fermat_primes = (3, 5, 17, 257)
@@ -64,8 +65,20 @@ class IssueLoreTests(unittest.TestCase):
             for exponent in range(gen.MAX_NUMBER.bit_length())
             if 3 <= odd_part * 2 ** exponent <= gen.MAX_NUMBER
         })
-        self.assertEqual(len(sides), 56)
+        self.assertEqual(len(sides), 63)
         self.assertEqual({r["n"] for r in records if "23" in r.get("issueSnippets", {})}, sides | {119})
+
+    def test_extended_catalog_paths_and_properties(self):
+        records = json.loads(viewer.OUTPUT_PATH.read_text(encoding="utf-8"))["numbers"]
+        self.assertEqual([r["n"] for r in records], list(range(2000)))
+        for n, record in enumerate(records):
+            self.assertEqual(record["path"], f"numbers/{n // 100}xx/{n:03d}.md")
+        self.assertEqual(gen.parse_only_numbers("1188-1189,1998-2000"), [1188, 1189, 1998, 1999])
+        for number, flag in [(1260, "高度合成数"), (1364, "リュカ数"), (1430, "カタラン数"),
+                             (1640, "矩形数"), (1680, "高度合成数"), (1891, "フィボナッチ擬素数（奇数）"),
+                             (1980, "矩形数"), (1999, "素数")]:
+            with self.subTest(number=number):
+                self.assertIn(flag, records[number]["searchText"])
 
     def test_square_scaling_includes_both_directions_and_odd_counts(self):
         notes = square_scaling_notes(gen.MAX_NUMBER)

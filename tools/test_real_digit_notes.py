@@ -32,7 +32,7 @@ class RealDigitNoteTests(unittest.TestCase):
             with self.subTest(symbol=symbol):
                 entry = constants[symbol]
                 self.assertAlmostEqual(float(entry["decimal"]), value, places=13)
-                self.assertEqual(set(build_real_digit_notes([entry], 1188)), pages)
+                self.assertEqual(set(build_real_digit_notes([entry], gen.MAX_NUMBER)), pages)
 
     def test_pi_is_in_both_the_number_page_and_viewer_search(self):
         page = gen.render_number_page(gen.build_info(314), None, None, None, None, None, None)

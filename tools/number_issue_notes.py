@@ -180,7 +180,7 @@ def add_fibonacci_notes(notes: dict[str, list[dict]], limit: int, primes: set[in
             add_note(notes, modulus, 7, "自己フィボナッチ約数",
                      rf"最初に $F_k$ が {modulus} で割り切れる正の添字は {rank}。"
                      rf"${rank}$ が ${modulus}$ を割り切るため、$F_{{{modulus}}}$ も {modulus} で割り切れる。"
-                     f"収録範囲で最大の例は {page_link(1176)}。", sources)
+                     f"三角数でもある例は {page_link(1176)}。", sources)
         doubled = 2 * modulus
         if (modulus != 281 and modulus % 2 == 1 and doubled <= limit
                 and rank % 3 != 0 and period % 3 != 0):

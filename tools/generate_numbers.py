@@ -7,7 +7,7 @@ from fractions import Fraction
 from functools import cache
 from hashlib import sha256
 from dataclasses import dataclass
-from itertools import groupby
+from itertools import count, groupby
 import json
 import os
 from pathlib import Path
@@ -45,7 +45,7 @@ NUMBERS_DIR = ROOT / "numbers"
 
 
 _RE_WIKIPEDIA_OTHER_RELATED_STUB = re.compile(
-    r"^その他\s*(?:\d+|[零〇一二三四五六七八九十百千]+)\s*に関連すること。?$"
+    r"^その他\s*(?:\d+|[零〇一二三四五六七八九十百千]+)\s*に関連?すること。?$"
 )
 
 
@@ -110,7 +110,6 @@ def _filter_wikipedia_other_excerpts_for_number(
     pins = [p.strip() for p in (pinned_substrings or []) if isinstance(p, str) and p.strip()]
     kept: list[str] = []
     low_value: list[str] = []
-    stubs: list[str] = []
 
     for raw in excerpts:
         if not isinstance(raw, str):
@@ -124,7 +123,6 @@ def _filter_wikipedia_other_excerpts_for_number(
             continue
 
         if _RE_WIKIPEDIA_OTHER_RELATED_STUB.search(s):
-            stubs.append(s)
             continue
 
         s_match = _strip_leading_ordinal_marker(s)
@@ -145,9 +143,7 @@ def _filter_wikipedia_other_excerpts_for_number(
 
     if kept:
         return kept
-    if low_value:
-        return low_value
-    return stubs
+    return low_value
 
 
 def _dedupe_preserve_order(lines: list[str]) -> list[str]:
@@ -196,6 +192,7 @@ def _number_list_excerpt(
     details = " ".join(f"{name} {detail}" for name, detail in flag_details)
     # 『フラグの解説』にある分類名と、多角数などの「該当: 七角数（第 i 項）」の種類。
     terms = {name for name, _ in flag_details} | set(re.findall(r"([^\s、:：（(]+数)（第", details))
+    terms.update(re.findall(r"（＝([^）]+)）", details))
 
     def redundant(clause: str) -> bool:
         clause = clause.strip()
@@ -203,7 +200,7 @@ def _number_list_excerpt(
         if product and all(is_prime(int(p)) for p in re.findall(_PRIME_POWER, clause.split("=")[-1])):
             return True  # 素因数分解は『数学的性質』に載せている
         m = re.fullmatch(r"(?:(\d+)番目の)?(.+?)(?:\s*[（(][^()（）]*[)）])?", clause)
-        return bool(m) and m[2] in terms and (not m[1] or m[1] in details)
+        return bool(m) and re.sub(rf"^{n}\s*=\s*", "", m[2]) in terms and (not m[1] or m[1] in details)
 
     parts = re.split(r"([、。]\s*)", body)
     pairs = [(c, d) for c, d in zip(parts[::2], [*parts[1::2], ""]) if c.strip()]
@@ -804,13 +801,6 @@ def english_words(n: int) -> str:
 
 # --- 追加の数学的性質（機械導出・Wolfram で集合を検算済み） ---
 
-_HIGHLY_COMPOSITE = {1, 2, 4, 6, 12, 24, 36, 48, 60, 120, 180, 240, 360, 720, 840}
-_FACTORIALS = {1, 2, 6, 24, 120, 720}
-_LUCAS = {2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123, 199, 322, 521, 843}
-_PELL = {1, 2, 5, 12, 29, 70, 169, 408, 985}
-_CATALAN = {1, 2, 5, 14, 42, 132, 429}
-
-
 def _is_palindrome_number(n: int) -> bool:
     s = str(n)
     return s == s[::-1]
@@ -912,7 +902,7 @@ def extra_math_flag_details(n: int) -> list[tuple[str, str]]:
     if n in _HIGHLY_COMPOSITE:
         details.append(("高度合成数", "それ未満のどの自然数よりも約数の個数が多い数。"))
     if n in _FACTORIALS:
-        k = {1: 1, 2: 2, 6: 3, 24: 4, 120: 5, 720: 6}[n]
+        k = _FACTORIALS[n]
         details.append(("階乗数", f"階乗で表される数。${n} = {k}!$。"))
     if n in _LUCAS:
         details.append(("リュカ数", "リュカ数列（2, 1, 3, 4, 7, 11, …。隣接 2 項の和で定まる）の項。"))
@@ -1231,6 +1221,22 @@ def _seq_running_record(key) -> set[int]:
     return out
 
 
+def _second_order_terms(a: int, b: int, coefficient: int) -> set[int]:
+    """直前の項の coefficient 倍に、その前の項を加える数列。"""
+    values = set()
+    while a <= MAX_NUMBER:
+        values.add(a)
+        a, b = b, coefficient * b + a
+    return values
+
+
+_HIGHLY_COMPOSITE = _seq_running_record(_seq_tau)
+_FACTORIALS = _seq_from_gen((k, math.factorial(k)) for k in count(1))
+_LUCAS = _second_order_terms(2, 1, 1)
+_PELL = _second_order_terms(1, 2, 2)
+_CATALAN = _seq_from_gen((k, math.comb(2 * k, k) // (k + 1)) for k in count(1))
+
+
 def _seq_linear_recurrence(order: int) -> set[int]:
     """n-ナッチ数（トリボナッチ・テトラナッチ）。初期値 0,...,0,1。"""
     seq = [0] * (order - 1) + [1]
@@ -1296,7 +1302,8 @@ def _seq_prime_indexed_primes() -> set[int]:
 
 
 def _seq_balanced_prime() -> set[int]:
-    ps = [p for p in range(2, 2000) if is_prime(p)]
+    ps = [p for p in range(2, _SEQ_LIMIT) if is_prime(p)]
+    ps.append(next(p for p in count(_SEQ_LIMIT) if is_prime(p)))
     return {ps[i] for i in range(1, len(ps) - 1)
             if 2 * ps[i] == ps[i - 1] + ps[i + 1] and ps[i] < _SEQ_LIMIT}
 
@@ -1404,7 +1411,7 @@ def _seq_constructible_polygon_sides() -> set[int]:
 
 
 _SEQUENCE_SPECS: list[tuple[str, "typing.Callable[[], set[int]]", str]] = [
-    ("矩形数", lambda: {i * (i + 1) for i in range(1, 40)},
+    ("矩形数", lambda: {i * (i + 1) for i in range(1, math.isqrt(MAX_NUMBER) + 1)},
      "連続する 2 整数の積 $k(k+1)$ で表される数（長方形数）。（OEIS [A002378](https://oeis.org/A002378)）"),
     ("三角錐数", lambda: {i * (i + 1) * (i + 2) // 6 for i in range(1, 40)},
      "三角数を積み上げた四面体状の個数 $k(k+1)(k+2)/6$ で表される数。（OEIS [A000292](https://oeis.org/A000292)）"),
@@ -2400,7 +2407,9 @@ def render_number_page(
     wikidata_number_lines: list[str] = []
     if wikidata is not None:
         item = wikidata.number_items.get(n)
-        if item is not None:
+        # 数字と同名の作品・団体や曖昧さ回避へのリンクは載せない。
+        if (item is not None and "曖昧さ回避" not in (item.description_ja or "")
+                and (not intro_extract or _looks_like_number_wikipedia_intro(intro_extract))):
             desc = f"（説明: {item.description_ja}）" if item.description_ja else ""
             wikidata_number_lines.append(f"- Wikidata: {item.url}{desc}")
 
@@ -2522,8 +2531,9 @@ def render_number_page(
     thousand_article = "https://en.wikipedia.org/wiki/1000_%28number%29"
     if n == 1000:
         wikipedia_en_ref = f"- Wikipedia（英語）: [1000（数）]({thousand_article})"
-    elif 1001 <= n <= 1199:
-        first, last = (1001, 1099) if n < 1100 else (1100, 1199)
+    elif 1001 <= n <= 1999:
+        hundred = n // 100 * 100
+        first, last = max(1001, hundred), hundred + 99
         wikipedia_en_ref = (
             f"- Wikipedia（英語）: [{first}〜{last} の数の一覧]"
             f"({thousand_article}#{first}_to_{last})"

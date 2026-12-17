@@ -1,4 +1,4 @@
-MAX_NUMBER = 1188
+MAX_NUMBER = 1999
 
 
 def number_folder(n: int) -> str:

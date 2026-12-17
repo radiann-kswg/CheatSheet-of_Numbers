@@ -489,7 +489,7 @@ def load_or_build_wikipedia_number_list_items(
     refresh: bool = False,
     offline: bool = False,
 ) -> dict[int, dict[str, str]]:
-    """Return {n: {"section": 節名, "text": 一覧の1行}}。キャッシュがあれば取得しない。
+    """Return {n: {"section": 節名, "text": 一覧の1行}}。収録上限が広がったら再取得する。
 
     `--only` の部分生成で一部だけを保存すると、以後の全数生成で欠けたままになる。
     このため要求された数に関係なく、収録範囲（0〜MAX_NUMBER）の項目をすべて取得・保存する。
@@ -500,7 +500,7 @@ def load_or_build_wikipedia_number_list_items(
             cached = json.loads(cache_path.read_text(encoding="utf-8"))
         except Exception:
             cached = {}
-    if offline or (cached and not refresh):
+    if offline or (not refresh and cached.get("meta", {}).get("max_number", 0) >= MAX_NUMBER):
         return {int(k): v for k, v in cached.get("items", {}).items()}
 
     wanted = set(range(MAX_NUMBER + 1))
@@ -520,7 +520,8 @@ def load_or_build_wikipedia_number_list_items(
         time.sleep(0.2)
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(json.dumps(
-        {"meta": {"version": 1, "source": f"ja.wikipedia.org/wiki/{NUMBER_LIST_TITLE}"}, "items": items},
+        {"meta": {"version": 1, "source": f"ja.wikipedia.org/wiki/{NUMBER_LIST_TITLE}",
+                  "max_number": MAX_NUMBER}, "items": items},
         ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {int(k): v for k, v in items.items()}
 

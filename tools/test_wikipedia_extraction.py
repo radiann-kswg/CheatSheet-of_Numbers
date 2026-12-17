@@ -80,11 +80,13 @@ class WikipediaMathExtractionTests(unittest.TestCase):
         sections = [wiki.WikipediaSection("3", "1001 から 1999 までの数"),
                     wiki.WikipediaSection("4", "1001 から 1100 までの数"),
                     wiki.WikipediaSection("5", "1101 から 1200 までの数"),
-                    wiki.WikipediaSection("6", "1201 から 1300 までの数")]
+                    wiki.WikipediaSection("6", "1901 から 1999 までの数"),
+                    wiki.WikipediaSection("7", "2001 から 2100 までの数")]
         wikitext = {
             "4": ("* '''1021''' - エマープ(1021 ←→ 1201)\n"
                   "* '''1099''' - 2{{sup|4}} × 3 × 23 、{{仮リンク|キース数|en|Keith number}}"),
             "5": "* '''[[1105]]''' - [[カーマイケル数]]\n* '''1190''' = [[34]] × [[35]]、矩形数",
+            "6": "* '''1999''' - 素数\n* '''2000''' - 偶数",
         }
         fetched = []
         with tempfile.TemporaryDirectory() as temp, \
@@ -93,16 +95,22 @@ class WikipediaMathExtractionTests(unittest.TestCase):
                           side_effect=lambda title, index: fetched.append(index) or wikitext[index]), \
              patch.object(wiki.time, "sleep"):
             cache = Path(temp) / "list.json"
-            # 部分生成でも収録範囲（〜1188）全体を保存し、範囲外の 1190・1201 以降は取得・保存しない。
+            # 旧上限で作られたキャッシュからも新しい範囲を取得する。
+            cache.write_text('{"meta": {"max_number": 1188}, "items": {}}', encoding="utf-8")
             items = wiki.load_or_build_wikipedia_number_list_items(cache)
-            self.assertEqual(wiki.MAX_NUMBER, 1188)
-            self.assertEqual(fetched, ["4", "5"])
+            self.assertEqual(wiki.MAX_NUMBER, 1999)
+            self.assertEqual(fetched, ["4", "5", "6"])
             self.assertEqual(items, {
                 1021: {"section": "1001 から 1100 までの数", "text": "1021 - エマープ(1021 ←→ 1201)"},
                 1099: {"section": "1001 から 1100 までの数", "text": "1099 - 2^{4} × 3 × 23 、キース数"},
                 1105: {"section": "1101 から 1200 までの数", "text": "1105 - カーマイケル数"},
+                1190: {"section": "1101 から 1200 までの数", "text": "1190 = 34 × 35、矩形数"},
+                1999: {"section": "1901 から 1999 までの数", "text": "1999 - 素数"},
             })
+            fetched.clear()
+            self.assertEqual(wiki.load_or_build_wikipedia_number_list_items(cache), items)
             self.assertEqual(wiki.load_or_build_wikipedia_number_list_items(cache, offline=True), items)
+            self.assertEqual(fetched, [])
 
 
 if __name__ == "__main__":

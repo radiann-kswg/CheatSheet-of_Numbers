@@ -39,11 +39,17 @@ class WikipediaQuotePageTests(unittest.TestCase):
                         for formula in re.findall(r"\$[^$]+\$", text):
                             self.assertIn(formula, rendered[0])
 
+    def test_related_section_heading_is_not_a_quote(self):
+        for title in ("その他 1729 に関連すること。", "その他 1332 に関すること。"):
+            self.assertEqual(gen._filter_wikipedia_other_excerpts_for_number([title], int(title.split()[1])), [])
+
     def test_number_list_excerpt_drops_separator_flags_and_factorization(self):
         def excerpt(n, text):
             return gen._number_list_excerpt(text, n, gen.math_flag_details(n, gen.build_info(n)))
 
         # フラグ（多角数の「該当」の種類を含む）と素因数分解だけの項目は引用しない。
+        self.assertIsNone(excerpt(1441, "1441 - 六芒星数"))
+        self.assertEqual(excerpt(1649, "1649 = 半素数（17×97）。4^{5} + 5^{4}"), ("4^{5} + 5^{4}", True))
         self.assertIsNone(excerpt(1071, "1071 - 七角数"))
         self.assertIsNone(excerpt(1072, "1072 - 中心つき七角数"))
         self.assertIsNone(excerpt(1086, "1086 - スミス数"))

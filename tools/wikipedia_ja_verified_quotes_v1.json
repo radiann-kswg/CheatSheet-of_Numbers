@@ -2556,5 +2556,77 @@
         ]
       }
     ]
+  },
+  "1440": {
+    "revision": 111429196,
+    "repairs": [
+      {
+        "match": "1440°= 8π (rad)。",
+        "quotes": [
+          "$1440^\\circ = 8\\pi\\,\\mathrm{rad}$。"
+        ],
+        "sha256": "7626a52a9016e4c326b4244b634252cb486a80f4e118bfc477e7796f48ff2f8c"
+      }
+    ]
+  },
+  "1620": {
+    "revision": 104631724,
+    "repairs": [
+      {
+        "match": "1620°= 9π (rad)。",
+        "quotes": [
+          "$1620^\\circ = 9\\pi\\,\\mathrm{rad}$。"
+        ],
+        "sha256": "dc075a0db65666c3b156f5c2b768fb9a6d8824b4d69343bc6f6b0a6bf8d85b4e"
+      }
+    ]
+  },
+  "1800": {
+    "revision": 103477609,
+    "repairs": [
+      {
+        "match": "1800°= 10π (rad)。",
+        "quotes": [
+          "$1800^\\circ = 10\\pi\\,\\mathrm{rad}$。"
+        ],
+        "sha256": "6a4bae2fd4877837c441150ea545e2a306ef7fee7930b7914c41939a551e4dbb"
+      }
+    ]
+  },
+  "1980": {
+    "revision": 108534270,
+    "repairs": [
+      {
+        "match": "1980°= 11π (rad)。",
+        "quotes": [
+          "$1980^\\circ = 11\\pi\\,\\mathrm{rad}$。"
+        ],
+        "sha256": "b993dcc110080ea69f00f69fbd8fd537a0ca38b52d46aba5530ee0c3aff29bc9"
+      }
+    ]
+  },
+  "1729": {
+    "revision": 105055735,
+    "repairs": [
+      {
+        "match": "例：1 + 7 + 2 + 9 = 19 → 19 × 91 = 1729）。",
+        "quotes": [
+          "各位の和は $1+7+2+9=19$。19と、桁を逆にした91の積は $19\\times91=1729$ になる。"
+        ],
+        "sha256": "1a0a6afba8e5e69620c9ad23670d0b5dc7d4f1bdbbd057a3f9abac113a20cfee"
+      }
+    ]
+  },
+  "1984": {
+    "revision": 97982220,
+    "repairs": [
+      {
+        "match": "\\frac{1}{1984} = 0.000504\\underline{032258064516129}… (\\underline{下線部}は循環節で長さは15)。",
+        "quotes": [
+          "$\\frac{1}{1984}=0.000504\\overline{032258064516129}$。循環節は15桁。"
+        ],
+        "sha256": "4af15acf5d6858c159ff79b03df3c25d47face47874d335a4e47208695f89e36"
+      }
+    ]
   }
 }

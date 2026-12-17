@@ -1,4 +1,4 @@
-# AGENTS.md — CheatSheet of Numbers (0-1188)
+# AGENTS.md — CheatSheet of Numbers (0-1999)
 
 > **このファイルが AI エージェント向け指示の SSOT（Single Source of Truth）です。**
 > Codex（Desktop / IDE / CLI / Cloud）・GitHub Copilot（coding agent / VS Code / CLI）・Claude（Claude Code / Cowork / Desktop）・その他の AI ツールは、本ファイルの指示に従ってください。
@@ -16,7 +16,7 @@
 
 ## リポジトリ概要
 
-0〜1188 の数字について、次をまとめたチートシート集です。
+0〜1999 の数字について、次をまとめたチートシート集です。
 
 - 数学的な性質（素因数分解・約数・トーシェント関数・表記など）
 - 科学・文化に関する一次情報への導線（主に Wikipedia 等へのリンク）
@@ -35,7 +35,7 @@
 ├── CLAUDE.md                # Claude 用ポインタ（編集しない）
 ├── .github/
 │   └── copilot-instructions.md  # Copilot 用ポインタ（編集しない）
-├── index.md                 # 入口（0〜1188 目次）
+├── index.md                 # 入口（0〜1999 目次）
 ├── index.html               # Numbers Lore Viewer（GitHub Pages の閲覧 UI）
 ├── assets/                  # ビューアーの JS/CSS と検索インデックス（numbers-index.json は生成物）
 ├── README.md                # リポジトリ概要
@@ -43,7 +43,7 @@
 │   ├── 0xx/                 # 000〜099
 │   ├── 1xx/                 # 100〜199
 │   ├── ...                  # 2xx/〜9xx/（200〜999）
-│   └── 10xx/〜11xx/         # 1000〜1188
+│   └── 10xx/〜19xx/         # 1000〜1999
 ├── _template/               # 執筆テンプレート（number.md）
 ├── tools/                   # 生成・補助スクリプト
 │   ├── generate_numbers.py  # メイン生成スクリプト
@@ -75,7 +75,7 @@
 ### 1ファイル=1数字
 
 - 0〜999 は百ごとのフォルダに置き、ファイル名を3桁にゼロ埋めする（例: `numbers/0xx/031.md`、`numbers/4xx/496.md`）。
-- 1000〜1188 も百ごとのフォルダに置き、4桁のファイル名を使う（例: `numbers/10xx/1000.md`、`numbers/11xx/1188.md`）。
+- 1000〜1999 も百ごとのフォルダに置き、4桁のファイル名を使う（例: `numbers/10xx/1000.md`、`numbers/19xx/1999.md`）。
 
 ### 生成物の扱い
 
@@ -184,7 +184,7 @@ Wikidata Query Service / Action API から以下を自動追記（ネットワ�
 - `--wikipedia-sections` で『性質』『その他』から短い引用を抽出。
   - キャッシュ更新: `--refresh-wikipedia-sections` / オフライン生成: `--offline`
   - キャッシュ: `tools/_cache/wikipedia_ja_properties_v1.json` ほか
-  - 単独の記事がない数（1021 など。「1000」の記事の一覧節へのリダイレクト）は、冒頭文がないときに限り、一覧の1行を『性質（要約）』へ引用する。項目番号の区切り「N - 」と、『フラグの解説』にある分類・素因数分解の項は除き、残らなければ引用しない。キャッシュ: `tools/_cache/wikipedia_ja_number_list_v1.json`（`--only` でも収録範囲全体を保存。一度取得したら `--refresh-wikipedia-sections` まで再取得しない）
+  - 単独の記事がない数（1021 など。「1000」の記事の一覧節へのリダイレクト）は、冒頭文がないときに限り、一覧の1行を『性質（要約）』へ引用する。項目番号の区切り「N - 」と、『フラグの解説』にある分類・素因数分解の項は除き、残らなければ引用しない。キャッシュ: `tools/_cache/wikipedia_ja_number_list_v1.json`（`--only` でも収録範囲全体を保存。収録上限が広がったときや `--refresh-wikipedia-sections` 指定時に再取得する）
 - 採用制御（ハードコード回避）:
   - 固有名詞のピン留め: `tools/wikipedia_ja_pins_v1.json`（本文内の部分一致）
   - 重要度閾値の上書き: `tools/wikipedia_ja_importance_overrides_v1.json`
