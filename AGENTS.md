@@ -140,7 +140,7 @@ VS Code 上で **KaTeX** 記法（拡張機能 `jeff-tian.markdown-katex`、`.vs
 | Cheiro『Cheiro’s Book of Numbers』 | 複合数10〜52の歴史的な解釈 | PD 原著 | **採用**。[1927年米国版の書誌・権利情報](https://catalog.hathitrust.org/api/volumes/full/htid/uiug.30112041800472.json)と[英国版第7刷](https://archive.org/details/in.ernet.dli.2015.70770)の第13章を照合。底本・頁・和訳の旨を記載し、番号の象徴と相互参照を短く要約する |
 | Groupprops (subwiki) | 位数 n の群の個数・分類 | CC BY-SA 3.0 | 未採用（採用可）。「位数 n の群は◯種類」という各数字に対応する事実の出典に好適 |
 | Metamath（set.mm） | 形式証明の参照 | CC0（peano.mm のみ GPL で不可） | 未採用（採用可）。帰属不要だが個別の数の性質はほぼ扱わない |
-| MacTutor History of Mathematics | 数学史の記述（**和訳**） | CC BY-SA 4.0（本文のみ。/Extras/ と画像は対象外） | 未採用（採用可）。完全数の歴史など補助的に |
+| MacTutor History of Mathematics | 数学史の事実確認 | CC BY-SA 4.0（本文のみ。/Extras/ と画像は対象外） | **参照リンク**。1729についてハーディの回想を確認。引用文の転載や一括取得は行わない |
 | Encyclopedia of Mathematics | — | wiki 追記分のみ CC BY-SA 3.0。**Kluwer/Springer 由来の原記事は権利留保** | **リンクのみ**。記事単位の履歴精査なしに翻案しない |
 | nLab | — | 正式ライセンスなし | **リンクのみ**（再配布・翻案の明示許諾がない） |
 | arXiv | 定理の一次出典 | 論文ごと（CC BY / CC BY-SA / CC0 のみ利用可） | 条件付き。abs ページのライセンスバッジで判定。デフォルトの non-exclusive license は不可 |

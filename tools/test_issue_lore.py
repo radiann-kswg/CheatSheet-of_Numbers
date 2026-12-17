@@ -80,6 +80,20 @@ class IssueLoreTests(unittest.TestCase):
             with self.subTest(number=number):
                 self.assertIn(flag, records[number]["searchText"])
 
+    def test_ramanujan_taxicab_number_without_wikipedia(self):
+        title = "ラマヌジャンのタクシー数"
+        records = json.loads(viewer.OUTPUT_PATH.read_text(encoding="utf-8"))["numbers"]
+        self.assertEqual([r["n"] for r in records if title in r["searchText"]], [1729])
+        page = gen.render_number_page(gen.build_info(1729), None, None, None, None, None, None)
+        self.assertIn(title, page)
+        self.assertIn("1729 = 1^{3} + 12^{3} = 9^{3} + 10^{3}", page)
+        sums = {}
+        for b in range(1, 13):  # 13³ は1729を超える。
+            for a in range(1, b + 1):
+                sums.setdefault(a**3 + b**3, []).append((a, b))
+        self.assertEqual(min(n for n, pairs in sums.items() if len(pairs) >= 2), 1729)
+        self.assertCountEqual(sums[1729], [(1, 12), (9, 10)])
+
     def test_square_scaling_includes_both_directions_and_odd_counts(self):
         notes = square_scaling_notes(gen.MAX_NUMBER)
         for base, scaled, counts, odd in (

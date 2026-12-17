@@ -2372,6 +2372,9 @@ def render_number_page(
         )
         property_pins = (wikipedia_pins or {}).get(n, {}).get("property", [])
         props_pairs = _prioritize_cached_quotes(props_pairs, n, "property", property_pins)
+        # 数学ノートに載せた等式だけの引用は重ねて掲載しない。
+        props_pairs = [s for s in props_pairs
+                       if not any(f"${s.removesuffix('。')}$" in note["text"] for note in math_notes)]
         wikipedia_points.extend(_wikipedia_quote_lines(props_pairs, n, "性質"))
     elif (list_item := (wikipedia_list_items or {}).get(n)) and (
             excerpt := _number_list_excerpt(list_item["text"], n, flag_details)):
