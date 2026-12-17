@@ -263,7 +263,7 @@
       "name": "7ビット位相制御の公称刻み",
       "symbol": "360°/128",
       "decimal": "2.8125",
-      "description": "360°を7ビットの128段階に等分したときの1段あたりの位相（度）。デジタル移相器の仕様書に最小の刻みとして書かれる公称値で、位相の測定精度とは別である。6ビットの刻み [562](../5xx/562.md)（5.625°）のちょうど半分、5ビットの刻み [1125](../1xxx/1125.md)（11.25°）の4分の1。",
+      "description": "360°を7ビットの128段階に等分したときの1段あたりの位相（度）。デジタル移相器の仕様書に最小の刻みとして書かれる公称値で、位相の測定精度とは別である。6ビットの刻み [562](../5xx/562.md)（5.625°）のちょうど半分、5ビットの刻み [1125](../11xx/1125.md)（11.25°）の4分の1。",
       "sources": {
         "Miller MMIC MM6016 仕様書 p.1": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=1",
         "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
@@ -341,7 +341,7 @@
       "name": "水素のライマンγ線の真空波長（Å）",
       "symbol": "Lγ, n=4→1",
       "decimal": "972.5367",
-      "description": "中性水素の電子が $n=4$ から $n=1$ へ移るときのライマンγ線の真空波長で、NIST の表では 972.5367 Å。先頭3桁の972と、四捨五入した973が別の数字列になる。ライマン系列は $n$ が大きいほど波長が短くなり、約912 Å の系列の限界に近づく。β線は [1026](../1xxx/1026.md)、δ線は [950](../9xx/950.md)。",
+      "description": "中性水素の電子が $n=4$ から $n=1$ へ移るときのライマンγ線の真空波長で、NIST の表では 972.5367 Å。先頭3桁の972と、四捨五入した973が別の数字列になる。ライマン系列は $n$ が大きいほど波長が短くなり、約912 Å の系列の限界に近づく。β線は [1026](../10xx/1026.md)、δ線は [950](../9xx/950.md)。",
       "sources": {
         "NIST Basic Atomic Spectroscopic Data、H I 972.5367 Å": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2_a.htm#972.5367",
         "NIST Atomic Spectroscopy 表3（Lγ の行と真空波長の脚注）": "https://physics.nist.gov/Pubs/AtSpec/node18.html"
@@ -352,7 +352,7 @@
       "name": "水素のライマンδ線の真空波長（Å）",
       "symbol": "Lδ, n=5→1",
       "decimal": "949.7430",
-      "description": "中性水素の電子が $n=5$ から $n=1$ へ移るときのライマンδ線の真空波長で、NIST の表では 949.7430 Å。有効数字3桁に丸めた $9.50\\times10^2$ Å では末尾の0も有効数字に数えるので、数字列は950になる。先頭3桁は949。β線は [1026](../1xxx/1026.md)、γ線は [973](../9xx/973.md)。",
+      "description": "中性水素の電子が $n=5$ から $n=1$ へ移るときのライマンδ線の真空波長で、NIST の表では 949.7430 Å。有効数字3桁に丸めた $9.50\\times10^2$ Å では末尾の0も有効数字に数えるので、数字列は950になる。先頭3桁は949。β線は [1026](../10xx/1026.md)、γ線は [973](../9xx/973.md)。",
       "sources": {
         "NIST Basic Atomic Spectroscopic Data、H I 949.7430 Å": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2_a.htm#949.7430",
         "NIST Atomic Spectroscopy 表3（Lδ の行と真空波長の脚注）": "https://physics.nist.gov/Pubs/AtSpec/node18.html"
@@ -363,7 +363,7 @@
       "name": "水素のライマンα線の真空波長（Å）",
       "symbol": "Lα, n=2→1",
       "decimal": "1215.66824",
-      "description": "中性水素の電子が $n=2$ から $n=1$ へ移るときのライマンα線の真空波長で、ライマン系列で最も波長が長い。微細構造により2本に分かれ、NIST の表では強い方が 1215.66824 Å、弱い方が 1215.67364 Å。どちらの値でも先頭3桁は121、有効数字3桁の丸めは $1.22\\times10^3$ Å になる。β線は [1026](../1xxx/1026.md)、γ線は [973](../9xx/973.md)、δ線は [950](../9xx/950.md)。",
+      "description": "中性水素の電子が $n=2$ から $n=1$ へ移るときのライマンα線の真空波長で、ライマン系列で最も波長が長い。微細構造により2本に分かれ、NIST の表では強い方が 1215.66824 Å、弱い方が 1215.67364 Å。どちらの値でも先頭3桁は121、有効数字3桁の丸めは $1.22\\times10^3$ Å になる。β線は [1026](../10xx/1026.md)、γ線は [973](../9xx/973.md)、δ線は [950](../9xx/950.md)。",
       "sources": {
         "NIST Basic Atomic Spectroscopic Data、H I 1215.66824 Å": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2_a.htm#1215.66824",
         "NIST Basic Atomic Spectroscopic Data、H I 1215.67364 Å": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2_a.htm#1215.67364"
@@ -426,7 +426,7 @@
       "name": "1ビット位相制御の公称刻み",
       "symbol": "360°/2",
       "decimal": "180.00000",
-      "description": "一周360°を1ビットの2段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "description": "一周360°を1ビットの2段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../11xx/1125.md) の公称値と同じ計算による。",
       "sources": {
         "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
       }
@@ -436,7 +436,7 @@
       "name": "2ビット位相制御の公称刻み",
       "symbol": "360°/4",
       "decimal": "90.00000",
-      "description": "一周360°を2ビットの4段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "description": "一周360°を2ビットの4段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../11xx/1125.md) の公称値と同じ計算による。",
       "sources": {
         "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
       }
@@ -446,7 +446,7 @@
       "name": "3ビット位相制御の公称刻み",
       "symbol": "360°/8",
       "decimal": "45.00000",
-      "description": "一周360°を3ビットの8段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "description": "一周360°を3ビットの8段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../11xx/1125.md) の公称値と同じ計算による。",
       "sources": {
         "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
       }
@@ -456,7 +456,7 @@
       "name": "4ビット位相制御の公称刻み",
       "symbol": "360°/16",
       "decimal": "22.500000000",
-      "description": "一周360°を4ビットの16段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "description": "一周360°を4ビットの16段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../11xx/1125.md) の公称値と同じ計算による。",
       "sources": {
         "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
       }
@@ -466,7 +466,7 @@
       "name": "8ビット位相制御の公称刻み",
       "symbol": "360°/256",
       "decimal": "1.406250000",
-      "description": "一周360°を8ビットの256段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "description": "一周360°を8ビットの256段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../11xx/1125.md) の公称値と同じ計算による。",
       "sources": {
         "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
       }
@@ -476,7 +476,7 @@
       "name": "9ビット位相制御の公称刻み",
       "symbol": "360°/512",
       "decimal": "0.703125000",
-      "description": "一周360°を9ビットの512段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "description": "一周360°を9ビットの512段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../11xx/1125.md) の公称値と同じ計算による。",
       "sources": {
         "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
       }
@@ -486,7 +486,7 @@
       "name": "10ビット位相制御の公称刻み",
       "symbol": "360°/1024",
       "decimal": "0.351562500",
-      "description": "一周360°を10ビットの1024段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "description": "一周360°を10ビットの1024段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../11xx/1125.md) の公称値と同じ計算による。",
       "sources": {
         "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
       }
@@ -496,7 +496,7 @@
       "name": "11ビット位相制御の公称刻み",
       "symbol": "360°/2048",
       "decimal": "0.175781250",
-      "description": "一周360°を11ビットの2048段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "description": "一周360°を11ビットの2048段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../11xx/1125.md) の公称値と同じ計算による。",
       "sources": {
         "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
       }
@@ -506,7 +506,7 @@
       "name": "12ビット位相制御の公称刻み",
       "symbol": "360°/4096",
       "decimal": "0.087890625",
-      "description": "一周360°を12ビットの4096段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../1xxx/1125.md) の公称値と同じ計算による。",
+      "description": "一周360°を12ビットの4096段階に等分したときの1段あたりの角度（度）。同じ等分を1ビット増やすと刻みは半分になる。[7ビット](../2xx/281.md)・[6ビット](../5xx/562.md)・[5ビット](../11xx/1125.md) の公称値と同じ計算による。",
       "sources": {
         "Miller MMIC MM6016 仕様書 p.3（ビットの重み）": "https://millermmic.com/pdf/mmic_digitalcontrolphaseshifter/MM6016.pdf#page=3"
       }
@@ -526,7 +526,7 @@
       "name": "タウ粒子の静止エネルギー（MeV）",
       "symbol": "mτ c²",
       "decimal": "1776.86",
-      "description": "電子やミュー粒子と同じレプトンであるタウ粒子の静止エネルギー。2022 CODATA推奨値は $1776.86(12)$ MeVで、[ミュー粒子](../1xxx/1057.md) より大きい。",
+      "description": "電子やミュー粒子と同じレプトンであるタウ粒子の静止エネルギー。2022 CODATA推奨値は $1776.86(12)$ MeVで、[ミュー粒子](../10xx/1057.md) より大きい。",
       "sources": {
         "NIST・2022 CODATA 推奨値一覧": "https://physics.nist.gov/cuu/pdf/all.pdf"
       }
@@ -616,7 +616,7 @@
       "name": "水素のライマン系列の短波長限界（Å）",
       "symbol": "1/波数",
       "decimal": "911.7534638",
-      "description": "中性水素の基底状態の電離波数はNISTの表で $109678.7717\\,\\mathrm{cm}^{-1}$。その逆数をÅに換算すると、励起側の主量子数を大きくしたときに [ライマン線](../1xxx/1026.md) が近づく下限の波長になる。",
+      "description": "中性水素の基底状態の電離波数はNISTの表で $109678.7717\\,\\mathrm{cm}^{-1}$。その逆数をÅに換算すると、励起側の主量子数を大きくしたときに [ライマン線](../10xx/1026.md) が近づく下限の波長になる。",
       "sources": {
         "NIST Basic Atomic Spectroscopic Data「Atomic Data for Hydrogen」": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable1.htm"
       }

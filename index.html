@@ -12,7 +12,10 @@
 		function documentPathFromHash() {
 			try {
 				const path = decodeURIComponent(location.hash.slice(1));
-				if (path === "index.md" || /^numbers\/(?:\dxx\/\d{3}|1xxx\/\d{4})\.md$/.test(path)) return path;
+				if (path === "index.md" || /^numbers\/(1?\d)xx\/\1\d{2}\.md$/.test(path)) return path;
+				// 旧フォルダを指すブックマークも百ごとの記事に案内する。
+				const legacy = /^numbers\/1xxx\/(1\d)(\d{2})\.md$/.exec(path);
+				if (legacy) return `numbers/${legacy[1]}xx/${legacy[1]}${legacy[2]}.md`;
 			} catch { /* 不完全なパーセント符号を含むURLでは先頭の記事を開く。 */ }
 			return "numbers/0xx/000.md";
 		}

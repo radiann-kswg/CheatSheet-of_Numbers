@@ -119,7 +119,7 @@
       {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ33（M33）は、NGC側では [598](../5xx/598.md) に当たる。", "sources": ["openngc"]}
     ],
     "34": [
-      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ34（M34）は、NGC側では [1039](../1xxx/1039.md) に当たる。", "sources": ["openngc"]}
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ34（M34）は、NGC側では [1039](../10xx/1039.md) に当たる。", "sources": ["openngc"]}
     ],
     "38": [
       {"issue": 5, "category": "pregnancy_duration", "text": "標準的な予定日の数え方では受精から約38週（[266日](../2xx/266.md)）。最終月経の初日からは約 [40週](040.md) を数える。", "sources": ["acog"]}
@@ -164,7 +164,7 @@
       {"issue": 8, "category": "ic_part_numbers", "text": "Microchipの93LC76は、型番末尾の76が8 Kibitを表すMicrowire EEPROM。[93](093.md) のページで隣り合う容量コードを比較できる。", "sources": ["mc93large"]}
     ],
     "77": [
-      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ77（M77）は、NGC側では [1068](../1xxx/1068.md) に当たる。", "sources": ["openngc"]}
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ77（M77）は、NGC側では [1068](../10xx/1068.md) に当たる。", "sources": ["openngc"]}
     ],
     "78": [
       {"issue": 8, "category": "ic_part_numbers", "text": "TIの固定出力レギュレータLM7805・LM7812・LM7815では、78に続く05・12・15が正の出力電圧（+5・+12・+15 V）に対応する。STの小電流品L78L33AB・L78L33ACでは33が+3.3 Vを表す。", "sources": ["ti78", "st78"]},
@@ -266,7 +266,7 @@
       {"issue": 8, "category": "ic_part_numbers", "text": "NE556は独立に使えるタイマ2回路を一つのパッケージに収めたIC。単体の[NE555](555.md)から型番が一つ進むと、内蔵するタイマは二つになる。", "sources": ["ti555", "ti556"]}
     ],
     "561": [
-      {"issue": 3, "category": "wavelength", "text": "Nd:YAGの [約1123 nm](../1xxx/1123.md) の発振線の第2高調波は、メーカーの光学部品ガイドで約561 nmと案内されている。", "sources": ["nd1123"]}
+      {"issue": 3, "category": "wavelength", "text": "Nd:YAGの [約1123 nm](../11xx/1123.md) の発振線の第2高調波は、メーカーの光学部品ガイドで約561 nmと案内されている。", "sources": ["nd1123"]}
     ],
     "580": [
       {"issue": 20, "category": "absorption_band", "text": "酸素分子のδ吸収帯は代表波長が約 $5.80\\times10^2$ nm。$b^1\\Sigma_g^+$ の振動準位3に至り、[γ帯](../6xx/629.md) より短波長にある。酸素分子同士の衝突が作る吸収も近い波長に重なる。", "sources": ["o2bands"]}
@@ -311,7 +311,7 @@
       {"issue": 8, "category": "ic_part_numbers", "text": "TIのシリアルA/D変換器ADC0838-Nでは、末尾の8が切り替えられるアナログ入力8チャネルに対応する。変換の分解能は系列共通の8ビットで、[4チャネル品](834.md)でも変わらない。", "sources": ["ti083x"]}
     ],
     "946": [
-      {"issue": 3, "category": "wavelength", "text": "Nd:YAGレーザーは [1064 nm](../1xxx/1064.md) と別の遷移で946 nmでも発振する。946 nmからは第2高調波の [473 nm](../4xx/473.md) と第4高調波の [約237 nm](../2xx/237.md) が得られる。", "sources": ["nd946"]}
+      {"issue": 3, "category": "wavelength", "text": "Nd:YAGレーザーは [1064 nm](../10xx/1064.md) と別の遷移で946 nmでも発振する。946 nmからは第2高調波の [473 nm](../4xx/473.md) と第4高調波の [約237 nm](../2xx/237.md) が得られる。", "sources": ["nd946"]}
     ],
     "1039": [
       {"issue": 3, "category": "messier", "text": "NGC 1039 のメシエ番号は M34。", "sources": ["openngc"]}
@@ -323,7 +323,7 @@
       {"issue": 3, "category": "messier", "text": "NGC 1068 のメシエ番号は M77。", "sources": ["openngc"]}
     ],
     "1123": [
-      {"issue": 3, "category": "wavelength", "text": "Nd:YAGには [1064 nm](1064.md) のほかに約1123 nmの弱い発振線があり、近くの [561 nm](../5xx/561.md) の光に周波数変換できる。", "sources": ["nd1123"]}
+      {"issue": 3, "category": "wavelength", "text": "Nd:YAGには [1064 nm](../10xx/1064.md) のほかに約1123 nmの弱い発振線があり、近くの [561 nm](../5xx/561.md) の光に周波数変換できる。", "sources": ["nd1123"]}
     ]
   }
 }
