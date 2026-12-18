@@ -226,6 +226,12 @@
     "cat": "kikkyo",
     "text": "中国語で『八』は『發』（発財＝富む）に通じる吉数とされる。北京五輪の開会式は 2008 年 8 月 8 日午後 8 時 8 分 8 秒に始まり、電話番号 +86 28 8888 8888 は約 233 万元で落札されたとされる。（英語版Wikipedia『Numbers in Chinese culture』を要約・和訳、CC BY-SA 4.0、改変あり）",
     "url": "https://en.wikipedia.org/wiki/Numbers_in_Chinese_culture"
+   },
+   {
+    "issue": 37,
+    "cat": "folklore",
+    "text": "『ブリハッド・アーラニヤカ・ウパニシャッド』3.9.3 では、[33](033.md) 柱の神々のうちヴァスの8を、火・地・風・空・太陽・天・月・星に当て、万物がそこに住むので「ヴァス」と呼ぶとされる。（Max Müller 英訳をもとに和訳・要約）",
+    "url": "https://upanishads.org.in/u/brihadaranyaka/p/3.9.3"
    }
   ],
   "9": [
@@ -280,6 +286,12 @@
     "cat": "folklore",
     "text": "ケイローは複合数11について、口を封じられた獅子を象徴に挙げ、表に出ていない危険への警告とした。（Cheiro『Cheiro’s Book of Numbers』第13章。原著は1927年米国版でパブリックドメイン。英国版第7刷 p. 80 を和訳・要約）",
     "url": "https://archive.org/details/in.ernet.dli.2015.70770"
+   },
+   {
+    "issue": 37,
+    "cat": "folklore",
+    "text": "『ブリハッド・アーラニヤカ・ウパニシャッド』3.9.4 では、[33](033.md) 柱の神々のうちルドラの11を、人の内にある10の息（訳により10の感官）と自己の1に当てるとされる。『リグ・ヴェーダ』1.139.11 にも、天・地・水の神々を11柱ずつ数える句がある。（Max Müller 英訳をもとに和訳・要約）",
+    "url": "https://upanishads.org.in/u/brihadaranyaka/p/3.9.4"
    }
   ],
   "12": [
@@ -298,6 +310,12 @@
     "cat": "folklore",
     "text": "ケイローは複合数12について、他人の計画に巻き込まれ、犠牲を引き受ける不安を表すとした。（Cheiro『Cheiro’s Book of Numbers』第13章。原著は1927年米国版でパブリックドメイン。英国版第7刷 p. 80 を和訳・要約）",
     "url": "https://archive.org/details/in.ernet.dli.2015.70770"
+   },
+   {
+    "issue": 37,
+    "cat": "folklore",
+    "text": "『ブリハッド・アーラニヤカ・ウパニシャッド』3.9.5 では、[33](033.md) 柱の神々のうちアーディティヤの12を一年の12か月に当てるとされる。（Max Müller 英訳をもとに和訳・要約）",
+    "url": "https://upanishads.org.in/u/brihadaranyaka/p/3.9.5"
    }
   ],
   "13": [
@@ -541,6 +559,12 @@
     "cat": "folklore",
     "text": "ケイローは複合数33の項から24の項を参照させ、人の援助という読みを共通にした。（Cheiro『Cheiro’s Book of Numbers』第13章。原著は1927年米国版でパブリックドメイン。英国版第7刷 p. 84 を和訳・要約）",
     "url": "https://archive.org/details/in.ernet.dli.2015.70770"
+   },
+   {
+    "issue": 37,
+    "cat": "folklore",
+    "text": "ヴェーダ文献の33柱の神々には内訳が二通りある。『リグ・ヴェーダ』1.139.11 は天・地・水に住む神々に [11](011.md) 柱ずつ呼びかけ、『ブリハッド・アーラニヤカ・ウパニシャッド』3.9.2 は [ヴァス8](008.md)、ルドラ11、[アーディティヤ12](012.md)、インドラとプラジャーパティの2柱とする。合計は同じでも、讃歌では居場所、問答では神々の集団が分け方の軸とされる。（Müller 訳・Griffith 訳をもとに和訳・要約）",
+    "url": "https://upanishads.org.in/u/brihadaranyaka/p/3.9.2"
    }
   ],
   "34": [
@@ -1148,6 +1172,12 @@
     "cat": "meisu",
     "text": "リーバイスのジーンズ『501』は、製品番号がそのままブランドの代名詞となった例として知られる。",
     "url": "https://ja.wikipedia.org/wiki/リーバイ・ストラウス"
+   },
+   {
+    "issue": 35,
+    "cat": "meisu",
+    "text": "スティールダーツの「501」は、持ち点501から得点を引き、最後の1投をダブル（内側のブル50点を含む）でちょうど0にするゲーム。最短は9投で、例えば [180](../1xx/180.md)＋180＋[141](../1xx/141.md)（T20・T19・D12）。8投では最後以外の7投がすべて60点でも、最後の50点を足して470点にしかならない。1手番の最高は180点だが、1手番で上がれる最大は [170](../1xx/170.md)。（WDF の競技規則に基づく要約・検算）",
+    "url": "https://site.dartswdf.com/wp-content/uploads/2020/05/2018-02-28_WDF_Playing_and_Tournament_Rules_rev20.pdf#page=4"
    }
   ],
   "514": [
@@ -1335,6 +1365,46 @@
     "cat": "meisu",
     "text": "11月23日は「フィボナッチの日」。月を先に書く日付表記 11/23 の数字を読むと、フィボナッチ数列の正の添字からの最初の4項、1・1・2・3と並ぶ。フィボナッチゆかりのピサ市も、この日に合わせて記念行事を開催した。",
     "url": "https://www.comune.pisa.it/Vivere-il-Comune/Eventi/Giornate-di-Fibonacci2"
+   }
+  ],
+  "170": [
+   {
+    "issue": 35,
+    "cat": "meisu",
+    "text": "ダーツの501で、1手番（3投）で上がれる最大の残り点。T20＋T20＋内側ブル（60＋60＋50）で、PDC はこの上がりを「Big Fish」と呼ぶ。最後はダブルでなければならないため、1手番の最高得点 [180](180.md) からは上がれない。",
+    "url": "https://store.pdc.tv/news/2026/december/03/wickes-tradepro-to-sponsor-the-big-fish/"
+   }
+  ],
+  "169": [
+   {
+    "issue": 35,
+    "cat": "meisu",
+    "text": "ダーツの501で、170以下なのに1手番で上がれない残り点の最大。最後が通常のダブルなら3投で最大160点、最後が内側ブルなら残り2投で119点が要るが、2投の和は120点か117点以下にしかならない。2〜170で1手番で上がれないのは [159](159.md)、162、163、165、166、168、169 の7つ。（WDF の規則をもとに全通りを検算）",
+    "url": "https://site.dartswdf.com/wp-content/uploads/2020/05/2018-02-28_WDF_Playing_and_Tournament_Rules_rev20.pdf#page=4"
+   }
+  ],
+  "159": [
+   {
+    "issue": 35,
+    "cat": "meisu",
+    "text": "ダーツの501で、1手番で上がれない残り点のうち最小。2〜170 では159、162、163、165、166、168、[169](169.md) の7つが該当し、160以下ではこれだけ。最後の1投をダブルにする規則から生じる。（WDF の規則をもとに全通りを検算）",
+    "url": "https://site.dartswdf.com/wp-content/uploads/2020/05/2018-02-28_WDF_Playing_and_Tournament_Rules_rev20.pdf#page=4"
+   }
+  ],
+  "141": [
+   {
+    "issue": 35,
+    "cat": "meisu",
+    "text": "ダーツの501を最短の9投で終える一例は、180・180 のあと残り141を T20＋T19＋D12（60＋57＋24）で上がる組み立て。唯一の経路ではない。（[501](../5xx/501.md) を参照）",
+    "url": "https://site.dartswdf.com/wp-content/uploads/2020/05/2018-02-28_WDF_Playing_and_Tournament_Rules_rev20.pdf#page=4"
+   }
+  ],
+  "303": [
+   {
+    "issue": 37,
+    "cat": "folklore",
+    "text": "『ブリハッド・アーラニヤカ・ウパニシャッド』3.9.1 では、神々の数を問われたヤージュニャヴァルキヤが「三と三百、三と三千」と答え、問いを重ねるごとに [33](../0xx/033.md)・6・3・2・1½・1 と答えを変えていくとされる。303 は神々の固定した人数ではなく、問答で数え方が変わっていく出発点。『リグ・ヴェーダ』3.9.9 の3,339柱を 33＋303＋3,003 と読むのは、後世の訳注者（Haug）による解釈とされる。（Max Müller 英訳をもとに和訳・要約）",
+    "url": "https://upanishads.org.in/u/brihadaranyaka/p/3.9.1"
    }
   ]
  }

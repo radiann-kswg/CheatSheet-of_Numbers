@@ -642,6 +642,225 @@
         "Romanian Reports in Physics 73（2021年）Art. 906、式 (39) の前後": "https://rrp.nipne.ro/2021/AN73906.pdf#page=8",
         "NIST・2022 CODATA 推奨値一覧「Wien displacement law constants」": "https://physics.nist.gov/cuu/pdf/all.pdf#page=7"
       }
+    },
+    {
+      "issue": 32,
+      "name": "モル気体定数（J/(mol·K)）",
+      "symbol": "R",
+      "decimal": "8.31446261815324",
+      "description": "理想気体の式 $PV=Nk_{\\mathrm B}T$ を物質量 $n=N/N_{\\mathrm A}$ で書いた $PV=nRT$ の比例定数で、$R=N_{\\mathrm A}k_{\\mathrm B}$。現行SIでは二つの定義値の積なので厳密値。同じ $R$ を別の単位で表すと [0.0821 L·atm/(mol·K)](../8xx/821.md)、[1.99 cal/(mol·K)](../1xx/199.md) になる。",
+      "sources": {
+        "NIST・CODATA「molar gas constant」": "https://physics.nist.gov/cgi-bin/cuu/Value?r="
+      }
+    },
+    {
+      "issue": 32,
+      "name": "モル気体定数（L·atm/(mol·K)）",
+      "symbol": "R",
+      "decimal": "0.0820573660809596",
+      "description": "[8.314 J/(mol·K)](../8xx/831.md) を 1 L·atm = 101.325 J で割った値。先頭のゼロは有効数字に数えない。",
+      "sources": {
+        "NIST・CODATA「molar gas constant」": "https://physics.nist.gov/cgi-bin/cuu/Value?r=",
+        "NIST SP 811 §5（標準気圧）": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-5-units-outside-si"
+      }
+    },
+    {
+      "issue": 32,
+      "name": "モル気体定数（calₜₕ/(mol·K)）",
+      "symbol": "R",
+      "decimal": "1.98720425864083",
+      "description": "[8.314 J/(mol·K)](../8xx/831.md) を熱化学カロリー 1 calₜₕ = 4.184 J で割った値。",
+      "sources": {
+        "NIST・CODATA「molar gas constant」": "https://physics.nist.gov/cgi-bin/cuu/Value?r=",
+        "NIST SP 811 §5（熱化学カロリー）": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-5-units-outside-si"
+      }
+    },
+    {
+      "issue": 32,
+      "name": "モル気体定数（L·Torr/(mol·K)）",
+      "symbol": "R",
+      "decimal": "62.3635982215294",
+      "description": "[0.08206 L·atm/(mol·K)](../8xx/821.md) に 1 atm = 760 Torr を掛けた値。同じ $R$ を真空・低圧の実験で使う単位で表したもの。",
+      "sources": {
+        "NIST・CODATA「molar gas constant」": "https://physics.nist.gov/cgi-bin/cuu/Value?r=",
+        "NIST SP 811 §5（標準気圧）": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-5-units-outside-si"
+      }
+    },
+    {
+      "issue": 32,
+      "name": "ボルツマン定数（10⁻²³ J/K）",
+      "symbol": "k_B",
+      "decimal": "1.380649",
+      "description": "2019年のSI改定で定めた定義値 $1.380649\\times10^{-23}$ J/K。アボガドロ定数との積が [モル気体定数](../8xx/831.md)。",
+      "sources": {
+        "NIST・CODATA「Boltzmann constant」": "https://physics.nist.gov/cgi-bin/cuu/Value?k"
+      }
+    },
+    {
+      "issue": 32,
+      "name": "アボガドロ定数（10²³ mol⁻¹）",
+      "symbol": "N_A",
+      "decimal": "6.02214076",
+      "description": "2019年のSI改定で定めた定義値 $6.02214076\\times10^{23}$ mol⁻¹。ボルツマン定数との積が [モル気体定数](../8xx/831.md)、電気素量との積が [ファラデー定数](../9xx/964.md)。",
+      "sources": {
+        "NIST・CODATA「Avogadro constant」": "https://physics.nist.gov/cgi-bin/cuu/Value?na"
+      }
+    },
+    {
+      "issue": 32,
+      "name": "ファラデー定数（C/mol）",
+      "symbol": "F",
+      "decimal": "96485.3321233100",
+      "description": "$F=N_{\\mathrm A}e$。[モル気体定数](../8xx/831.md) と同じく、二つの定義値の積なので厳密値になる。",
+      "sources": {
+        "NIST・CODATA「Faraday constant」": "https://physics.nist.gov/cgi-bin/cuu/Value?f"
+      }
+    },
+    {
+      "issue": 32,
+      "name": "陽子の磁気モーメントと核磁子の比",
+      "symbol": "μp/μN",
+      "decimal": "2.79284734463",
+      "description": "CODATA 2022 推奨値（測定に基づく値で厳密値ではない）。同じ核磁子で測ると中性子は [−1.91](../1xx/191.md)、重陽子は [0.857](../8xx/857.md)。",
+      "sources": {
+        "NIST・CODATA 2022 推奨値一覧「to nuclear magneton ratio」": "https://physics.nist.gov/cuu/pdf/all.pdf#page=4"
+      }
+    },
+    {
+      "issue": 32,
+      "name": "中性子の磁気モーメントと核磁子の比",
+      "symbol": "μn/μN",
+      "decimal": "-1.91304276",
+      "description": "CODATA 2022 推奨値。陽子の [2.79](../2xx/279.md) と符号が逆。",
+      "sources": {
+        "NIST・CODATA 2022 推奨値一覧「to nuclear magneton ratio」": "https://physics.nist.gov/cuu/pdf/all.pdf#page=4"
+      }
+    },
+    {
+      "issue": 32,
+      "name": "重陽子の磁気モーメントと核磁子の比",
+      "symbol": "μd/μN",
+      "decimal": "0.8574382335",
+      "description": "CODATA 2022 推奨値。陽子 [2.79](../2xx/279.md) と中性子 [−1.91](../1xx/191.md) の単純な和（約0.880）とは一致しない。",
+      "sources": {
+        "NIST・CODATA 2022 推奨値一覧「to nuclear magneton ratio」": "https://physics.nist.gov/cuu/pdf/all.pdf#page=4"
+      }
+    },
+    {
+      "issue": 32,
+      "name": "中性クリプトンの強いスペクトル線（空気中の波長、nm）",
+      "symbol": "λ(Kr I)",
+      "decimal": "826.32426",
+      "description": "NIST の Kr I 強線表の8263.2426 Å。窒素原子の密度測定の校正に使われた例がある。1960〜1983年のメートルの定義に使った線は [別の遷移](../6xx/606.md)。",
+      "sources": {
+        "NIST・中性クリプトンの強線表": "https://physics.nist.gov/PhysRefData/Handbook/Tables/kryptontable2.htm",
+        "Miyake ほか（2024年）": "https://doi.org/10.1063/5.0208655"
+      }
+    },
+    {
+      "issue": 32,
+      "name": "旧メートル定義のクリプトン86の線（真空中の波長、nm）",
+      "symbol": "1 m/1650763.73",
+      "decimal": "605.780210593796",
+      "description": "1960年の第11回CGPMは、クリプトン86の特定の遷移の真空波長の1,650,763.73倍を1 mとした。逆算すると605.78 nm。1983年に光速による定義へ置き換えられた。[826 nm の線](../8xx/826.md) とは別の遷移。",
+      "sources": {
+        "BIPM・第11回CGPM決議6（1960年）": "https://www.bipm.org/en/committees/cg/cgpm/11-1960/resolution-6"
+      }
+    },
+    {
+      "issue": 34,
+      "name": "一様な球の形状因子の第1零点（$qR$）",
+      "symbol": "x_1",
+      "decimal": "4.49340945790906",
+      "description": "半径 $R$ の一様な球の形状因子 $P(x)=[3(\\sin x-x\\cos x)/x^3]^2$（$x=qR$）が0になる正の点、すなわち $\\tan x=x$ の第1正根。振幅は球ベッセル関数で $3j_1(x)/x$。単分散の理想モデルの零点で、実測強度が厳密に0になるという意味ではない。零点は順に [第1](../4xx/449.md)、[第2](../7xx/773.md)、[第3](../10xx/1090.md)、[第4](../14xx/1407.md)、[第5](../17xx/1722.md)。円形開口の回折で使う通常のベッセル関数 $J_1$ の零点（[3.83](../3xx/383.md) など）とは別。",
+      "sources": {
+        "NIST/NCNR 講義資料 §4.2.1 式(38)": "https://ncnr.nist.gov/summerschool/ss08/pdf/SANS_NR_Intro.pdf#page=13",
+        "NIST DLMF §10.49 式(10.49.3)": "https://dlmf.nist.gov/10.49#E3"
+      }
+    },
+    {
+      "issue": 34,
+      "name": "一様な球の形状因子の第2零点（$qR$）",
+      "symbol": "x_2",
+      "decimal": "7.72525183693771",
+      "description": "半径 $R$ の一様な球の形状因子 $P(x)=[3(\\sin x-x\\cos x)/x^3]^2$（$x=qR$）が0になる正の点、すなわち $\\tan x=x$ の第2正根。振幅は球ベッセル関数で $3j_1(x)/x$。単分散の理想モデルの零点で、実測強度が厳密に0になるという意味ではない。零点は順に [第1](../4xx/449.md)、[第2](../7xx/773.md)、[第3](../10xx/1090.md)、[第4](../14xx/1407.md)、[第5](../17xx/1722.md)。円形開口の回折で使う通常のベッセル関数 $J_1$ の零点（[3.83](../3xx/383.md) など）とは別。",
+      "sources": {
+        "NIST/NCNR 講義資料 §4.2.1 式(38)": "https://ncnr.nist.gov/summerschool/ss08/pdf/SANS_NR_Intro.pdf#page=13",
+        "NIST DLMF §10.49 式(10.49.3)": "https://dlmf.nist.gov/10.49#E3"
+      }
+    },
+    {
+      "issue": 34,
+      "name": "一様な球の形状因子の第3零点（$qR$）",
+      "symbol": "x_3",
+      "decimal": "10.9041216594289",
+      "description": "半径 $R$ の一様な球の形状因子 $P(x)=[3(\\sin x-x\\cos x)/x^3]^2$（$x=qR$）が0になる正の点、すなわち $\\tan x=x$ の第3正根。振幅は球ベッセル関数で $3j_1(x)/x$。単分散の理想モデルの零点で、実測強度が厳密に0になるという意味ではない。零点は順に [第1](../4xx/449.md)、[第2](../7xx/773.md)、[第3](../10xx/1090.md)、[第4](../14xx/1407.md)、[第5](../17xx/1722.md)。円形開口の回折で使う通常のベッセル関数 $J_1$ の零点（[3.83](../3xx/383.md) など）とは別。",
+      "sources": {
+        "NIST/NCNR 講義資料 §4.2.1 式(38)": "https://ncnr.nist.gov/summerschool/ss08/pdf/SANS_NR_Intro.pdf#page=13",
+        "NIST DLMF §10.49 式(10.49.3)": "https://dlmf.nist.gov/10.49#E3"
+      }
+    },
+    {
+      "issue": 34,
+      "name": "一様な球の形状因子の第4零点（$qR$）",
+      "symbol": "x_4",
+      "decimal": "14.0661939128315",
+      "description": "半径 $R$ の一様な球の形状因子 $P(x)=[3(\\sin x-x\\cos x)/x^3]^2$（$x=qR$）が0になる正の点、すなわち $\\tan x=x$ の第4正根。振幅は球ベッセル関数で $3j_1(x)/x$。単分散の理想モデルの零点で、実測強度が厳密に0になるという意味ではない。零点は順に [第1](../4xx/449.md)、[第2](../7xx/773.md)、[第3](../10xx/1090.md)、[第4](../14xx/1407.md)、[第5](../17xx/1722.md)。円形開口の回折で使う通常のベッセル関数 $J_1$ の零点（[3.83](../3xx/383.md) など）とは別。",
+      "sources": {
+        "NIST/NCNR 講義資料 §4.2.1 式(38)": "https://ncnr.nist.gov/summerschool/ss08/pdf/SANS_NR_Intro.pdf#page=13",
+        "NIST DLMF §10.49 式(10.49.3)": "https://dlmf.nist.gov/10.49#E3"
+      }
+    },
+    {
+      "issue": 34,
+      "name": "一様な球の形状因子の第5零点（$qR$）",
+      "symbol": "x_5",
+      "decimal": "17.2207552719308",
+      "description": "半径 $R$ の一様な球の形状因子 $P(x)=[3(\\sin x-x\\cos x)/x^3]^2$（$x=qR$）が0になる正の点、すなわち $\\tan x=x$ の第5正根。振幅は球ベッセル関数で $3j_1(x)/x$。単分散の理想モデルの零点で、実測強度が厳密に0になるという意味ではない。零点は順に [第1](../4xx/449.md)、[第2](../7xx/773.md)、[第3](../10xx/1090.md)、[第4](../14xx/1407.md)、[第5](../17xx/1722.md)。円形開口の回折で使う通常のベッセル関数 $J_1$ の零点（[3.83](../3xx/383.md) など）とは別。",
+      "sources": {
+        "NIST/NCNR 講義資料 §4.2.1 式(38)": "https://ncnr.nist.gov/summerschool/ss08/pdf/SANS_NR_Intro.pdf#page=13",
+        "NIST DLMF §10.49 式(10.49.3)": "https://dlmf.nist.gov/10.49#E3"
+      }
+    },
+    {
+      "issue": 34,
+      "name": "ベッセル関数 $J_1$ の第1正の零点",
+      "symbol": "j_{1,1}",
+      "decimal": "3.83170597020751",
+      "description": "一様に照らした円形開口のフラウンホーファー回折の振幅は $2J_1(v)/v$ に比例し、$J_1$ の零点で暗環になる。第1零点を $\\pi$ で割った [1.22](../1xx/122.md) が、エアリーディスクの半径 $\\theta\\approx1.22\\lambda/D$ の係数。一様な球の散乱で使う球ベッセル関数の零点（[4.49](../4xx/449.md) など）とは別の関数。",
+      "sources": {
+        "NIST DLMF §10.21（ベッセル関数の零点）": "https://dlmf.nist.gov/10.21"
+      }
+    },
+    {
+      "issue": 34,
+      "name": "ベッセル関数 $J_1$ の第2正の零点",
+      "symbol": "j_{1,2}",
+      "decimal": "7.01558666981560",
+      "description": "一様に照らした円形開口のフラウンホーファー回折の振幅は $2J_1(v)/v$ に比例し、$J_1$ の零点で暗環になる。第1零点を $\\pi$ で割った [1.22](../1xx/122.md) が、エアリーディスクの半径 $\\theta\\approx1.22\\lambda/D$ の係数。一様な球の散乱で使う球ベッセル関数の零点（[4.49](../4xx/449.md) など）とは別の関数。",
+      "sources": {
+        "NIST DLMF §10.21（ベッセル関数の零点）": "https://dlmf.nist.gov/10.21"
+      }
+    },
+    {
+      "issue": 34,
+      "name": "ベッセル関数 $J_1$ の第3正の零点",
+      "symbol": "j_{1,3}",
+      "decimal": "10.1734681350627",
+      "description": "一様に照らした円形開口のフラウンホーファー回折の振幅は $2J_1(v)/v$ に比例し、$J_1$ の零点で暗環になる。第1零点を $\\pi$ で割った [1.22](../1xx/122.md) が、エアリーディスクの半径 $\\theta\\approx1.22\\lambda/D$ の係数。一様な球の散乱で使う球ベッセル関数の零点（[4.49](../4xx/449.md) など）とは別の関数。",
+      "sources": {
+        "NIST DLMF §10.21（ベッセル関数の零点）": "https://dlmf.nist.gov/10.21"
+      }
+    },
+    {
+      "issue": 34,
+      "name": "エアリーディスクの第1暗環の係数",
+      "symbol": "j_{1,1}/π",
+      "decimal": "1.21966989126650",
+      "description": "円形開口の回折像で最初の暗環の角半径は $\\sin\\theta=j_{1,1}\\lambda/(\\pi D)\\approx1.22\\lambda/D$。$j_{1,1}=$ [3.8317](../3xx/383.md) は $J_1$ の第1正の零点。",
+      "sources": {
+        "NIST DLMF §10.21（ベッセル関数の零点）": "https://dlmf.nist.gov/10.21"
+      }
     }
   ]
 }
