@@ -33,6 +33,17 @@ class WikipediaMathExtractionTests(unittest.TestCase):
         self.assertEqual(set(wiki.extract_property_candidate_sentences_from_plain_text(text)),
                          {"カプレカ数の一例であり、 999^{2} = 998001。", "9 = 3 × 3。"})
 
+    def test_inline_break_after_comma_followed_by_source_newline(self):
+        source = "* 8番目の第一定義によるカプレカ数であり、<br/>\n999<sup>2</sup> = 998001。\n* 9 = 3 × 3"
+        text = wiki.wikitext_to_plain_text_keep_newlines(source)
+        self.assertEqual(set(wiki.extract_property_candidate_sentences_from_plain_text(text)),
+                         {"8番目の第一定義によるカプレカ数であり、 999^{2} = 998001。", "9 = 3 × 3。"})
+
+    def test_inline_break_after_comma_keeps_next_list_item_separate(self):
+        source = "* 定義の例であり、<br/>\n* 9 = 3 × 3"
+        text = wiki.wikitext_to_plain_text_keep_newlines(source)
+        self.assertIn("9 = 3 × 3。", set(wiki.extract_property_candidate_sentences_from_plain_text(text)))
+
     def test_tex_punctuation_does_not_split_sentences(self):
         source = r"* <math>\text{文中。の点} = 2</math> を含む長い文。独立した文化の説明の例をここに記す。"
         text = wiki.wikitext_to_plain_text_keep_newlines(source)
