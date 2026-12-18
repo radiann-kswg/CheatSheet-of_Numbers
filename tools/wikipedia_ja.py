@@ -427,6 +427,8 @@ def wikitext_to_plain_text_keep_newlines(wikitext: str) -> str:
     text = re.sub(r"<math\b[^>]*>((?:(?!</?math\b).)*?)</math\s*>", math_span, text, flags=re.I | re.S)
     # 閉じていないタグの行から不完全な数式を取り出さない。
     text = re.sub(r"^[^\n]*</?math\b.*?(?=\n[ \t]*[*#;:=]|\Z)", "", text, flags=re.I | re.S | re.M)
+    # 読点直後の行内改行は文の続き。ここで切ると「…であり、。」が引用候補になる。
+    text = re.sub(r"、[ \t]*<br\s*/?>", "、 ", text, flags=re.I)
     text = re.sub(r"<br\s*/?>", "\n", text, flags=re.I)
     # [[項目|表示名]] の区切りは、外側の分数テンプレートの引数に数えない。
     text = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", text)

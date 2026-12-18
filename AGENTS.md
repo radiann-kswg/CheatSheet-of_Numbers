@@ -136,6 +136,8 @@ VS Code 上で **KaTeX** 記法（拡張機能 `jeff-tian.markdown-katex`、`.vs
 | OEIS の %C コメント（`oeis/oeisdata` clone 経由） | 数学的性質の補足（**和訳**） | CC BY-SA 4.0 | **採用**。和訳・要約を `tools/oeis_comments_ja_v1.json` に収録し、数列フラグの解説に帰属付きで追記。EULA §3 の帰属（OEIS の名称＋ A 番号 URL）と改変（翻訳）表示を必ず付ける |
 | en/zh Wikipedia・en.wiktionary・en.wikiquote | 数字の文化・迷信・語源・引用（**和訳**） | CC BY-SA 4.0 | **採用**。和訳エントリを `tools/number_lore_v1.json` に収録（中国の数字文化＝kikkyo/goro、数詞の語源＝gogen カテゴリ）。text 末尾に出典と「和訳・改変あり」を明記 |
 | Project Gutenberg / sacred-texts / Wikisource の PD 古典 | 数のいわれの一次資料（**和訳**） | PD（要ファイル単位確認） | **採用**。Westcott『Numbers: Their Occult Power and Mystic Virtues』(1911) 由来のエントリを `number_lore_v1.json` に収録済み。追加候補: Conant『The Number Concept』(1896)。PG 由来は本文から「Project Gutenberg」の商標表記を除去。sacred-texts は ⚠ 付きファイルと解説文（J.B. Hare 著作権）を除外 |
+| ヴェーダ文献の英訳と訳注 | 神々の数とその解釈 | 旧版英訳本文は PD | **採用**。[Müller 訳（1884年）](https://upanishads.org.in/u/brihadaranyaka/p/3.9.1) と [Griffith 訳（1896年）](https://sacred-texts.com/hin/rigveda/rv01139.htm) の該当節のみを和訳・要約。Haug の訳注は解釈の参照先。現代のサイト解説・図版は対象外。一括取得しない |
+| WDF 競技規則・PDC の記事 | ダーツの競技規則と通称 | 各権利者に帰属 | **参照リンク**。規則を自分の言葉で説明し、得点は独立に検算する。原文・図表の転載や一括取得は行わない |
 | ProofWiki | 定義・定理・個別数の例（**和訳**） | CC BY-SA 3.0（翻案は 4.0 で公開可） | 未採用（採用可）。個別数のページあり（例: Perfect Number/Examples/496）。数学的定義の出典として有力 |
 | Cheiro『Cheiro’s Book of Numbers』 | 複合数10〜52の歴史的な解釈 | PD 原著 | **採用**。[1927年米国版の書誌・権利情報](https://catalog.hathitrust.org/api/volumes/full/htid/uiug.30112041800472.json)と[英国版第7刷](https://archive.org/details/in.ernet.dli.2015.70770)の第13章を照合。底本・頁・和訳の旨を記載し、番号の象徴と相互参照を短く要約する |
 | Groupprops (subwiki) | 位数 n の群の個数・分類 | CC BY-SA 3.0 | 未採用（採用可）。「位数 n の群は◯種類」という各数字に対応する事実の出典に好適 |

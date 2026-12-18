@@ -67,6 +67,21 @@ class WikipediaIssueWeightTests(unittest.TestCase):
             (175, "property", "ケーキの値段が175円。", False),
             (176, "other", "ケーキ数である。", False),
             (191, "property", "191は回文素数である。", False),
+            (133, "property", "例外型リー代数 E7 の次元。", True),
+            (133, "property", "E7 系新幹線。", False),
+            (623, "other", "気体定数の単位。", True),
+            (1381, "other", "ボルツマン定数。", True),
+            (460, "other", "メタンの臨界圧力。", True),
+            (1219, "other", "円形開口の回折像。", True),
+            (1016, "other", "円形開口の回折像。", False),
+            (170, "other", "ダーツの最大の上がり。", True),
+            (170, "other", "ホテルのチェックアウト。", False),
+            (1043, "other", "水銀の融点。", False),
+            (1043, "other", "硬引き銀線の密度。", True),
+            (303, "other", "ウパニシャッドの問答。", True),
+            (64, "other", "小惑星のアンジェリーナ。", True),
+            (64, "other", "映画の主人公アンジェリーナ。", False),
+            (297, "property", "相補的なカプレカ数。", True),
         ]
         for number, kind, text, matches in cases:
             with self.subTest(number=number, text=text):
