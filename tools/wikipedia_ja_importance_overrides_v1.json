@@ -68,7 +68,8 @@
     {"issue": 36, "numbers": [1043, 1049, 1050, 1235], "kind": "other", "bonus": 30, "pattern": "(?=.*(?:(?<!水)銀(?!河|行)|(?<![A-Za-z])Ag(?![A-Za-z])))(?=.*(?:密度|凝固点|融点|定点))"},
     {"issue": 37, "numbers": [8, 11, 12, 33, 303], "kind": "other", "bonus": 30, "pattern": "ヴェーダ|ウパニシャッド|アーディティヤ|(?:ヴァス|ルドラ|33柱|三十三柱).{0,12}(?:神|天空|インドラ)"},
     {"issue": 40, "numbers": [64, 65, 1217], "kind": "other", "bonus": 30, "pattern": "小惑星|キュベレ|キベレ|Cybele|Maximiliana|マクシミリアナ|ヴィルヘルム・テンペル"},
-    {"issue": 41, "numbers": [45, 55, 297, 703, 999], "kind": "property", "bonus": 30, "pattern": "カプレカ数|カプレカー数|Kaprekar"}
+    {"issue": 41, "numbers": [45, 55, 297, 703, 999], "kind": "property", "bonus": 30, "pattern": "カプレカ数|カプレカー数|Kaprekar"},
+    {"issue": 39, "numbers": [162, 246, 600], "kind": "property", "bonus": 30, "pattern": "素数(?:の|間の)?(?:間隔|ギャップ)|双子素数予想|有界な?(?:間隔|ギャップ)|bounded gaps|メイナード|Maynard|Polymath|張益唐|Yitang Zhang"}
   ],
   "thresholds": {
     "22": { "property": 20 },
