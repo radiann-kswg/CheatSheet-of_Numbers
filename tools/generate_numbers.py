@@ -1683,6 +1683,9 @@ SCIENCE_FILTER_LABELS = {
     "messier": "メシエ天体",
     "pregnancy_duration": "妊娠期間",
     "ic_part_numbers": "IC型番",
+    "critical_point": "臨界点",
+    "density": "密度",
+    "temperature_fixed_point": "温度定点",
 }
 
 

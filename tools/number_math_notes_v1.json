@@ -765,6 +765,15 @@
           "Richard P. Stanley, MIT OpenCourseWare 18.315 Lecture 1 §1.1・Example 1.2": "https://ocw.mit.edu/courses/18-315-combinatorial-theory-hyperplane-arrangements-fall-2004/0d0d20fa9004b352a20c85b22d8d6a17_lec1.pdf#page=3",
           "OEIS A000125（ケーキ数）": "https://oeis.org/A000125"
         }
+      },
+      {
+        "issue": 31,
+        "title": "例外型リー代数 $G_2$ の次元",
+        "text": "最小の例外型 $G_2$ の根系は平面上の12本（短い根6本と、長さが $\\sqrt3$ 倍の長い根6本）。ランク2を足して $12+2=14$。$E$ 型と同じ「根の本数＋ランク」の数え方で、[$F_4$ は52](052.md)、[$E_7$ は133](../1xx/133.md)。",
+        "sources": {
+          "Pavel Etingof, MIT OpenCourseWare 18.745 Lecture 23 §§23.4–23.6（例外型の根系の座標表示）": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec23.pdf#page=5",
+          "同 Lecture 19、Corollary 19.18・Theorem 19.19（根空間は1次元）": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec19.pdf#page=5"
+        }
       }
     ],
     "232": [
@@ -1030,6 +1039,100 @@
         "sources": {
           "OEIS A125134（ブラジル数）": "https://oeis.org/A125134",
           "Integers 20 (2020), A32, p. 1（ブラジル数の定義）": "https://math.colgate.edu/~integers/u32/u32.pdf#page=1"
+        }
+      }
+    ],
+    "133": [
+      {
+        "issue": 31,
+        "title": "例外型リー代数 $E_7$ の次元",
+        "text": "$E_7$ の根は、$E_8$ の240本の根のうち $x_1+x_2=0$ を満たすもの。$x_3$〜$x_8$ の2座標に $\\pm1$ を置く $4\\binom62=60$ 本、最初の2座標だけが $\\pm(1,-1)$ の2本、全座標が $\\pm\\tfrac12$ で最初の2符号が逆、残る6符号のうち負号が奇数個の $2\\times32=64$ 本で、計126本。複素単純リー代数の次元は根の本数（各根空間は1次元）にランク（カルタン部分代数の次元）を足したものなので、$126+7=133$。同じ数え方で [$E_6$ は78](../0xx/078.md)、[$E_8$ は248](../2xx/248.md)、[$F_4$ は52](../0xx/052.md)、[$G_2$ は14](../0xx/014.md)。",
+        "sources": {
+          "Pavel Etingof, MIT OpenCourseWare 18.745 Lecture 23 §§23.4–23.6（例外型の根系の座標表示）": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec23.pdf#page=5",
+          "同 Lecture 19、Corollary 19.18・Theorem 19.19（根空間は1次元）": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec19.pdf#page=5"
+        }
+      }
+    ],
+    "78": [
+      {
+        "issue": 31,
+        "title": "例外型リー代数 $E_6$ の次元",
+        "text": "[$E_7$](../1xx/133.md) の根にさらに $x_2=x_3$ を課すと $E_6$ の根が残る。整数座標型40本と半整数座標型32本の計72本に、ランク6を足して $72+6=78$。",
+        "sources": {
+          "Pavel Etingof, MIT OpenCourseWare 18.745 Lecture 23 §§23.4–23.6（例外型の根系の座標表示）": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec23.pdf#page=5",
+          "同 Lecture 19、Corollary 19.18・Theorem 19.19（根空間は1次元）": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec19.pdf#page=5"
+        }
+      }
+    ],
+    "248": [
+      {
+        "issue": 31,
+        "title": "例外型リー代数 $E_8$ の次元",
+        "text": "$E_8$ の根は8次元で、異なる2座標に $\\pm1$ を置く $4\\binom82=112$ 本と、全座標が $\\pm\\tfrac12$ で負号の個数が偶数の128本、計240本。ランク8を足して $240+8=248$。直交条件を課して部分を取り出すと [$E_7$（133）](../1xx/133.md)、[$E_6$（78）](../0xx/078.md) になる。",
+        "sources": {
+          "Pavel Etingof, MIT OpenCourseWare 18.745 Lecture 23 §§23.4–23.6（例外型の根系の座標表示）": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec23.pdf#page=5",
+          "同 Lecture 19、Corollary 19.18・Theorem 19.19（根空間は1次元）": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec19.pdf#page=5"
+        }
+      }
+    ],
+    "52": [
+      {
+        "issue": 31,
+        "title": "例外型リー代数 $F_4$ の次元",
+        "text": "$F_4$ の根は4次元で、長い根 $\\pm e_i\\pm e_j$ が24本、短い根 $\\pm e_i$ が8本と $\\tfrac12(\\pm1,\\pm1,\\pm1,\\pm1)$ が16本、計48本。ランク4を足して $48+4=52$。$E$ 型と同じ「根の本数＋ランク」の数え方で、[$E_7$ の133](../1xx/133.md) などと並ぶ。",
+        "sources": {
+          "Pavel Etingof, MIT OpenCourseWare 18.745 Lecture 23 §§23.4–23.6（例外型の根系の座標表示）": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec23.pdf#page=5",
+          "同 Lecture 19、Corollary 19.18・Theorem 19.19（根空間は1次元）": "https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec19.pdf#page=5"
+        }
+      }
+    ],
+    "703": [
+      {
+        "issue": 41,
+        "title": "右側を3桁に固定したカプレカ数の対",
+        "text": "$703^2=494\\,209$ を左右 $494\\,|\\,209$ に分けると $494+209=703$。[297](../2xx/297.md) でも $297^2=088\\,209$ で $88+209=297$ と、右側が同じ209になる。$703+297=1000$ なので、二乗の差 $(703-297)(703+297)=406\\,000$ は1000の倍数。一般に $B=1000$、$n^2=Bq+r$（$0\\le r<B$）で $q+r=n$ なら $(B-n)^2=B(B-2n+q)+r$ となり、$B-n$ も同じ右側 $r$ で条件を満たす。1〜999で右側を3桁に固定した該当は 1、297、703、[999](../9xx/999.md) の4つ。Iannucci は $10^3-1=27\\times37$ を用いて297と703を相補的な3-カプレカ数の例に挙げている。",
+        "sources": {
+          "Douglas E. Iannucci「The Kaprekar Numbers」Journal of Integer Sequences 3（2000年）": "https://cs.uwaterloo.ca/journals/JIS/VOL3/iann2a.html"
+        }
+      }
+    ],
+    "297": [
+      {
+        "issue": 41,
+        "title": "右側を3桁に固定したカプレカ数の対",
+        "text": "$297^2=088\\,209$ を $088\\,|\\,209$ に分けると $88+209=297$。和が1000になる相方 [703](../7xx/703.md) も $703^2=494\\,209$ で右側が同じ209。$B=1000$ で $n^2=Bq+r$（$0\\le r<B$）、$q+r=n$ のとき $(B-n)^2=B(B-2n+q)+r$ が成り立つため、条件を満たす数は $n$ と $B-n$ の対で現れる。2桁に固定した同じ対が [45](../0xx/045.md) と [55](../0xx/055.md)。",
+        "sources": {
+          "Douglas E. Iannucci「The Kaprekar Numbers」Journal of Integer Sequences 3（2000年）": "https://cs.uwaterloo.ca/journals/JIS/VOL3/iann2a.html"
+        }
+      }
+    ],
+    "45": [
+      {
+        "issue": 41,
+        "title": "右側を2桁に固定したカプレカ数の対",
+        "text": "$45^2=20\\,|\\,25$ で $20+25=45$、[55](055.md) は $55^2=30\\,|\\,25$ で $30+25=55$。和が100で右側が同じ25になるのは、3桁で固定した [297](../2xx/297.md) と [703](../7xx/703.md)（和1000、右側209）と同じ仕組み。右側を2桁に固定すると1〜99の該当は 1、45、55、99 の4つ。4桁に固定した対（2223と7777、2728と7272、4950と5050）は収録範囲外。",
+        "sources": {
+          "Douglas E. Iannucci「The Kaprekar Numbers」Journal of Integer Sequences 3（2000年）": "https://cs.uwaterloo.ca/journals/JIS/VOL3/iann2a.html"
+        }
+      }
+    ],
+    "55": [
+      {
+        "issue": 41,
+        "title": "右側を2桁に固定したカプレカ数の対",
+        "text": "$55^2=30\\,|\\,25$ で $30+25=55$。相方 [45](045.md) は $45^2=20\\,|\\,25$ と右側が同じ25。$45+55=100$ なので、3桁で固定した [297](../2xx/297.md)・[703](../7xx/703.md) の対（和1000）と同じ形をしている。",
+        "sources": {
+          "Douglas E. Iannucci「The Kaprekar Numbers」Journal of Integer Sequences 3（2000年）": "https://cs.uwaterloo.ca/journals/JIS/VOL3/iann2a.html"
+        }
+      }
+    ],
+    "999": [
+      {
+        "issue": 41,
+        "title": "右側を3桁に固定したカプレカ数の端の対",
+        "text": "$999^2=998\\,|\\,001$ で $998+1=999$。相方は $1^2=000\\,|\\,001$ の1で、和が1000になる。同じ切り方の内側の対が [297](../2xx/297.md) と [703](../7xx/703.md)。",
+        "sources": {
+          "Douglas E. Iannucci「The Kaprekar Numbers」Journal of Integer Sequences 3（2000年）": "https://cs.uwaterloo.ca/journals/JIS/VOL3/iann2a.html"
         }
       }
     ]
