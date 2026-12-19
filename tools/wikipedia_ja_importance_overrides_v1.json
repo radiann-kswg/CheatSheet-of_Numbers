@@ -68,7 +68,16 @@
     {"issue": 36, "numbers": [1043, 1049, 1050, 1235], "kind": "other", "bonus": 30, "pattern": "(?=.*(?:(?<!水)銀(?!河|行)|(?<![A-Za-z])Ag(?![A-Za-z])))(?=.*(?:密度|凝固点|融点|定点))"},
     {"issue": 37, "numbers": [8, 11, 12, 33, 303], "kind": "other", "bonus": 30, "pattern": "ヴェーダ|ウパニシャッド|アーディティヤ|(?:ヴァス|ルドラ|33柱|三十三柱).{0,12}(?:神|天空|インドラ)"},
     {"issue": 40, "numbers": [64, 65, 1217], "kind": "other", "bonus": 30, "pattern": "小惑星|キュベレ|キベレ|Cybele|Maximiliana|マクシミリアナ|ヴィルヘルム・テンペル"},
-    {"issue": 41, "numbers": [45, 55, 297, 703, 999], "kind": "property", "bonus": 30, "pattern": "カプレカ数|カプレカー数|Kaprekar"}
+    {"issue": 41, "numbers": [45, 55, 297, 703, 999], "kind": "property", "bonus": 30, "pattern": "カプレカ数|カプレカー数|Kaprekar"},
+    {"issue": 43, "numbers": [254], "kind": "other", "bonus": 30, "pattern": "(?<![0-9.])1\\s*インチ(?![ァ-ヶー])(?:は|が|当たり|の長さ|[＝=])\\s*(?:25[.]4|2[.]54)|(?:[0-9０-９]\\s*|基板.{0,12})(?:ミル(?![ァ-ヶー])|mils?(?![a-z]))"},
+    {"issue": 43, "numbers": [152, 254, 762, 1524], "kind": "other", "bonus": 30, "pattern": "(?<![a-z])P?DIP(?![a-z])|ピン(?:間隔|ピッチ)|JEDEC\\s*MS-0(?:01|11)"},
+    {"issue": 43, "numbers": [127, 159, 635, 953, 1270, 1588], "kind": "other", "bonus": 30, "pattern": "三脚(?:用|の)?(?:ねじ|ネジ|螺子|取付|取り付け)|ユニファイ(?:並目|ねじ|ネジ)|(?:1/4[-–]20|3/8[-–]16)\\s*UNC"},
+    {"issue": 43, "numbers": [264, 265, 352, 353], "kind": "other", "bonus": 30, "pattern": "DTPポイント|(?=.*(?<![a-z])CSS(?![a-z]))(?=.*(?:絶対長|ピクセル|ポイント|インチ|[0-9]\\s*(?:pt|px)(?![a-z])))"},
+    {"issue": 43, "numbers": [216, 279, 356], "kind": "other", "bonus": 30, "pattern": "(?:レター|リーガル)サイズ|US\\s*(?:レター|リーガル|Letter|Legal)"},
+    {"issue": 43, "numbers": [102, 152, 1016, 1524], "kind": "other", "bonus": 30, "pattern": "写真(?:用紙|プリント|印画紙)|4\\s*[×x]\\s*6\\s*(?:インチ|in\\b)"},
+    {"issue": 43, "numbers": [406], "kind": "other", "bonus": 30, "pattern": "(?:16\\s*インチ.{0,12}(?:リム|ホイール|タイヤ)|(?:ホイール|リム|タイヤ).{0,12}(?:16\\s*インチ|R16))"},
+    {"issue": 43, "numbers": [381, 889], "kind": "other", "bonus": 30, "pattern": "ツーバイフォー|2\\s*[×x]\\s*4\\s*(?:材|工法)"},
+    {"issue": 43, "numbers": [445, 483], "kind": "other", "bonus": 30, "pattern": "19\\s*インチ(?:の)?ラック|ラックユニット|EIA[\\s-]*310"}
   ],
   "thresholds": {
     "22": { "property": 20 },
