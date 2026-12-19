@@ -170,10 +170,10 @@
       },
       {
         "issue": 39,
-        "title": "差が162以下の連続素数は無限にあるという主張",
-        "text": "第 $n$ 素数を $p_n$ として $H_1=\\liminf_{n\\to\\infty}(p_{n+1}-p_n)$ と置く。Song と Yue は2026年12月15日に公開したプレプリント（v1、査読前）で $H_1\\le162$ を主張した。要旨には、[246](../2xx/246.md)（Polymath8b）のあとに 240、236、212、186、182、176、168 と続く2026年の上限が並ぶ（212・186・182 は proved ではなく reported とされる）。第三者による検証の前の主張であり、確定した定理としては扱わない。双子素数予想（$H_1=2$）が解けたという意味でもない。162 は差の上限として現れ、162 自体は合成数。",
+        "title": "素数の間隔と上限162（査読前の主張）",
+        "text": "第 $n$ 素数を $p_n$ とし、隣り合う素数の差の下極限を $H_1=\\liminf_{n\\to\\infty}(p_{n+1}-p_n)$ とする。Song と Yue は2026年12月15日公開のプレプリント（v1）で、$H_1\\le162$、すなわち差が162以下の連続する素数の組が無限に存在すると主張した。第三者による検証状況は未確認。すべての間隔が162以下だとは言えず、差がちょうど162の組が無限にあるとも限らない。双子素数予想（$H_1=2$）の証明には至っていない。162 自体は合成数で、ここでは下極限の上限を表す。要旨では [246](../2xx/246.md) に続く2026年の上限として 240、236、212、186、182、176、168 を挙げ、うち 212・186・182 を報告（reported）と区別している。",
         "sources": {
-          "Song・Yue「Bounded Gaps Between Primes: An Upper Bound of 162」（Hexagon、2026-12-15 公開の v1、査読前）": "https://hexagonmath.org/2612.02215",
+          "Song・Yue「Bounded Gaps Between Primes: An Upper Bound of 162」（Hexagon、2026-12-15 公開の v1、査読前）": "https://hexagonmath.org/2612.02215v1",
           "D. H. J. Polymath「Variants of the Selberg sieve, and bounded intervals containing many primes」Research in the Mathematical Sciences 1（2014年）": "https://doi.org/10.1186/s40687-014-0012-7"
         }
       }
@@ -1148,8 +1148,8 @@
     "600": [
       {
         "issue": 39,
-        "title": "差が600以下の連続素数は無限にある（メイナード）",
-        "text": "第 $n$ 素数を $p_n$ として $H_1=\\liminf_{n\\to\\infty}(p_{n+1}-p_n)$ と置く。メイナードは2013年に新しい篩の重みを使い、$H_1\\le600$、すなわち差が600以下の連続する素数の組が無限に存在することを証明した。すべての素数の間隔が600以下という意味ではなく、また差がちょうど600の組が無限にあるという意味でもない。最初の有限の上限は張益唐の $7\\times10^7$（2013年）。その後 Polymath8b が [246](../2xx/246.md) まで下げた。",
+        "title": "素数の間隔と上限600（メイナード）",
+        "text": "第 $n$ 素数を $p_n$ とし、隣り合う素数の差の下極限を $H_1=\\liminf_{n\\to\\infty}(p_{n+1}-p_n)$ とする。メイナードは篩の重みを改良し、$H_1\\le600$、すなわち差が600以下の連続する素数の組が無限に存在することを証明した（2013年発表、査読を経て2015年掲載）。すべての間隔が600以下だとは言えず、差がちょうど600の組が無限にあるとも限らない。双子素数予想（$H_1=2$）の証明には至っていない。最初に有限の上限 $H_1<7\\times10^7$ を示したのは張益唐（2013年）。メイナードの発表後、Polymath8b が上限を [246](../2xx/246.md) に下げた。",
         "sources": {
           "James Maynard「Small gaps between primes」Annals of Mathematics 181（2015年）": "https://doi.org/10.4007/annals.2015.181.1.7",
           "Yitang Zhang「Bounded gaps between primes」Annals of Mathematics 179（2014年）": "https://doi.org/10.4007/annals.2014.179.3.7"
@@ -1159,8 +1159,8 @@
     "246": [
       {
         "issue": 39,
-        "title": "差が246以下の連続素数は無限にある（Polymath8b）",
-        "text": "第 $n$ 素数を $p_n$ として $H_1=\\liminf_{n\\to\\infty}(p_{n+1}-p_n)$ と置く。共同研究プロジェクト Polymath8b は、[メイナードの方法](../6xx/600.md)を改良して $H_1\\le246$ を証明した。査読を経て2014年に出版された上限で、長く知られた最良値だった。双子素数予想は $H_1=2$ に当たり、246 はまだそこから遠い。2026年にはさらに小さい上限の主張が相次ぎ、[162](../1xx/162.md) も主張されている。",
+        "title": "素数の間隔と上限246（Polymath8b）",
+        "text": "第 $n$ 素数を $p_n$ とし、隣り合う素数の差の下極限を $H_1=\\liminf_{n\\to\\infty}(p_{n+1}-p_n)$ とする。共同研究プロジェクト Polymath8b は[メイナードの方法](../6xx/600.md)を改良し、$H_1\\le246$ を証明した（2014年、査読済み）。つまり、差が246以下の連続する素数の組が無限に存在する。すべての間隔が246以下だとは言えず、差がちょうど246の組が無限にあるとも限らない。双子素数予想（$H_1=2$）の証明には至っていない。2026年には、上限を [162](../1xx/162.md) に下げたとする査読前の論文も発表された。",
         "sources": {
           "D. H. J. Polymath「Variants of the Selberg sieve, and bounded intervals containing many primes」Research in the Mathematical Sciences 1（2014年）": "https://doi.org/10.1186/s40687-014-0012-7",
           "James Maynard「Small gaps between primes」Annals of Mathematics 181（2015年）": "https://doi.org/10.4007/annals.2015.181.1.7"
