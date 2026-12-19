@@ -88,6 +88,19 @@ class WikipediaIssueWeightTests(unittest.TestCase):
             (635, "other", "カメラの三脚ねじの径。", True),
             (483, "other", "ミルクの生産量。", False),
             (483, "other", "19インチラックの幅。", True),
+            (483, "other", "インチキ商法。", False),
+            (635, "other", "19インチラックの幅。", False),
+            (635, "other", "映画『二人三脚』の主題歌。", False),
+            (254, "other", "ジョン・スチュアート・ミルの著作。", False),
+            (254, "other", "基板のピッチは100 mil。", True),
+            (762, "other", "PDIPのピン列。", True),
+            (762, "other", "adiponectin の測定。", False),
+            (353, "other", "CSSの1ポイントについて。", True),
+            (265, "other", "CSSの色指定。", False),
+            (216, "other", "レターサイズの用紙。", True),
+            (102, "other", "4×6インチの写真用紙。", True),
+            (406, "other", "16インチのリム。", True),
+            (381, "other", "2×4材の仕上げ寸法。", True),
         ]
         for number, kind, text, matches in cases:
             with self.subTest(number=number, text=text):

@@ -78,11 +78,13 @@
     "sbdb64": ["JPL Small-Body Database (64)","https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=64"],
     "renesas_pdip14": ["Renesas・14ピンPDIP外形図 E14.3（JEDEC MS-001-AA）","https://www.renesas.com/package-image/pdf/outdrawing/e14.3.pdf"],
     "renesas_pdip24": ["Renesas・24ピン広幅PDIP外形図 E24.6（JEDEC MS-011-AA）","https://www.renesas.com/en-us/package-image/pdf/outdrawing/e24.6.pdf"],
+    "ti_sn74ls00": ["Texas Instruments・SN7400 / SN74LS00（14ピンPDIPの実装例）","https://www.ti.com/lit/ds/symlink/sn74ls00.pdf#page=36"],
     "ti_mpdi008": ["Texas Instruments・PDIP外形図 MPDI008","https://www.ti.com/lit/ml/mpdi008/mpdi008.pdf"],
     "iso1222": ["ISO 1222:2010 Photography — Tripod connections（公開プレビュー、表1・表2）","https://cdn.standards.iteh.ai/samples/55918/c73a7958dcef45ada49bf2fdcc959786/ISO-1222-2010.pdf"],
     "manfrotto_plate": ["Manfrotto・クイックリリースプレート SY0016-0001 の仕様","https://www.manfrotto.com/global-ja/quick-release-plate-65mm-sy0016-0001/"],
     "epson_paper": ["Epson・WF-2520/WF-2540 Paper Specifications","https://files.support.epson.com/htmldocs/wf2520/wf2520ug/specifications/references/wf2512_2540/spex_paper_wf2512_2540.html"],
-    "michelin_tire": ["Michelin「All our commercial tires by size」","https://business.michelinman.com/tire-sizes"],
+    "michelin_tire": ["日本ミシュランタイヤ「タイヤの構造タイプとリム径の読み方」","https://www.michelin.co.jp/auto/advice/tyre-basics/tyre-markings-explained"],
+    "nist_h130_lumber": ["NIST Handbook 130 §2.10 表1（製造時の最小仕上げ寸法）","https://www.nist.gov/document/00-20-h130-iv-b-final-7pdf#page=24"],
     "nist_lumber": ["NIST「Nailing Down Lumber Standards」","https://www.nist.gov/pml/about-pml/pml-working-you/pml-working-you-archives/nailing-down-lumber-standards"],
     "sanwa_eia": ["サンワサプライ「サーバーラック EIA規格について」","https://www.sanwa.co.jp/product/desk_rack/server/server_select_eia.html"],
     "racksolutions_eia": ["RackSolutions「What is EIA-310?」","https://help.racksolutions.com/hc/en-us/articles/10431608060692-What-is-EIA-310"]
@@ -237,7 +239,7 @@
     ],
     "127": [
       {"issue": 20, "category": "absorption_band", "text": "地球大気の酸素分子は近赤外でも約 $1.27\\,\\mathrm{\\mu m}$ に吸収帯を持つ。励起先は $a^1\\Delta_g$ で、[A帯](../7xx/762.md) の励起先 $b^1\\Sigma_g^+$ とは異なる。酸素の吸収を基準に温室効果気体の濃度を推定する分光観測にも使われる。", "sources": ["o2a", "o2infrared"]},
-      {"issue": 43, "category": "inch_dimension", "text": "三脚ねじ 1/4-20 UNC は1インチあたり20山なので、ピッチは 25.4 ÷ 20 ＝ 1.27 mm。ISO 1222 の表は 1.270 mm と記す（4桁は [1270](../12xx/1270.md)）。呼び径は [6.35 mm](../6xx/635.md)。3/8-16 UNC のピッチは [1.5875 mm](159.md)。整数127そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["iso1222"]}
+      {"issue": 43, "category": "inch_dimension", "text": "三脚ねじ 1/4-20 UNC は1インチあたり20山なので、ピッチは 25.4 ÷ 20 ＝ 1.27 mm。ISO 1222 の表は 1.270 mm と記す（4桁は [1270](../12xx/1270.md)）。呼び径は [6.35 mm](../6xx/635.md)。3/8-16 UNC のピッチは [1.5875 mm](159.md)。", "sources": ["iso1222"]}
     ],
     "128": [
       {"issue": 8, "category": "ic_part_numbers", "text": "CypressのCY62128EV30は131,072語×8ビットで128 KiB。注文コード表での区切りは「621｜2｜8」で、[62](../0xx/062.md) の同社別SRAM型番とは区切りや容量の表し方が異なる。", "sources": ["cy62128"]}
@@ -334,7 +336,7 @@
     ],
     "762": [
       {"issue": 20, "category": "absorption_band", "text": "酸素分子のA吸収帯は代表波長が約762 nm。$b^1\\Sigma_g^+$ の振動準位 $v'=0$ に至る帯で、同じ電子遷移の [B帯](../6xx/688.md)、[γ帯](../6xx/629.md)、[δ帯](../5xx/580.md) では上側の振動準位と光子エネルギーが増して波長が短くなる。", "sources": ["o2a", "o2bands"]},
-      {"issue": 43, "category": "inch_dimension", "text": "狭幅PDIP（JEDEC MS-001）の2列の間隔は 0.300 in ＝ 7.62 mm BSC（基準寸法）。同じ列のピン間 [2.54 mm](../2xx/254.md) の3倍にあたる。広幅（MS-011）の列間隔は [15.24 mm](../1xx/152.md)。整数762そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["renesas_pdip14"]}
+      {"issue": 43, "category": "inch_dimension", "text": "狭幅PDIP（JEDEC MS-001）の2列の間隔は 0.300 in ＝ 7.62 mm BSC（基準寸法）。同じ列のピン間 [2.54 mm](../2xx/254.md) の3倍にあたる。広幅（MS-011）の列間隔は [15.24 mm](../1xx/152.md)。", "sources": ["renesas_pdip14"]}
     ],
     "804": [
       {"issue": 8, "category": "ic_part_numbers", "text": "TIのADC0804-Nは1チャネルの8ビットA/D変換器で、変換値は並列出力される。[ADC0834-N](834.md) の末尾4は4チャネルを示すため、末尾の数字は系列ごとに読む必要がある。", "sources": ["ti0804", "ti083x"]}
@@ -427,60 +429,60 @@
       {"issue": 40, "category": "minor_planet", "text": "(1217) Maximiliana は1932年に、亡くなったばかりの天文学者マックス・ヴォルフを顕彰して命名された。1861年に提案され定着しなかった [(65) の旧名](../0xx/065.md) と同じ名だが別の小惑星で、エルンストの画文集『65 Maximiliana』の題名も (1217) を指さない。", "sources": ["ernst_tempel", "sbdb1217"]}
     ],
     "254": [
-      {"issue": 43, "category": "inch_dimension", "text": "7400系などのPDIP（プラスチックDIP）は、同じ列の隣り合うピンの間隔が 0.100 in（100 mil）＝ 2.54 mm。JEDEC の外形 MS-001（狭幅）と MS-011（広幅）のどちらの図面でも、ピン間は 2.54 mm BSC（基準寸法）。1 mil は 0.001 in ＝ 0.0254 mm で、同じ数字列が桁を変えて現れる。2列の間隔は狭幅で [7.62 mm](../7xx/762.md)、広幅で [15.24 mm](../1xx/152.md)。1 in は 25.4 mm ちょうどなので、いずれも近似ではない。整数254そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["renesas_pdip14", "renesas_pdip24", "ti_mpdi008"]}
+      {"issue": 43, "category": "inch_dimension", "text": "7400系などの PDIP（プラスチックDIP）では、同じ列で隣り合うピンの中心間隔 $e$ は 0.100 in（100 mil）＝ 2.54 mm。上面の模式図では点がピン、横がピン間隔、縦が列間隔（縮尺は任意）。 $\\begin{array}{ccccc}\\bullet&\\overset{e}{\\longleftrightarrow}&\\bullet&&\\cdots\\\\ \\updownarrow&e_A&&&\\\\ \\bullet&&\\bullet&&\\cdots\\end{array}$　列間隔 $e_A$ の基準寸法は狭幅（MS-001）で [7.62 mm](../7xx/762.md)、広幅（MS-011）で [15.24 mm](../1xx/152.md)。", "sources": ["ti_sn74ls00", "renesas_pdip14", "renesas_pdip24", "ti_mpdi008"]}
     ],
     "152": [
-      {"issue": 43, "category": "inch_dimension", "text": "広幅PDIP（JEDEC MS-011）の2列の間隔は 0.600 in ＝ 15.24 mm BSC（基準寸法）で、有効数字3桁では 15.2 mm（4桁は [1524](../15xx/1524.md)）。同じ列のピン間 [2.54 mm](../2xx/254.md) の6倍、狭幅の列間隔 [7.62 mm](../7xx/762.md) の2倍。整数152そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["renesas_pdip24"]},
-      {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の長辺は 6 in ＝ 152.4 mm で、有効数字3桁では 152 mm。短辺は 4 in ＝ 101.6 mm（[102](102.md)）で、プリンターの用紙仕様には 102 × 152 mm と併記される。広幅PDIPの列間隔 15.24 mm と数字列が同じなのは 6 in と 0.6 in の換算だからで、長さは10倍違う。整数152そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["epson_paper"]}
+      {"issue": 43, "category": "inch_dimension", "text": "広幅PDIP（JEDEC MS-011）の2列の間隔は 0.600 in ＝ 15.24 mm BSC（基準寸法）で、有効数字3桁では 15.2 mm（4桁は [1524](../15xx/1524.md)）。同じ列のピン間 [2.54 mm](../2xx/254.md) の6倍、狭幅の列間隔 [7.62 mm](../7xx/762.md) の2倍。", "sources": ["renesas_pdip24"]},
+      {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の長辺は 6 in ＝ 152.4 mm で、有効数字3桁では 152 mm。短辺は 4 in ＝ 101.6 mm（[102](102.md)）で、プリンターの用紙仕様には 102 × 152 mm と併記される。広幅PDIPの列間隔 15.24 mm と数字列が同じなのは 6 in と 0.6 in の換算だからで、長さは10倍違う。", "sources": ["epson_paper"]}
     ],
     "1524": [
-      {"issue": 43, "category": "inch_dimension", "text": "広幅PDIP（JEDEC MS-011）の列間隔 0.600 in ＝ 15.24 mm を有効数字4桁で読んだ数字列。3桁では [152](../1xx/152.md)。整数1524そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["renesas_pdip24"]},
-      {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の長辺 6 in ＝ 152.4 mm を有効数字4桁で読んだ数字列。短辺は [101.6 mm](../10xx/1016.md)。PDIPの 15.24 mm とは長さが10倍違う。整数1524そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["epson_paper"]}
+      {"issue": 43, "category": "inch_dimension", "text": "広幅PDIP（JEDEC MS-011）の列間隔 0.600 in ＝ 15.24 mm を有効数字4桁で読んだ数字列。3桁では [152](../1xx/152.md)。", "sources": ["renesas_pdip24"]},
+      {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の長辺 6 in ＝ 152.4 mm を有効数字4桁で読んだ数字列。短辺は [101.6 mm](../10xx/1016.md)。PDIPの 15.24 mm とは長さが10倍違う。", "sources": ["epson_paper"]}
     ],
     "102": [
-      {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の短辺は 4 in ＝ 101.6 mm で、有効数字3桁では 102 mm（4桁は [1016](../10xx/1016.md)）。長辺は 6 in ＝ 152.4 mm（[152](152.md)）。プリンターの用紙仕様には 102 × 152 mm と併記される。整数102そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["epson_paper"]}
+      {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の短辺は 4 in ＝ 101.6 mm で、有効数字3桁では 102 mm（4桁は [1016](../10xx/1016.md)）。長辺は 6 in ＝ 152.4 mm（[152](152.md)）。プリンターの用紙仕様には 102 × 152 mm と併記される。", "sources": ["epson_paper"]}
     ],
     "1016": [
-      {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の短辺 4 in ＝ 101.6 mm を有効数字4桁で読んだ数字列。3桁では [102](../1xx/102.md)、長辺は [152.4 mm](../15xx/1524.md)。整数1016そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["epson_paper"]}
+      {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の短辺 4 in ＝ 101.6 mm を有効数字4桁で読んだ数字列。3桁では [102](../1xx/102.md)、長辺は [152.4 mm](../15xx/1524.md)。", "sources": ["epson_paper"]}
     ],
     "635": [
-      {"issue": 43, "category": "inch_dimension", "text": "カメラと三脚をつなぐねじのうち小さいほうは 1/4-20 UNC で、呼び径 1/4 in ＝ 6.35 mm。ISO 1222 が三脚の接続ねじとして定める。メートルねじの M6（径 6 mm）とは別の規格。ねじ山の間隔は [1.27 mm](../1xx/127.md)。大きいほうは 3/8-16 UNC（[9.525 mm](../9xx/953.md)）。整数635そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["iso1222", "manfrotto_plate"]}
+      {"issue": 43, "category": "inch_dimension", "text": "カメラと三脚をつなぐねじのうち小さいほうは 1/4-20 UNC で、呼び径 1/4 in ＝ 6.35 mm。ISO 1222 が三脚の接続ねじとして定める。メートルねじの M6（径 6 mm）とは別の規格。ねじ山の間隔は [1.27 mm](../1xx/127.md)。大きいほうは 3/8-16 UNC（[9.525 mm](../9xx/953.md)）。", "sources": ["iso1222", "manfrotto_plate"]}
     ],
     "1270": [
-      {"issue": 43, "category": "inch_dimension", "text": "三脚ねじ 1/4-20 UNC のピッチ 25.4 ÷ 20 ＝ 1.27 mm を、ISO 1222 の表記 1.270 mm のとおり有効数字4桁で読んだ数字列。3桁では [127](../1xx/127.md)。整数1270そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["iso1222"]}
+      {"issue": 43, "category": "inch_dimension", "text": "三脚ねじ 1/4-20 UNC のピッチ 25.4 ÷ 20 ＝ 1.27 mm を、ISO 1222 の表記 1.270 mm のとおり有効数字4桁で読んだ数字列。3桁では [127](../1xx/127.md)。", "sources": ["iso1222"]}
     ],
     "953": [
-      {"issue": 43, "category": "inch_dimension", "text": "三脚ねじの大きいほうは 3/8-16 UNC で、呼び径 3/8 in ＝ 9.525 mm。ちょうど中間の値なので、切り上げると有効数字3桁で 9.53 mm（切り捨てなら 9.52 mm）。ピッチは [1.5875 mm](../1xx/159.md)。小さいほうは 1/4-20 UNC（[6.35 mm](../6xx/635.md)）。整数953そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["iso1222", "manfrotto_plate"]}
+      {"issue": 43, "category": "inch_dimension", "text": "三脚ねじの大きいほうは 3/8-16 UNC で、呼び径 3/8 in ＝ 9.525 mm。9.52 mm と 9.53 mm の中点なので、有効数字3桁に四捨五入すると 9.53 mm。ピッチは [1.5875 mm](../1xx/159.md)。小さいほうは 1/4-20 UNC（[6.35 mm](../6xx/635.md)）。", "sources": ["iso1222", "manfrotto_plate"]}
     ],
     "159": [
-      {"issue": 43, "category": "inch_dimension", "text": "三脚ねじ 3/8-16 UNC は1インチあたり16山なので、ピッチは 25.4 ÷ 16 ＝ 1.5875 mm。有効数字3桁で 1.59 mm、4桁では ISO 1222 の表と同じ 1.588 mm（[1588](../15xx/1588.md)）。呼び径は [9.525 mm](../9xx/953.md)。1/4-20 UNC のピッチは [1.27 mm](127.md)。整数159そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["iso1222"]}
+      {"issue": 43, "category": "inch_dimension", "text": "三脚ねじ 3/8-16 UNC は1インチあたり16山なので、ピッチは 25.4 ÷ 16 ＝ 1.5875 mm。有効数字3桁で 1.59 mm、4桁では ISO 1222 の表と同じ 1.588 mm（[1588](../15xx/1588.md)）。呼び径は [9.525 mm](../9xx/953.md)。1/4-20 UNC のピッチは [1.27 mm](127.md)。", "sources": ["iso1222"]}
     ],
     "1588": [
-      {"issue": 43, "category": "inch_dimension", "text": "三脚ねじ 3/8-16 UNC のピッチ 25.4 ÷ 16 ＝ 1.5875 mm を有効数字4桁に丸めた 1.588 mm。ISO 1222 の表もこの値を記す。3桁では [159](../1xx/159.md)。整数1588そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["iso1222"]}
+      {"issue": 43, "category": "inch_dimension", "text": "三脚ねじ 3/8-16 UNC のピッチ 25.4 ÷ 16 ＝ 1.5875 mm を有効数字4桁に丸めた 1.588 mm。ISO 1222 の表もこの値を記す。3桁では [159](../1xx/159.md)。", "sources": ["iso1222"]}
     ],
     "216": [
-      {"issue": 43, "category": "inch_dimension", "text": "US Letter と US Legal の用紙の短辺は 8.5 in ＝ 215.9 mm で、有効数字3桁では 216 mm。Letter の長辺は 11 in（[279 mm](279.md)）、Legal の長辺は 14 in（[356 mm](../3xx/356.md)）。整数216そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["epson_paper"]}
+      {"issue": 43, "category": "inch_dimension", "text": "US Letter と US Legal の用紙の短辺は 8.5 in ＝ 215.9 mm で、有効数字3桁では 216 mm。Letter の長辺は 11 in（[279 mm](279.md)）、Legal の長辺は 14 in（[356 mm](../3xx/356.md)）。", "sources": ["epson_paper"]}
     ],
     "279": [
-      {"issue": 43, "category": "inch_dimension", "text": "US Letter 用紙の長辺は 11 in ＝ 279.4 mm で、有効数字3桁では 279 mm。短辺は 8.5 in（[216 mm](216.md)）。整数279そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["epson_paper"]}
+      {"issue": 43, "category": "inch_dimension", "text": "US Letter 用紙の長辺は 11 in ＝ 279.4 mm で、有効数字3桁では 279 mm。短辺は 8.5 in（[216 mm](216.md)）。", "sources": ["epson_paper"]}
     ],
     "356": [
-      {"issue": 43, "category": "inch_dimension", "text": "US Legal 用紙の長辺は 14 in ＝ 355.6 mm で、有効数字3桁では 356 mm。短辺は Letter と同じ 8.5 in（[216 mm](../2xx/216.md)）。プリンターの用紙仕様には 216 × 357 mm と併記する例もあり、製品の併記値と換算値は一致するとは限らない。整数356そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["epson_paper"]}
+      {"issue": 43, "category": "inch_dimension", "text": "US Legal 用紙の長辺は 14 in ＝ 355.6 mm で、有効数字3桁では 356 mm。短辺は Letter と同じ 8.5 in（[216 mm](../2xx/216.md)）。プリンターの用紙仕様には 216 × 357 mm と併記する例もあり、製品の併記値と換算値は一致するとは限らない。", "sources": ["epson_paper"]}
     ],
     "406": [
-      {"issue": 43, "category": "inch_dimension", "text": "タイヤサイズ表示 205/55 R16 の末尾の 16 は、ホイールの径をインチで表す。16 in ＝ 406.4 mm で、有効数字3桁では 406 mm。ホイールの公称径であり、タイヤの外径ではない。整数406そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["michelin_tire"]}
+      {"issue": 43, "category": "inch_dimension", "text": "タイヤサイズ表示 205/55 R16 の末尾の 16 は、リムの公称径をインチで表す。16 in ＝ 406.4 mm で、有効数字3桁では 406 mm。タイヤの外径とは区別する。", "sources": ["michelin_tire"]}
     ],
     "381": [
-      {"issue": 43, "category": "inch_dimension", "text": "米国の 2×4 材は、仕上がりの実寸が 1.5 in × 3.5 in。短辺 1.5 in ＝ 38.1 mm で、呼び寸法の 2 in（50.8 mm）とは別の値。長辺は [88.9 mm](../8xx/889.md)。整数381そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["nist_lumber"]}
+      {"issue": 43, "category": "inch_dimension", "text": "米国の 2×4 材（針葉樹・乾燥材）の製造時の最小仕上げ寸法は 1.5 in × 3.5 in。規格表の併記値は 38 × 89 mm。短辺を厳密に換算すると 1.5 in ＝ 38.1 mm で、呼び寸法の 2 in（50.8 mm）とは別の値。長辺は [88.9 mm](../8xx/889.md)。", "sources": ["nist_h130_lumber", "nist_lumber"]}
     ],
     "889": [
-      {"issue": 43, "category": "inch_dimension", "text": "米国の 2×4 材は、仕上がりの実寸が 1.5 in × 3.5 in。長辺 3.5 in ＝ 88.9 mm で、呼び寸法の 4 in（101.6 mm）とは別の値。短辺は [38.1 mm](../3xx/381.md)。整数889そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["nist_lumber"]}
+      {"issue": 43, "category": "inch_dimension", "text": "米国の 2×4 材（針葉樹・乾燥材）の製造時の最小仕上げ寸法は 1.5 in × 3.5 in。規格表の併記値は 38 × 89 mm。長辺を厳密に換算すると 3.5 in ＝ 88.9 mm で、呼び寸法の 4 in（101.6 mm）とは別の値。短辺は [38.1 mm](../3xx/381.md)。", "sources": ["nist_h130_lumber", "nist_lumber"]}
     ],
     "483": [
-      {"issue": 43, "category": "inch_dimension", "text": "19インチラックの「19インチ」は、機器の前面パネルの幅 19 in ＝ 482.6 mm を指し、有効数字3桁では 483 mm。高さは 1U ＝ 1.75 in（[44.45 mm](445.md)）の倍数で決める。整数483そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["sanwa_eia", "racksolutions_eia"]}
+      {"issue": 43, "category": "inch_dimension", "text": "19インチラックの「19インチ」は、機器の前面パネルの幅 19 in ＝ 482.6 mm を指し、有効数字3桁では 483 mm。高さは 1U ＝ 1.75 in（[44.45 mm](445.md)）の倍数で決める。", "sources": ["sanwa_eia", "racksolutions_eia"]}
     ],
     "445": [
-      {"issue": 43, "category": "inch_dimension", "text": "19インチラックの高さの単位 1U は 1.75 in ＝ 44.45 mm。ちょうど中間の値なので、切り上げると有効数字3桁で 44.5 mm（切り捨てなら 44.4 mm）。機器の前面パネルの幅は 19 in（[482.6 mm](483.md)）。整数445そのものの性質ではなく、インチの寸法をミリメートルに換算した数字列。", "sources": ["sanwa_eia", "racksolutions_eia"]}
+      {"issue": 43, "category": "inch_dimension", "text": "19インチラックの高さの単位 1U は 1.75 in ＝ 44.45 mm。44.4 mm と 44.5 mm の中点なので、有効数字3桁に四捨五入すると 44.5 mm。機器の前面パネルの幅は 19 in（[482.6 mm](483.md)）。", "sources": ["sanwa_eia", "racksolutions_eia"]}
     ]
   }
 }

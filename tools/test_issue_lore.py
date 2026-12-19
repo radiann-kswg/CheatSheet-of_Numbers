@@ -46,6 +46,21 @@ class IssueLoreTests(unittest.TestCase):
         ic_pages = {r["n"] for r in records if "ic_part_numbers" in r["propertyFilters"]}
         self.assertEqual(ic_pages, expected["8"])
 
+    def test_inch_dimension_coverage(self):
+        records = json.loads(viewer.OUTPUT_PATH.read_text(encoding="utf-8"))["numbers"]
+        pages = {r["n"] for r in records if "43" in r.get("issueSnippets", {})}
+        flags = {r["n"] for r in records if "inch_dimension" in r["propertyFilters"]}
+        # pt・px だけの4ページには数学の実数ノートだけが載る。
+        self.assertEqual(flags, pages - {264, 265, 352, 353})
+        path = gen.ROOT / "tools" / "wikipedia_ja_importance_overrides_v1.json"
+        rules = json.loads(path.read_text(encoding="utf-8"))["issue_weights"]
+        weighted = {n for rule in rules if rule["issue"] == 43 for n in rule["numbers"]}
+        self.assertEqual(weighted, pages)
+        for n in (152, 1524):
+            texts = [note["text"] for note in gen.science_notes(n) if note.get("issue") == 43]
+            self.assertTrue(any("PDIP" in text and "15.24 mm" in text for text in texts))
+            self.assertTrue(any("写真用紙" in text and "152.4 mm" in text for text in texts))
+
     def test_carmichael_and_constructible_polygon_flags(self):
         records = json.loads(viewer.OUTPUT_PATH.read_text(encoding="utf-8"))["numbers"]
         carmichael = {r["n"] for r in records if "carmichael" in r["propertyFilters"]}
