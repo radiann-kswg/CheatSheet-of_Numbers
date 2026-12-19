@@ -69,6 +69,7 @@
     {"issue": 37, "numbers": [8, 11, 12, 33, 303], "kind": "other", "bonus": 30, "pattern": "ヴェーダ|ウパニシャッド|アーディティヤ|(?:ヴァス|ルドラ|33柱|三十三柱).{0,12}(?:神|天空|インドラ)"},
     {"issue": 40, "numbers": [64, 65, 1217], "kind": "other", "bonus": 30, "pattern": "小惑星|キュベレ|キベレ|Cybele|Maximiliana|マクシミリアナ|ヴィルヘルム・テンペル"},
     {"issue": 41, "numbers": [45, 55, 297, 703, 999], "kind": "property", "bonus": 30, "pattern": "カプレカ数|カプレカー数|Kaprekar"},
+    {"issue": 39, "numbers": [162, 246, 600], "kind": "property", "bonus": 30, "pattern": "素数(?:の|間の?)?(?:間隔|ギャップ)|(?:連続する|隣り合う|隣接する)素数の差|双子素数予想|(?<![a-z])(?:Polymath\\s*8[ab]?|prime gaps?|gaps between (?:consecutive )?primes)(?![a-z0-9])"},
     {"issue": 43, "numbers": [254], "kind": "other", "bonus": 30, "pattern": "(?<![0-9.])1\\s*インチ(?![ァ-ヶー])(?:は|が|当たり|の長さ|[＝=])\\s*(?:25[.]4|2[.]54)|(?:[0-9０-９]\\s*|基板.{0,12})(?:ミル(?![ァ-ヶー])|mils?(?![a-z]))"},
     {"issue": 43, "numbers": [152, 254, 762, 1524], "kind": "other", "bonus": 30, "pattern": "(?<![a-z])P?DIP(?![a-z])|ピン(?:間隔|ピッチ)|JEDEC\\s*MS-0(?:01|11)"},
     {"issue": 43, "numbers": [127, 159, 635, 953, 1270, 1588], "kind": "other", "bonus": 30, "pattern": "三脚(?:用|の)?(?:ねじ|ネジ|螺子|取付|取り付け)|ユニファイ(?:並目|ねじ|ネジ)|(?:1/4[-–]20|3/8[-–]16)\\s*UNC"},
