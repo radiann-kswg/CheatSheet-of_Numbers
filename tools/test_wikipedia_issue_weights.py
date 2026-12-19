@@ -82,6 +82,12 @@ class WikipediaIssueWeightTests(unittest.TestCase):
             (64, "other", "小惑星のアンジェリーナ。", True),
             (64, "other", "映画の主人公アンジェリーナ。", False),
             (297, "property", "相補的なカプレカ数。", True),
+            (254, "other", "1インチは2.54 cmである。", True),
+            (254, "other", "254系電車の形式番号。", False),
+            (255, "other", "1インチは2.54 cmである。", False),
+            (635, "other", "カメラの三脚ねじの径。", True),
+            (483, "other", "ミルクの生産量。", False),
+            (483, "other", "19インチラックの幅。", True),
         ]
         for number, kind, text, matches in cases:
             with self.subTest(number=number, text=text):

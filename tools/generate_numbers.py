@@ -1686,6 +1686,7 @@ SCIENCE_FILTER_LABELS = {
     "critical_point": "臨界点",
     "density": "密度",
     "temperature_fixed_point": "温度定点",
+    "inch_dimension": "インチ由来の寸法",
 }
 
 
