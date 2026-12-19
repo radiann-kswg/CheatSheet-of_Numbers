@@ -861,6 +861,47 @@
       "sources": {
         "NIST DLMF §10.21（ベッセル関数の零点）": "https://dlmf.nist.gov/10.21"
       }
+    },
+    {
+      "issue": 43,
+      "name": "1インチ（mm）",
+      "symbol": "in",
+      "decimal": "25.400",
+      "description": "国際インチは 25.4 mm ちょうど。この長さを基準に、CSS の [1 pt](../3xx/353.md)・[1 px](../2xx/265.md) や三脚ねじの [1/4 in](../6xx/635.md) の換算が決まる。",
+      "sources": {
+        "NIST SP 811 付録 B.8（inch）": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+        "W3C・CSS Values and Units Module Level 3 §5.2（絶対長）": "https://www.w3.org/TR/css-values-3/#absolute-lengths"
+      }
+    },
+    {
+      "issue": 43,
+      "name": "基板設計の 1 ミル（mm）",
+      "symbol": "mil",
+      "decimal": "0.025400",
+      "description": "プリント基板の配線幅やビアの寸法に使う 1 mil は 0.001 in ＝ 0.0254 mm。「科学・技術」で扱う PDIP のピン間隔は 100 mil、1インチは 1,000 mil なので、どちらも小数点の位置を移すと同じ数字列が現れる。",
+      "sources": {
+        "Texas Instruments・SPRU811A 図15（基板のビアと配線）": "https://www.ti.com/lit/ug/spru811a/spru811a.pdf#page=25"
+      }
+    },
+    {
+      "issue": 43,
+      "name": "CSS の 1 ポイント（mm）",
+      "symbol": "pt",
+      "decimal": "0.35277777777777777777",
+      "description": "CSS は 1 in = 2.54 cm = 96 px、1 pt = 1/72 in と定める。ミリメートルでは $25.4\\div72$ で、小数第4位から 7 が続く循環小数。同じ規格の 1 px は [1/96 in](../2xx/265.md)。",
+      "sources": {
+        "W3C・CSS Values and Units Module Level 3 §5.2（絶対長）": "https://www.w3.org/TR/css-values-3/#absolute-lengths"
+      }
+    },
+    {
+      "issue": 43,
+      "name": "CSS の 1 ピクセル（mm）",
+      "symbol": "px",
+      "decimal": "0.26458333333333333333",
+      "description": "CSS の px は 1/96 in と定めた絶対長で、ミリメートルでは $25.4\\div96$。機器の物理的な画素を測った値ではない。1 pt は [1/72 in](../3xx/353.md) なので、1 pt = 4/3 px。",
+      "sources": {
+        "W3C・CSS Values and Units Module Level 3 §5.2（絶対長）": "https://www.w3.org/TR/css-values-3/#absolute-lengths"
+      }
     }
   ]
 }

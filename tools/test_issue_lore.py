@@ -27,6 +27,8 @@ class IssueLoreTests(unittest.TestCase):
             "25": {8, 16, 130, 260, 1028},
             "26": {2, 4, 8, 16, 20, 28, 40, 48, 50, 56, 78, 82, 100, 126, 132, 208},
             "27": set(range(1, gen.MAX_NUMBER // 4 + 1)) | set(range(4, gen.MAX_NUMBER + 1, 4)),
+            "43": {102, 127, 152, 159, 216, 254, 264, 265, 279, 352, 353, 356, 381, 406, 445, 483, 635, 762, 889,
+                   953, 1016, 1270, 1524, 1588},
         }
         required = {
             "7": {8, 23, 24, 89, 109, 112, 144, 377, 1094, 1123, 1124, 1154, 1176, 1187, 1188},
@@ -43,6 +45,21 @@ class IssueLoreTests(unittest.TestCase):
                 self.assertEqual(matches, numbers)
         ic_pages = {r["n"] for r in records if "ic_part_numbers" in r["propertyFilters"]}
         self.assertEqual(ic_pages, expected["8"])
+
+    def test_inch_dimension_coverage(self):
+        records = json.loads(viewer.OUTPUT_PATH.read_text(encoding="utf-8"))["numbers"]
+        pages = {r["n"] for r in records if "43" in r.get("issueSnippets", {})}
+        flags = {r["n"] for r in records if "inch_dimension" in r["propertyFilters"]}
+        # pt・px だけの4ページには数学の実数ノートだけが載る。
+        self.assertEqual(flags, pages - {264, 265, 352, 353})
+        path = gen.ROOT / "tools" / "wikipedia_ja_importance_overrides_v1.json"
+        rules = json.loads(path.read_text(encoding="utf-8"))["issue_weights"]
+        weighted = {n for rule in rules if rule["issue"] == 43 for n in rule["numbers"]}
+        self.assertEqual(weighted, pages)
+        for n in (152, 1524):
+            texts = [note["text"] for note in gen.science_notes(n) if note.get("issue") == 43]
+            self.assertTrue(any("PDIP" in text and "15.24 mm" in text for text in texts))
+            self.assertTrue(any("写真用紙" in text and "152.4 mm" in text for text in texts))
 
     def test_carmichael_and_constructible_polygon_flags(self):
         records = json.loads(viewer.OUTPUT_PATH.read_text(encoding="utf-8"))["numbers"]
