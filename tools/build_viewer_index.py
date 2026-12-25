@@ -59,11 +59,11 @@ PROPERTY_FILTER_DEFS = [
     {"key": "harshad", "label": "ハーシャッド数"},
     {"key": "happy", "label": "ハッピー数"},
     {"key": "palindrome", "label": "回文数"},
-    {"key": "palindromic_prime", "label": "回文素数"},
-    {"key": "emirp", "label": "エマープ"},
-    {"key": "twin_prime", "label": "双子素数"},
-    {"key": "sophie_germain", "label": "ソフィー・ジェルマン素数"},
-    {"key": "safe_prime", "label": "安全素数"},
+    {"key": "palindromic_prime", "parent": "prime", "label": "回文素数"},
+    {"key": "emirp", "parent": "prime", "label": "エマープ"},
+    {"key": "twin_prime", "parent": "prime", "label": "双子素数"},
+    {"key": "sophie_germain", "parent": "prime", "label": "ソフィー・ジェルマン素数"},
+    {"key": "safe_prime", "parent": "prime", "label": "安全素数"},
     {"key": "highly_composite", "label": "高度合成数"},
     {"key": "factorial", "label": "階乗数"},
     {"key": "lucas", "label": "リュカ数"},
@@ -114,26 +114,37 @@ PROPERTY_FILTER_DEFS = [
     {"key": "tetranacci", "label": "テトラナッチ数"},
     {"key": "jacobsthal", "label": "ヤーコプスタール数"},
     {"key": "perrin", "label": "ペラン数"},
-    {"key": "pythagorean_prime", "label": "ピタゴラス素数"},
-    {"key": "balanced_prime", "label": "平衡素数"},
-    {"key": "super_prime", "label": "スーパー素数"},
-    {"key": "euler_prime", "label": "オイラー素数"},
-    {"key": "cuban_prime", "label": "キュバン素数"},
-    {"key": "chen_prime", "label": "陳素数"},
-    {"key": "permutable_prime", "label": "置換可能素数"},
-    {"key": "left_truncatable_prime", "label": "左切り捨て可能素数"},
-    {"key": "right_truncatable_prime", "label": "右切り捨て可能素数"},
-    {"key": "mersenne_prime", "label": "メルセンヌ素数"},
-    {"key": "wagstaff_prime", "label": "ワグスタッフ素数"},
-    {"key": "nsw_prime", "label": "NSW素数"},
+    {"key": "pythagorean_prime", "parent": "prime", "label": "ピタゴラス素数"},
+    {"key": "balanced_prime", "parent": "prime", "label": "平衡素数"},
+    {"key": "super_prime", "parent": "prime", "label": "スーパー素数"},
+    {"key": "euler_prime", "parent": "prime", "label": "オイラー素数"},
+    {"key": "cuban_prime", "parent": "prime", "label": "キュバン素数"},
+    {"key": "chen_prime", "parent": "prime", "label": "陳素数"},
+    {"key": "permutable_prime", "parent": "prime", "label": "置換可能素数"},
+    {"key": "left_truncatable_prime", "parent": "prime", "label": "左切り捨て可能素数"},
+    {"key": "right_truncatable_prime", "parent": "prime", "label": "右切り捨て可能素数"},
+    {"key": "mersenne_prime", "parent": "prime", "label": "メルセンヌ素数"},
+    {"key": "wagstaff_prime", "parent": "prime", "label": "ワグスタッフ素数"},
+    {"key": "nsw_prime", "parent": "prime", "label": "NSW素数"},
     {"key": "brazilian", "label": "ブラジル数"},
     {"key": "odd_fibonacci_pseudoprime", "label": "フィボナッチ擬素数（奇数）"},
     {"key": "nontotient", "label": "ノントーシェント数"},
     {"key": "twin_prime_product", "label": "双子素数の積"},
     {"key": "requires_four_squares", "label": "3平方数の和で表せない数"},
-    {"key": "wieferich_prime", "label": "ウィーフェリッヒ素数"},
-    {"key": "wilson_prime", "label": "ウィルソン素数"},
+    {"key": "wieferich_prime", "parent": "prime", "label": "ウィーフェリッヒ素数"},
+    {"key": "wilson_prime", "parent": "prime", "label": "ウィルソン素数"},
     {"key": "carmichael", "label": "カーマイケル数"},
+    {"key": "friedman", "label": "フリードマン数"},
+    {"key": "vampire", "label": "ヴァンパイア数"},
+    {"key": "keith", "label": "キース数"},
+    {"key": "weird", "label": "不思議数"},
+    {"key": "giuga", "label": "ジューガ数"},
+    {"key": "amicable", "label": "友愛数"},
+    {"key": "betrothed", "label": "婚約数（準友愛数）"},
+    {"key": "taxicab_two", "label": "タクシー数 Ta(2)"},
+    {"key": "pierpont_prime", "parent": "prime", "label": "ピアポント素数"},
+    {"key": "proth_prime", "parent": "prime", "label": "プロス素数"},
+    {"key": "leyland_prime", "parent": "prime", "label": "レイランド素数"},
     {"key": "constructible_polygon", "label": "作図可能な正多角形の辺数"},
 ]
 
@@ -227,6 +238,17 @@ FLAG_NAME_TO_KEY = {
     "ウィーフェリッヒ素数": "wieferich_prime",
     "ウィルソン素数": "wilson_prime",
     "カーマイケル数": "carmichael",
+    "フリードマン数": "friedman",
+    "ヴァンパイア数": "vampire",
+    "キース数": "keith",
+    "不思議数": "weird",
+    "ジューガ数": "giuga",
+    "友愛数": "amicable",
+    "婚約数（準友愛数）": "betrothed",
+    "タクシー数 Ta(2)": "taxicab_two",
+    "ピアポント素数": "pierpont_prime",
+    "プロス素数": "proth_prime",
+    "レイランド素数": "leyland_prime",
     "作図可能な正多角形の辺数": "constructible_polygon",
 }
 
@@ -255,7 +277,10 @@ def _build_record(n: int, lore: dict) -> dict:
     else:
         property_filters.append("composite")
     property_filters.append("even" if info.is_even else "odd")
+    flags_65 = []
     for name, _detail in gen.math_flag_details(n, info):
+        if name in gen.ISSUE_65_FLAGS:
+            flags_65.append(name)
         key = FLAG_NAME_TO_KEY.get(name)
         if key and key not in property_filters:
             property_filters.append(key)
@@ -304,6 +329,8 @@ def _build_record(n: int, lore: dict) -> dict:
         if isinstance(note, dict) and "issue" in note:
             summary = note.get("title") or note["text"].split("。", 1)[0]
             issue_snippets.setdefault(str(note["issue"]), summary)
+    if flags_65:
+        issue_snippets["65"] = "・".join(flags_65)
     if issue_snippets:
         record["issueSnippets"] = issue_snippets
     return record

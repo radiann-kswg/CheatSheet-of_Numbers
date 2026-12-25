@@ -1072,6 +1072,7 @@ def _seq_smith() -> set[int]:
     return out
 
 
+@cache
 def _seq_semiperfect() -> set[int]:
     """疑似完全数（A005835）: 真の約数の一部の和で自身を表せる数。"""
     out: set[int] = set()
@@ -1424,7 +1425,172 @@ def _seq_constructible_polygon_sides() -> set[int]:
     return {n for n in range(3, _SEQ_LIMIT) if ((phi := _seq_totient(n)) & (phi - 1)) == 0}
 
 
+@cache
+def _friedman_expressions() -> dict[int, str]:
+    """十進の各桁を一度ずつ使う代表式を探す。現範囲では整数の中間値だけで全例を作れる。"""
+    from itertools import combinations, permutations
+
+    @cache
+    def expressions(digits: str) -> dict[int, str]:
+        # 同じ桁の多重集合から作る各値につき、短い式を一つ残す。
+        best = {}
+
+        def keep(value: int, expr: str) -> None:
+            if 0 <= value <= MAX_NUMBER and (value not in best or len(expr) < len(best[value])):
+                best[value] = expr
+
+        if len(digits) == 1:
+            return {int(digits): digits}
+        for width in range(1, len(digits)):
+            for left in sorted(set(combinations(digits, width))):
+                right = digits
+                for d in left:
+                    right = right.replace(d, "", 1)
+                for a, x in terms("".join(left)).items():
+                    for b, y in terms(right).items():
+                        keep(a + b, f"{x}+{y}")
+                        keep(a - b, f"{x}-{y}")
+                        keep(a * b, rf"{x}\times {y}")
+                        if b and a % b == 0:
+                            keep(a // b, rf"{x}\div {y}")
+                        if a > 1 and 1 < b < MAX_NUMBER.bit_length():
+                            keep(a**b, f"{x}^{{{y}}}")
+        return best
+
+    @cache
+    def terms(digits: str) -> dict[int, str]:
+        # 連結は演算の前に限る。全桁の単純な連結は根の解にしない。
+        values = {v: f"({s})" for v, s in expressions(digits).items()}
+        for perm in permutations(digits):
+            if perm[0] != "0" or len(perm) == 1:
+                s = "".join(perm)
+                values[int(s)] = s
+        return values
+
+    found = {}
+    for n in range(10, _SEQ_LIMIT):
+        expr = expressions("".join(sorted(str(n)))).get(n)
+        if expr:
+            found[n] = expr
+    return found
+
+
+@cache
+def _vampire_fangs() -> dict[int, tuple[int, int]]:
+    fangs = {}
+    for n in range(10, _SEQ_LIMIT):
+        digits = str(n)
+        if len(digits) % 2:
+            continue
+        start = 10 ** (len(digits) // 2 - 1)
+        for a in range(start, math.isqrt(n) + 1):
+            b, rem = divmod(n, a)
+            if rem or b >= 10 * start or a % 10 == b % 10 == 0:
+                continue
+            if sorted(str(a) + str(b)) == sorted(digits):
+                fangs[n] = a, b
+                break
+    return fangs
+
+
+@cache
+def _keith_sequences() -> dict[int, list[int]]:
+    sequences = {}
+    for n in range(10, _SEQ_LIMIT):
+        seq = _seq_digits(n)
+        width = len(seq)
+        while seq[-1] < n:
+            seq.append(sum(seq[-width:]))
+        if seq[-1] == n:
+            sequences[n] = seq
+    return sequences
+
+
+def _aliquot_partner(n: int, offset: int) -> int:
+    return _seq_sigma(n) - n - offset
+
+
+def _paired_numbers(offset: int) -> set[int]:
+    return {n for n in range(2, _SEQ_LIMIT)
+            if 1 < (partner := _aliquot_partner(n, offset)) <= MAX_NUMBER
+            and n != partner and _aliquot_partner(partner, offset) == n}
+
+
+def _taxicab_two() -> set[int]:
+    sums = {}
+    for b in count(1):
+        if b**3 + 1 > MAX_NUMBER:
+            break
+        for a in range(1, b + 1):
+            total = a**3 + b**3
+            if total <= MAX_NUMBER:
+                sums[total] = sums.get(total, 0) + 1
+    first = min((n for n, ways in sums.items() if ways == 2), default=None)
+    return {first} if first is not None else set()
+
+
+def _issue_65_evidence(name: str, n: int) -> str:
+    if name == "フリードマン数":
+        if n in _vampire_fangs():
+            return " 次のヴァンパイア数の牙の積がそのまま代表式になる。"
+        return f" ${n}={_friedman_expressions()[n]}$。"
+    if name == "ヴァンパイア数":
+        a, b = _vampire_fangs()[n]
+        return rf" ${n}={a}\times {b}$。"
+    if name == "キース数":
+        return " " + " → ".join(map(str, _keith_sequences()[n])) + "。"
+    if name in ("友愛数", "婚約数（準友愛数）"):
+        offset = int(name == "婚約数（準友愛数）")
+        other = _aliquot_partner(n, offset)
+        return f" 相手は {page_link(other)}。真の約数の和は {n} で {other + offset}、{other} で {n + offset}。"
+    if name == "不思議数":
+        return f" 真の約数の和は {_seq_sigma(n) - n}。部分和を全探索しても {n} は現れない。"
+    if name == "ジューガ数":
+        return " " + "、".join(rf"${n}/{p}-1={n//p-1}={p}\times {(n//p-1)//p}$"
+                               for p, _ in prime_factorization(n)) + "。"
+    if name == "ピアポント素数":
+        exps = dict(prime_factorization(n - 1))
+        return rf" ${n}=2^{{{exps.get(2, 0)}}}\times 3^{{{exps.get(3, 0)}}}+1$。"
+    return ""
+
+
+# Issue #65 の掲載対象。定義と個々の根拠はフラグの解説にまとめる。
+_ISSUE_65_SPECS = [
+    ("フリードマン数", lambda: set(_friedman_expressions()),
+     "十進の各桁を一度ずつ使い、並べ替え・連結と四則演算や累乗で自身を作れる数。連結だけの式は除く。"
+     "（[提唱者の資料](https://erich-friedman.github.io/mathmagic/0800.html)・OEIS [A036057](https://oeis.org/A036057)）"),
+    ("ヴァンパイア数", lambda: set(_vampire_fangs()),
+     "偶数桁の数を、半分の桁数の2因数（牙）に分け、元の数字を重複も含めて使い切れる数。両方の牙の末尾が0の組は除く。"
+     "（OEIS [A014575](https://oeis.org/A014575)・[末尾の規約](https://onlinejudge.org/external/103/10396.pdf)）"),
+    ("キース数", lambda: set(_keith_sequences()),
+     "十進で $d$ 桁（$d$ は2以上）の各桁を順に並べ、直前の $d$ 項の和を次の項にすると、元の数が現れる。"
+     "（OEIS [A007629](https://oeis.org/A007629)）"),
+    ("不思議数", lambda: {n for n in range(1, _SEQ_LIMIT) if _seq_sigma(n) > 2*n} - _seq_semiperfect(),
+     "過剰数であり、真の約数を各1回まで選んだ和で自身を作れない数。（OEIS [A006037](https://oeis.org/A006037)）"),
+    ("ジューガ数", lambda: {n for n in range(4, _SEQ_LIMIT) if not is_prime(n) and
+                       all((n // p - 1) % p == 0 for p, _ in prime_factorization(n))},
+     "すべての素因数 $p$ が $n/p-1$ を割り切る合成数 $n$。カーマイケル数で調べるのは $p-1$ が $n-1$ を割る条件。"
+     "（OEIS [A007850](https://oeis.org/A007850)）"),
+    ("友愛数", lambda: _paired_numbers(0),
+     "真の約数の和が互いに相手の数になる異なる2数。（OEIS [A063990](https://oeis.org/A063990)）"),
+    ("婚約数（準友愛数）", lambda: _paired_numbers(1),
+     "真の約数の和が互いに相手より1大きい異なる2数。（OEIS [A005276](https://oeis.org/A005276)）"),
+    ("ピアポント素数", lambda: {n for n in range(2, _SEQ_LIMIT) if is_prime(n)
+                          and all(p in (2, 3) for p, _ in prime_factorization(n - 1))},
+     r"$2^u3^v+1$ の形の素数（$u,v\ge0$ は整数）。奇素数の辺数で、定規とコンパスに角の三等分を加えて作図できる"
+     "正多角形に対応する。（OEIS [A005109](https://oeis.org/A005109)・[作図条件](https://doi.org/10.1007/s11786-020-00491-z)）"),
+    ("プロス素数", lambda: {n for n in _seq_proth() if is_prime(n)},
+     "プロス数のうち素数であるもの。（OEIS [A080076](https://oeis.org/A080076)）"),
+    ("レイランド素数", lambda: {n for n in _seq_leyland() if is_prime(n)},
+     r"レイランド数 $x^y+y^x$（$x\ge y\ge2$）のうち素数であるもの。OEIS [A094133](https://oeis.org/A094133) が特例で含める3は除く。"),
+    ("タクシー数 Ta(2)", _taxicab_two,
+     r"正の立方数2つの和に順序を除き2通りで表せる最小の数。$1729 = 1^{3} + 12^{3} = 9^{3} + 10^{3}$。（OEIS [A011541](https://oeis.org/A011541) の第2項）"),
+]
+ISSUE_65_FLAGS = {name for name, _, _ in _ISSUE_65_SPECS}
+
+
 _SEQUENCE_SPECS: list[tuple[str, "typing.Callable[[], set[int]]", str]] = [
+    *_ISSUE_65_SPECS,
     ("矩形数", lambda: {i * (i + 1) for i in range(1, math.isqrt(MAX_NUMBER) + 1)},
      "連続する 2 整数の積 $k(k+1)$ で表される数（長方形数）。（OEIS [A002378](https://oeis.org/A002378)）"),
     ("三角錐数", lambda: {i * (i + 1) * (i + 2) // 6 for i in range(1, 40)},
@@ -1623,7 +1789,9 @@ def sequence_flag_details(n: int, already: set[str]) -> list[tuple[str, str]]:
             c = oeis_comments.get(name)
             if isinstance(c, dict) and c.get("ja"):
                 desc = (desc + " \u30b3\u30e1\u30f3\u30c8\uff08OEIS \u306e\u5f53\u8a72\u6570\u5217\u3088\u308a\u548c\u8a33\u30fb\u8981\u7d04\u3001CC BY-SA 4.0\uff09: " + c["ja"])
-            if name == "ウィーフェリッヒ素数":
+            if name in ISSUE_65_FLAGS:
+                desc += _issue_65_evidence(name, n)
+            elif name == "ウィーフェリッヒ素数":
                 desc += f"$2^{{{n - 1}}}-1$ は ${n}^2={n * n}$ で割り切れる。"
             elif name == "ウィルソン素数":
                 desc += f"${n - 1}!+1$ は ${n}^2={n * n}$ で割り切れる。"

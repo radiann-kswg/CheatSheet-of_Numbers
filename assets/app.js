@@ -15,6 +15,7 @@ const state = {
 	filters: { lore: [], properties: [] },
 	selectedLore: new Set(),
 	selectedProperties: new Set(),
+	selectedPrimeTypes: new Set(),
 	currentPath: "",
 };
 const visibleButtons = new Map();
@@ -124,6 +125,40 @@ function setupFilterGroup(container, filterDefs, selectedSet, onChange) {
 	}
 }
 
+function setupProperties() {
+	const properties = state.filters.properties;
+	const children = properties.filter(filter => filter.parent === "prime");
+	setupFilterGroup(propertyFiltersEl, properties.filter(filter => !filter.parent),
+		state.selectedProperties, () => {
+			syncPrimeGroup();
+			renderListByCurrentFilters();
+		});
+
+	const prime = propertyFiltersEl.querySelector('input[value="prime"]');
+	if (!prime || !children.length) return;
+	const group = document.createElement("fieldset");
+	group.id = "prime-types";
+	const legend = document.createElement("legend");
+	legend.textContent = "素数の種類（複数選択でいずれか）";
+	const chips = document.createElement("div");
+	chips.className = "chip-list";
+	setupFilterGroup(chips, children, state.selectedPrimeTypes, renderListByCurrentFilters);
+	group.append(legend, chips);
+	prime.setAttribute("aria-controls", group.id);
+	prime.closest("label").after(group);
+	syncPrimeGroup();
+}
+
+function syncPrimeGroup() {
+	const group = document.getElementById("prime-types");
+	if (!group) return;
+	group.hidden = !state.selectedProperties.has("prime");
+	if (group.hidden) {
+		state.selectedPrimeTypes.clear();
+		for (const input of group.querySelectorAll("input")) input.checked = false;
+	}
+}
+
 function matchesCategory(recordValues, selectedSet) {
 	if (selectedSet.size === 0) {
 		return true;
@@ -136,12 +171,21 @@ function matchesCategory(recordValues, selectedSet) {
 	return false;
 }
 
+function matchesProperties(values) {
+	if (!state.selectedProperties.size) return true;
+	for (const key of state.selectedProperties) {
+		if (!values.includes(key)) continue;
+		if (key !== "prime" || matchesCategory(values, state.selectedPrimeTypes)) return true;
+	}
+	return false;
+}
+
 function filterRecords(keyword, issue) {
 	return state.records.filter((record) => {
 		const issueOk = !issue || Boolean(record.issueSnippets?.[issue]);
 		const keywordOk = !keyword || record.searchText.includes(keyword);
 		const loreOk = matchesCategory(record.loreFilters, state.selectedLore);
-		const propOk = matchesCategory(record.propertyFilters, state.selectedProperties);
+		const propOk = matchesProperties(record.propertyFilters);
 		return issueOk && keywordOk && loreOk && propOk;
 	});
 }
@@ -325,17 +369,13 @@ async function bootstrap() {
 	}
 
 	setupFilterGroup(loreFiltersEl, state.filters.lore, state.selectedLore, renderListByCurrentFilters);
-	setupFilterGroup(
-		propertyFiltersEl,
-		state.filters.properties,
-		state.selectedProperties,
-		renderListByCurrentFilters,
-	);
+	setupProperties();
 
 	searchEl.addEventListener("input", renderListByCurrentFilters);
 	clearFiltersEl.addEventListener("click", () => {
 		state.selectedLore.clear();
 		state.selectedProperties.clear();
+		syncPrimeGroup();
 		searchEl.value = "";
 		document
 			.querySelectorAll(".chip input[type='checkbox']")

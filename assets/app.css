@@ -168,6 +168,23 @@ body {
 	cursor: pointer;
 }
 
+#prime-types {
+	flex: 1 0 100%;
+	min-width: 0;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 8px;
+	border: 1px solid var(--edge, var(--line));
+	border-radius: 8px;
+	background: var(--soft, var(--accent-soft));
+}
+
+#prime-types legend {
+	color: var(--accent);
+	font-size: 0.82rem;
+	font-weight: 700;
+}
+
 .chip input {
 	margin: 0;
 }
