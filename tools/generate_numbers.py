@@ -33,6 +33,7 @@ from wikipedia_ja import (
     NUMBER_LIST_TITLE,
     extract_wikipedia_facts,
     issue_quote_bonus,
+    matches_number_issue,
     load_or_build_wikipedia_intros_for_numbers,
     load_or_build_wikipedia_number_list_items,
     load_or_build_wikipedia_other_item_sets_for_numbers,
@@ -132,7 +133,7 @@ def _filter_wikipedia_other_excerpts_for_number(
             low_value.append(s)
             continue
 
-        if any(tok in s_match for tok in tokens):
+        if any(tok in s_match for tok in tokens) or matches_number_issue(n, "other", s_match):
             kept.append(s)
             continue
 
