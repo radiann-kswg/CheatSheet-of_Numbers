@@ -503,9 +503,23 @@ pre {
 	overflow-x: auto;
 }
 
-/* 数式は KaTeX（Computer Modern 系）。端末フォントに x ハイトを合わせる。 */
+/* 数式も端末調に: 英数字・ギリシャ文字・演算子は JetBrains Mono。
+   無い字形と大型記号（Σ・大括弧・根号）は KaTeX のまま。 */
+.doc-view .katex,
+.doc-view .katex .mathnormal,
+.doc-view .katex .mathit,
+.doc-view .katex .mathrm,
+.doc-view .katex .textrm {
+	font-family: "JetBrains Mono", KaTeX_Main, serif;
+}
+
 .doc-view .katex {
-	font-size: 1.18em;
+	font-size: 1.05em;
+}
+
+/* ≠ などの重ね打ちは KaTeX の字幅が前提なので戻す。 */
+.doc-view .katex .mrel:has(.vbox) {
+	font-family: KaTeX_Main;
 }
 
 .doc-view .katex-display {
