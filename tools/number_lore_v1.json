@@ -385,6 +385,7 @@
    {
     "issue": 57,
     "cat": "folklore",
+    "title": "アウグスティヌスが魚の数と結び付けた17",
     "text": "アウグスティヌスは『ヨハネ福音書講解』第122講で、律法の10と聖霊の7を足した17を取り上げ、1から17までの和を魚の数 [153](../1xx/153.md) に結び付けたとされる。",
     "url": "https://www.newadvent.org/fathers/1701122.htm"
    }
@@ -535,6 +536,7 @@
    {
     "issue": 52,
     "cat": "gogen",
+    "title": "ラグーザの隔離期間と「1か月」",
     "text": "[1377年のラグーザ](../13xx/1377.md)（現ドゥブロヴニク）で定めた隔離の期間は、30日間を指す trentino の名で呼ばれるとされる。規則の文面は「1か月」。のちに [40日間（quarantino）](../0xx/040.md) へ延び、英語 quarantine の語源につながった。",
     "url": "https://wwwnc.cdc.gov/eid/article/19/2/et-1902_article"
    }
@@ -657,7 +659,8 @@
    {
     "issue": 52,
     "cat": "gogen",
-    "text": "英語 quarantine（検疫・隔離）は、イタリア語 quaranta（40）に由来するとされる。黒死病の時代に、船を40日間沖に留め置いた慣行による。[1377年のラグーザ](../13xx/1377.md) の規則では当初 [30日](../0xx/030.md) だった期間が、のちに40日へ延びた。40日になった理由は定かでなく、現代の隔離期間が40日という意味でもない。",
+    "title": "quarantine の語源と40日間の隔離",
+    "text": "英語 quarantine（検疫・隔離）には、かつての隔離期間を表すイタリア語の quaranta（40）が語源として残る。[1377年のラグーザ](../13xx/1377.md) の規則には「1か月」とあり、[30日](../0xx/030.md) と説明する資料もある。のちに40日へ延長された理由は定かでなく、現代の隔離期間も一律ではない。",
     "url": "https://wwwnc.cdc.gov/eid/article/19/2/et-1902_article"
    }
   ],
@@ -1195,7 +1198,7 @@
    {
     "issue": 35,
     "cat": "meisu",
-    "text": "スティールダーツの「501」でストレートイン・ダブルアウトのルールを使う場合、持ち点501から得点を引き、最後の1投をダブル（内側のブル50点を含む）でちょうど0にする。1手番は最大3投。残りが負、1、またはダブル以外で0になるとバストで、その手番の得点を取り消す。最短は9投で、例えば [180](../1xx/180.md)＋180＋[141](../1xx/141.md)（T20・T19・D12）。8投では最後以外の7投がすべて60点でも、最後の50点を足して470点にしかならない。1手番の最高は180点だが、1手番で上がれる最大は [170](../1xx/170.md) 点で、[169](../1xx/169.md) 点からは上がれない。（WDF の競技規則に基づく要約・検算）",
+    "text": "スティールダーツの「501」でストレートイン・ダブルアウトのルールを使う場合、持ち点501から得点を引き、最後の1投をダブル（内側のブル50点を含む）でちょうど0にする。1手番は最大3投。残りが負、1、またはダブル以外で0になるとバストで、その手番の得点を取り消す。最短は9投で、例えば [180](../1xx/180.md)＋180＋[141](../1xx/141.md)（T20・T19・D12）。8投では最後以外の7投がすべて60点でも、最後の50点を足して470点にしかならない。1手番の最高は180点だが、1手番で上がれる最大は [170](../1xx/170.md) 点で、[169](../1xx/169.md) 点からは上がれない。（WDF の競技規則に基づく要約・検算）ボードの[ブルの高さ](../1xx/173.md)と[投てき距離](../2xx/237.md)も参照。",
     "url": "https://site.dartswdf.com/wp-content/uploads/2020/05/2018-02-28_WDF_Playing_and_Tournament_Rules_rev20.pdf#page=4"
    }
   ],
@@ -1430,24 +1433,25 @@
    {
     "issue": 50,
     "cat": "meisu",
-    "text": "陸上男子100 mの 9.58 秒は、2009年8月16日のベルリン世界選手権決勝でウサイン・ボルトが出した世界記録。それまでの記録は、自身が前年の北京五輪で出した [9.69 秒](../9xx/969.md) で、0.11 秒縮めた。同じ大会の200 mでは [19.19 秒](../19xx/1919.md) を出した。",
-    "url": "https://worldathletics.org/news/report/event-report-mens-100m-final-1"
+    "text": "陸上男子100 mの 9.58 秒は、2009年8月16日のベルリン世界選手権決勝でウサイン・ボルトが追い風 +0.9 m/s の下で出した世界記録。それまでの記録は、自身が前年の北京五輪で出した [9.69 秒](../9xx/969.md) で、0.11 秒縮めた。同じ大会の200 mでは [19.19 秒](../19xx/1919.md) を出した。100 mの3位はアサファ・パウエルの [9.84 秒](984.md)。",
+    "url": "https://worldathletics.org/competitions/world-athletics-championships/iaaf-world-championships-berlin-2009-6998524/results/men/100-metres/final/result"
    }
   ],
   "969": [
    {
     "issue": 50,
     "cat": "meisu",
-    "text": "陸上男子100 mの 9.69 秒は、2008年の北京五輪決勝でウサイン・ボルトが出した当時の世界記録。翌年のベルリンで [9.58 秒](../9xx/958.md) に更新された。",
-    "url": "https://worldathletics.org/news/report/event-report-mens-100m-final-1"
+    "text": "陸上男子100 mの 9.69 秒は、2008年の北京五輪決勝でウサイン・ボルトが出した当時の世界記録。翌年のベルリンで [9.58 秒](../9xx/958.md) に更新された。ベルリンで3位に入ったパウエルの [9.84 秒](984.md) は、1996年にベイリーが出した当時の世界記録と同じタイム。",
+    "url": "https://worldathletics.org/news/news/world-records-set-at-beijing-olympics-are-rat"
    }
   ],
   "984": [
    {
     "issue": 50,
     "cat": "meisu",
-    "text": "陸上男子100 mの 9.84 秒は、[1996年アトランタ五輪](https://www.worldathletics.org/en/heritage/news/atlanta-1996-olympics-johnson-perec)でドノバン・ベイリーが当時の世界記録として出したタイム。2009年ベルリン世界選手権の決勝では、アサファ・パウエルが同じ 9.84 秒で3位だった（優勝は [9.58 秒](../9xx/958.md)）。",
-    "url": "https://worldathletics.org/news/report/event-report-mens-100m-final-1"
+    "title": "ベイリーとパウエルの9.84秒",
+    "text": "陸上男子100 mの 9.84 秒は、[1996年アトランタ五輪](https://www.worldathletics.org/en/heritage/news/atlanta-1996-olympics-johnson-perec)でドノバン・ベイリーが当時の世界記録として出したタイム。2009年ベルリン世界選手権の決勝では、アサファ・パウエルが同じ 9.84 秒で3位だった（優勝は [9.58 秒](../9xx/958.md)）。前年の北京五輪の優勝記録は [9.69 秒](969.md)。",
+    "url": "https://worldathletics.org/competitions/world-athletics-championships/iaaf-world-championships-berlin-2009-6998524/results/men/100-metres/final/result"
    }
   ],
   "1919": [
@@ -1455,7 +1459,7 @@
     "issue": 50,
     "cat": "meisu",
     "text": "陸上男子200 mの 19.19 秒は、ウサイン・ボルトが2009年ベルリン世界選手権で出した世界記録。同じ大会の100 mは [9.58 秒](../9xx/958.md)。",
-    "url": "https://olympics.com/en/news/athletics-all-track-and-field-world-records-at-a-glance"
+    "url": "https://worldathletics.org/competitions/world-athletics-championships/iaaf-world-championships-berlin-2009-6998524/results/men/200-metres/final/result"
    }
   ],
   "1049": [
@@ -1463,13 +1467,14 @@
     "issue": 50,
     "cat": "meisu",
     "text": "陸上女子100 mの 10.49 秒は、フローレンス・グリフィス＝ジョイナーが1988年に出した世界記録。男子の [9.58 秒](../9xx/958.md) との差は 0.91 秒。",
-    "url": "https://olympics.com/en/news/athletics-all-track-and-field-world-records-at-a-glance"
+    "url": "https://www.worldathletics.org/en/athletes/florence-griffith-joyner-14359548"
    }
   ],
   "966": [
    {
     "issue": 51,
     "cat": "meisu",
+    "title": "ポーランドの洗礼と4月14日の記念日",
     "text": "[ポーランドの2019年の法律](https://eli.gov.pl/api/acts/DU/2019/656/text.html)は、前文でポーランドの洗礼を966年4月14日とし、ミェシュコ1世の決断を国家の始まりとみなして、4月14日を「ポーランドの洗礼の祝日」と定めた。実際の日付は確かではなく、966年の復活祭前日の聖土曜日に当たることから推定された伝統的な日付とされる（ユリウス暦の復活祭は4月15日と検算）。よく似た例に [988年](../9xx/988.md) の「ルーシの洗礼」がある。",
     "url": "https://dzieje.pl/node/168041"
    }
@@ -1478,7 +1483,8 @@
    {
     "issue": 51,
     "cat": "meisu",
-    "text": "キーウ大公国がキリスト教を受け入れた「ルーシの洗礼」の年とされる。ロシアは2010年に7月28日を記念日と定めた。ウクライナもこの出来事にちなむ[国家の日](https://en.wikipedia.org/wiki/Statehood_Day_(Ukraine))を設け、当初の7月28日から、2024年以降は7月15日に移した。国の始まりと洗礼を結び付ける記念日は [966年](../9xx/966.md) のポーランドにもある。",
+    "title": "ルーシの洗礼と記念日",
+    "text": "キーウ大公国がキリスト教を受け入れた「ルーシの洗礼」の年とされる。ロシアは2010年に7月28日を記念日と定めた。ウクライナではこの出来事にちなむ[国家の日](https://www.ukrinform.net/rubric-society/4015076-ukraine-marks-statehood-day.html)を2022年と2023年は7月28日に祝い、2024年からは7月15日に祝っている。国の始まりと洗礼を結び付ける記念日は [966年](../9xx/966.md) のポーランドにもある。",
     "url": "https://www.themoscowtimes.com/2010/07/28/russians-mark-new-holiday-a198"
    }
   ],
@@ -1487,14 +1493,14 @@
     "issue": 52,
     "cat": "meisu",
     "text": "1377年、ラグーザ（現ドゥブロヴニク）の大評議会は、疫病の流行地から来た人に、市内へ入る前の1か月をムルカン島かツァヴタットで過ごすよう求めた。この期間は [30日](../0xx/030.md) とも説明される。英語 quarantine の由来となった [40日](../0xx/040.md) は、のちに延長された期間。",
-    "url": "https://www.snz.unizg.hr/app/uploads/2018/06/Povijesno-medicinski-vodic-kroz-medicinu-starog-Dubrovnika-1.pdf#page=45"
+    "url": "https://dubrovackabastina.com/wp-content/uploads/2025/07/Monografija-LAZARETI-FINAL-28.11.-ENG.pdf#page=172"
    }
   ],
   "333": [
    {
     "issue": 54,
     "cat": "meisu",
-    "text": "アレイスター・クロウリー『嘘の書』（初版1913年）の書名には Liber CCCXXXIII（第333の書）と添えられている。作者は後年の注釈で、333は「分散」を意味し、別題 Breaks と書名の Lies に対応すると説明した。作者自身の象徴づけで、333に広く通じる意味ではない。[初版の書誌](https://100thmonkeypress.com/biblio/acrowley/books/book_of_lies_1913/book_of_lies_1913.htm)も参照。収める章の数は [93](../0xx/093.md)。",
+    "text": "アレイスター・クロウリー『嘘の書』（初版1913年）の書名には Liber CCCXXXIII（CCC＋XXX＋III＝300＋30＋3＝333）と添えられている。作者は後年の注釈で、333は「分散」を意味し、別題 Breaks と書名の Lies に対応すると説明した。作者自身の象徴づけで、333に広く通じる意味ではない。[初版の書誌](https://100thmonkeypress.com/biblio/acrowley/books/book_of_lies_1913/book_of_lies_1913.htm)も参照。収める章の数は [93](../0xx/093.md)。",
     "url": "https://sacred-texts.com/oto/lib333.htm"
    }
   ],
@@ -1502,7 +1508,7 @@
    {
     "issue": 54,
     "cat": "meisu",
-    "text": "アレイスター・クロウリーは自著『嘘の書』を93章と数えた。疑問符だけ、感嘆符だけを載せた2ページも1章とみなす。書名に添えた番号 [333](../3xx/333.md) とは別の数。",
+    "text": "アレイスター・クロウリーは自著『嘘の書』を93章と数えた。疑問符だけ、感嘆符だけを載せた2ページも合わせて1章とみなす。書名に添えた番号 [333](../3xx/333.md) とは別の数。",
     "url": "https://sacred-texts.com/oto/lib333.htm"
    }
   ],
@@ -1510,8 +1516,8 @@
    {
     "issue": 54,
     "cat": "meisu",
-    "text": "アレイスター・クロウリー『法の書』には Liber CCXX（第220の書）の番号が付き、220はこの書の節の数でもある。番号と章数が異なる『嘘の書』（[333](../3xx/333.md) と [93](../0xx/093.md)）とは対照的。（英語版 Wikipedia の記事を要約・和訳、CC BY-SA 4.0、改変あり）",
-    "url": "https://en.wikipedia.org/wiki/Liber_AL"
+    "text": "アレイスター・クロウリー『法の書』の番号は Liber CCXX。ローマ数字の CCXX は 100＋100＋10＋10＝220 で、全3章の節の総数を表す。『嘘の書』では書名の番号 [333](../3xx/333.md) と章数 [93](../0xx/093.md) が異なる。",
+    "url": "https://hermetic.net/eidolons/introduction-to-book-220"
    }
   ],
   "1411": [
@@ -1534,7 +1540,7 @@
    {
     "issue": 55,
     "cat": "meisu",
-    "text": "1413年8月28日、教皇ベネディクトゥス13世（対立教皇）の6通の勅書により、セント・アンドルーズが正式な大学の地位を得た。[1411年](../14xx/1411.md)・[1412年](../14xx/1412.md) の両方の年で表される司教の憲章とは別の出来事。",
+    "text": "1413年8月28日、教皇ベネディクトゥス13世（対立教皇）の6通の勅書により、セント・アンドルーズが正式な大学の地位を得た。[1411年](../14xx/1411.md)・[1412年](../14xx/1412.md) の両方の年で表される司教の憲章とは別の出来事。大学所蔵の [UYUY100](https://saims.wp.st-andrews.ac.uk/mlitt/uyuy100_recto/) は、司教憲章を確認する勅書の一つ。",
     "url": "https://www.st-andrews.ac.uk/about/history/brief/"
    }
   ],
@@ -1542,7 +1548,7 @@
    {
     "issue": 55,
     "cat": "meisu",
-    "text": "スコットランドでは1600年まで3月25日を年初としていた。そのため、それ以前の1月1日から3月24日までの日付は、現在の数え方と年が1つずれる。[1411](../14xx/1411.md) と [1412](../14xx/1412.md) の両方で表される大学憲章がその例。",
+    "text": "スコットランドでは1600年に、年初が3月25日から1月1日に変わった。そのため、それ以前の1月1日から3月24日までの日付は、現在の数え方と年が1つずれる。[1411](../14xx/1411.md) と [1412](../14xx/1412.md) の両方で表される大学憲章がその例。",
     "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/U_of_St_Andrews_History/"
    }
   ],
@@ -1550,6 +1556,7 @@
    {
     "issue": 55,
     "cat": "meisu",
+    "title": "「権利の章典」の年と年初の数え方",
     "text": "イングランドの「権利の章典」は、公式の法令集で「1688年」の法律とされるが、国王の裁可は [1689年](../16xx/1689.md) 12月16日。もとになった権利宣言の日付は、3月25日を年初とする当時の数え方で1688年2月13日で、1月1日を年初とすると1689年に当たる。[権利宣言の写し](https://www.nationalarchives.gov.uk/explore-the-collection/stories/declaration-of-rights/)には 1688/9 とある。",
     "url": "https://www.legislation.gov.uk/aep/WillandMarSess2/1/2/introduction/enacted?lang=en"
    }
@@ -1566,6 +1573,7 @@
    {
     "issue": 57,
     "cat": "folklore",
+    "title": "福音書の魚153匹と第17三角数",
     "text": "[『ヨハネによる福音書』21章11節](https://bible.usccb.org/bible/john/21)で網にかかる魚の数153を、アウグスティヌスは第122講（第8節）で、律法を表す10と聖霊を表す7の和 [17](../0xx/017.md) から説いた。1から17までを足すと153になる。福音書の本文が数の由来を述べているわけではなく、後世の神学的な解釈。",
     "url": "https://www.newadvent.org/fathers/1701122.htm"
    }
@@ -1582,7 +1590,7 @@
    {
     "issue": 59,
     "cat": "folklore",
-    "text": "ポンペイの壁に刻まれたギリシア語の落書き（CIL IV 4861）は、好きな相手を名前ではなく数 ΦΜΕ で示す。文字を数として足すイソプセフィアで、500＋40＋5＝545。誰の名前かは分かっていない。同じ趣向は [731](../7xx/731.md)・[1308](../13xx/1308.md) にもある。",
+    "text": "西暦79年の噴火以前にポンペイの壁に刻まれたギリシア語の落書き（CIL IV 4861）は、好きな相手を名前ではなく数 ΦΜΕ で示す。文字を数として足すイソプセフィアで、500＋40＋5＝545。誰の名前かは分かっていない。同じ趣向は [731](../7xx/731.md)・[1308](../13xx/1308.md) にもある。",
     "url": "https://ancientgraffiti.org/Graffiti/graffito/AGP-EDR165177"
    }
   ],

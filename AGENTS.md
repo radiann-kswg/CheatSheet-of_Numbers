@@ -139,8 +139,8 @@ VS Code 上で **KaTeX** 記法（拡張機能 `jeff-tian.markdown-katex`、`.vs
 | ヴェーダ文献の英訳と訳注 | 神々の数とその解釈 | 旧版英訳本文は PD | **採用**。[Müller 訳（1884年）](https://upanishads.org.in/u/brihadaranyaka/p/3.9.1) と [Griffith 訳（1896年）](https://sacred-texts.com/hin/rigveda/rv01139.htm) の該当節のみを和訳・要約。Haug の訳注は解釈の参照先。現代のサイト解説・図版は対象外。一括取得しない |
 | WDF 競技規則・PDC の記事 | ダーツの競技規則と通称 | 各権利者に帰属 | **参照リンク**。規則を自分の言葉で説明し、得点は独立に検算する。原文・図表の転載や一括取得は行わない |
 | W3C 仕様、ISO 規格の公開プレビュー、JEDEC 外形を引くメーカー図面、製品の仕様ページ | インチで決めた寸法（ピン間隔・ねじ・用紙・ラックなど）の確認 | 各権利者に帰属 | **参照リンク**。インチの値だけを確認し、ミリメートルへの換算と丸めは独立に計算する。製品が併記するミリ値と換算値は分けて書く。本文・図表の転載や一括取得は行わない |
-| 競技団体の規則（IFAB・NFL・MLB・NBA・ICC・USGA・World Athletics・ITF・USBC・NHL・WDF）、FAA AIP GEN 2.6 | ヤード・フィートで決めた競技の寸法、航空の単位の確認 | 各権利者に帰属 | **参照リンク**。換算は Decimal で独立に計算し、規則の併記値と厳密な換算値を区別して書く。原文・図表の転載や一括取得は行わない |
-| BIPM の推奨周波数、CDC（EID 誌）、各国の法令集・公文書館、大学・新聞社の沿革記事、Ancient Graffiti Project、教父文献の公開訳（New Advent・BKV） | 原子時計、語源、年号、古代の数の表記の確認 | 資料ごと | **参照リンク**。事実を自分の言葉で要約し、後世の解釈や推定は本文に明記する。訳文・図版の転載や一括取得は行わない |
+| 競技団体の規則（IFAB・NFL・MLB・NBA・ICC・R&A・USGA・World Athletics・ITF・USBC・NHL・WDF）、FAA AIP GEN 2.6 | ヤード・フィートで決めた競技の寸法、航空の単位の確認 | 各権利者に帰属 | **参照リンク**。換算は Decimal で独立に計算し、規則の併記値と厳密な換算値を区別して書く。原文・図表の転載や一括取得は行わない |
+| BIPM の推奨周波数、CDC（EID 誌）、各国の法令集・公文書館・政府発表、大学・新聞社の沿革記事、ドゥブロヴニクの検疫史料、Ancient Graffiti Project、USCCB、教父文献の公開訳（New Advent・BKV）、クロウリーの書誌・著作・解説（100th Monkey Press・Sacred Texts・Hermetic Library） | 原子時計、語源、年号、古代の数の表記の確認 | 資料ごと | **参照リンク**。事実を自分の言葉で要約し、後世の解釈や推定は本文に明記する。訳文・図版の転載や一括取得は行わない |
 | ProofWiki | 定義・定理・個別数の例（**和訳**） | CC BY-SA 3.0（翻案は 4.0 で公開可） | 未採用（採用可）。個別数のページあり（例: Perfect Number/Examples/496）。数学的定義の出典として有力 |
 | Cheiro『Cheiro’s Book of Numbers』 | 複合数10〜52の歴史的な解釈 | PD 原著 | **採用**。[1927年米国版の書誌・権利情報](https://catalog.hathitrust.org/api/volumes/full/htid/uiug.30112041800472.json)と[英国版第7刷](https://archive.org/details/in.ernet.dli.2015.70770)の第13章を照合。底本・頁・和訳の旨を記載し、番号の象徴と相互参照を短く要約する |
 | Groupprops (subwiki) | 位数 n の群の個数・分類 | CC BY-SA 3.0 | 未採用（採用可）。「位数 n の群は◯種類」という各数字に対応する事実の出典に好適 |

@@ -92,19 +92,19 @@
     "nfl_rules": ["NFL・2025 Official Playing Rules 第1条","https://media.nfl.com/content/dam/communications/Official%20Playing%20Rules/2025%20Official%20Playing%20Rules.pdf#page=4"],
     "mlb_field": ["MLB・Field Dimensions","https://www.mlb.com/official-information/basics/field"],
     "nba_rule1": ["NBA・Rule No. 1","https://official.nba.com/rule-no-1-court-dimensions-equipment/"],
-    "nba_court": ["Dimensions.com・Basketball Court","https://www.dimensions.com/element/basketball-court"],
+    "nba_court": ["NBA・About the NBA（コートの内法）","https://www.nba.com/news/about"],
     "icc_pitch": ["ICC・男子テストマッチ競技条件 第6条","https://www.icc-cricket.com/news/mens-test-match-clause-6-the-pitch"],
-    "usga_hole": ["USGA・ゴルフ規則 用語の定義（旧版）","https://www.usga.org/etc/designs/usga/content/rule-book/rule-14253.html"],
-    "usga_ball": ["USGA・用具規則（ボールの大きさ）","https://www.usga.org/custom-search-pages/rules/equipment-rules/rule-14611.html"],
-    "wa_marathon": ["World Athletics・マラソン","https://worldathletics.org/disciplines/road-running-event/marathon"],
-    "wa_110h": ["World Athletics・110 mハードル","https://worldathletics.org/disciplines/hurdles/110-metres-hurdles"],
+    "usga_hole": ["R&A・ゴルフ規則 用語の定義（Hole）","https://www.randa.org/rog/definitions?definitionsEdition=RulesOfGolf"],
+    "usga_ball": ["USGA・用具規則（ボールの大きさ）","https://www.usga.org/equipment-standards/equipment-rules-2019/equipment-rules/part-4-rule-4.html"],
+    "wa_marathon": ["World Athletics・マラソン","https://www.worldathletics.org/en/disciplines/road-running/marathon"],
+    "wa_110h": ["World Athletics・Competition and Technical Rules 2026 TR22.1","https://worldathletics.org/download/download?filename=e7faf2e8-0385-4686-bbd0-acdb5d958e8f.pdf&urlslug=Competition+and+Technical+Rules+%E2%80%93+2026+Edition#page=139"],
     "itf_tennis": ["ITF・Rules of Tennis 2026 第1条","https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf"],
-    "usbc_manual": ["USBC・Equipment Specifications and Certifications Manual","https://bowl.com/getmedia/7b8b2ee2-cd3a-4fe1-ba31-1389d8fc9bbf/es_manual.pdf"],
+    "usbc_manual": ["USBC・Equipment Specifications and Certifications Manual p.31","https://images.bowl.com/bowl/media/assets/usbc/equipment%20specs/26_231-26-march-es-manual.pdf#page=31"],
     "nhl_rink": ["NHL・リンクの寸法と標示","https://www.nhl.com/kraken/news/dimensions-and-markings-of-regulation-ice-sheets-322765100"],
     "wdf_rules": ["WDF・競技規則 第6条（2018年版）","https://site.dartswdf.com/wp-content/uploads/2020/05/2018-02-28_WDF_Playing_and_Tournament_Rules_rev20.pdf"],
     "faa_gen26": ["FAA・AIP GEN 2.6（換算表）","https://www.faa.gov/Air_traffic/publications/atpubs/aip_html/part1_gen_section_2.6.html"],
     "th229_prl": ["Tiedau ほか「Laser Excitation of the Th-229 Nucleus」（2024年）","https://doi.org/10.1103/PhysRevLett.132.182501"],
-    "th229_sr87": ["Zhang ほか「Frequency ratio of the 229mTh nuclear isomeric transition and the 87Sr atomic clock」（2024年）","https://arxiv.org/abs/2406.18719"],
+    "th229_sr87": ["Zhang ほか「Frequency ratio of the 229mTh nuclear isomeric transition and the 87Sr atomic clock」Nature 633（2024年）","https://doi.org/10.1038/s41586-024-07839-6"],
     "sr87_bipm": ["BIPM・ストロンチウム87の推奨周波数（2025年）","https://www.bipm.org/documents/20126/288515313/87Sr_429THz_2025/bbd827f7-3e1e-5fbe-6bd8-0eadd9b5b674"]
   },
   "entries": {
@@ -283,7 +283,7 @@
     ],
     "237": [
       {"issue": 3, "category": "wavelength", "text": "Nd:YAGレーザーの [946 nm](../9xx/946.md) 発振線の第4高調波は約237 nmの紫外光。公称基本波長から計算すると946÷4＝236.5 nm。", "sources": ["nd946"]},
-      {"issue": 44, "category": "sports_dimension", "text": "スティールダーツでは、投げる線（オッキ）からボードの面の真下まで水平に 2.37 m。7 ft 9¼ in ＝ 2.36855 m に当たる。ブルの高さは [1.73 m](../1xx/173.md)。", "sources": ["wdf_rules"]}
+      {"issue": 44, "category": "sports_dimension", "text": "スティールダーツの最短投てき距離は、オッキの後端からボード表面の真下まで水平に 2.37 m。併記の 7 ft 9¼ in を厳密に換算すると 2.36855 m で、差は 1.45 mm。ブルの高さは [1.73 m](../1xx/173.md)。", "sources": ["wdf_rules"]}
     ],
     "247": [
       {"issue": 3, "category": "ngc", "text": "NGC 247 は星がまばらな領域の見た目から「針の穴銀河」（Needle’s Eye Galaxy）とも呼ばれる。", "sources": ["c62"]},
@@ -465,7 +465,7 @@
     ],
     "102": [
       {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の短辺は 4 in ＝ 101.6 mm で、有効数字3桁では 102 mm（4桁は [1016](../10xx/1016.md)）。長辺は 6 in ＝ 152.4 mm（[152](152.md)）。プリンターの用紙仕様には 102 × 152 mm と併記される。", "sources": ["epson_paper"]},
-      {"issue": 44, "category": "sports_dimension", "text": "ゴルフのホールの深さは 4 in ＝ 101.6 mm 以上で、有効数字3桁では 102 mm。直径は [4¼ in](../1xx/108.md)。", "sources": ["usga_hole"]}
+      {"issue": 44, "category": "sports_dimension", "text": "ゴルフのホールの深さの下限は 4 in ＝ 101.6 mm。下限を有効数字3桁に丸めると 102 mm。直径は [4¼ in](../1xx/108.md)。", "sources": ["usga_hole"]}
     ],
     "1016": [
       {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の短辺 4 in ＝ 101.6 mm を有効数字4桁で読んだ数字列。3桁では [102](../1xx/102.md)、長辺は [152.4 mm](../15xx/1524.md)。", "sources": ["epson_paper"]}
@@ -516,7 +516,7 @@
       {"issue": 44, "category": "sports_dimension", "text": "サッカーのゴールの高さ（クロスバーの下端まで）は 8 ft ＝ 2.4384 m で、競技規則の併記値は 2.44 m。幅は [8 yd](../7xx/732.md) なので、幅と高さの比はちょうど 3：1。", "sources": ["ifab_field"]}
     ],
     "914": [
-      {"issue": 44, "category": "sports_dimension", "text": "サッカーのセンターサークルの半径は 10 yd。厳密に換算すると 9.144 m で有効数字3桁では 9.14 m だが、競技規則の併記値は [9.15 m](../9xx/915.md)。陸上の男子110 mハードルは同じ 10 yd の間隔を [9.14 m](../13xx/1372.md) と定める。", "sources": ["ifab_field", "wa_110h"]},
+      {"issue": 44, "category": "sports_dimension", "text": "サッカーのセンターサークルの半径は 10 yd。厳密に換算すると 9.144 m で有効数字3桁では 9.14 m だが、競技規則の併記値は [9.15 m](../9xx/915.md)。男子110 mハードルの規定間隔は [9.14 m](../13xx/1372.md) で、換算値より 4 mm 短い。", "sources": ["ifab_field", "wa_110h"]},
       {"issue": 44, "category": "sports_dimension", "text": "アメリカンフットボール（NFL）のゴールライン間は 100 yd ＝ 91.44 m で、有効数字3桁では 91.4 m。両端のエンドゾーンを含めると [120 yd](../1xx/110.md)。", "sources": ["nfl_rules"]}
     ],
     "915": [
@@ -565,7 +565,7 @@
       {"issue": 44, "category": "sports_dimension", "text": "マラソンの距離は 42.195 km と定められ、有効数字3桁では 42.2 km。1908年ロンドン五輪に由来する 26 mi 385 yd を厳密に換算すると 42.194988 km で、規定値より 12 mm 短い。", "sources": ["wa_marathon"]}
     ],
     "1372": [
-      {"issue": 44, "category": "sports_dimension", "text": "陸上の男子110 mハードルは、スタートから第1ハードルまで 13.72 m。15 yd ＝ 13.716 m に当たる。ハードル間は [9.14 m](../9xx/914.md)（10 yd ＝ 9.144 m）、最後のハードルからゴールまでは [14.02 m](../14xx/1402.md)。", "sources": ["wa_110h"]}
+      {"issue": 44, "category": "sports_dimension", "text": "陸上の男子110 mハードルは、スタートから第1ハードルまで 13.72 m。15 yd ＝ 13.716 m より 4 mm 長い。ハードル間は [9.14 m](../9xx/914.md)（10 yd ＝ 9.144 m）、最後のハードルからゴールまでは [14.02 m](../14xx/1402.md)。", "sources": ["wa_110h"]}
     ],
     "1402": [
       {"issue": 44, "category": "sports_dimension", "text": "陸上の男子110 mハードルは、最後のハードルからゴールまで 14.02 m。[第1ハードルまでの 13.72 m](../13xx/1372.md) と9区間の 9.14 m を引いた残り（110 − 13.72 − 9 × 9.14 ＝ 14.02）に等しい。", "sources": ["wa_110h"]}
@@ -574,10 +574,10 @@
       {"issue": 44, "category": "sports_dimension", "text": "テニスコートの長さは 78 ft ＝ 23.7744 m で、有効数字3桁では 23.8 m。競技規則の併記値は 23.77 m。ダブルスの幅は [36 ft](../10xx/1097.md)。", "sources": ["itf_tennis"]}
     ],
     "183": [
-      {"issue": 44, "category": "sports_dimension", "text": "ボウリングのレーンは、ファウルラインから1番ピンの中心まで 60 ft ＝ 18.288 m で、有効数字3桁では 18.3 m（4桁は [1829](../18xx/1829.md)）。", "sources": ["usbc_manual"]}
+      {"issue": 44, "category": "sports_dimension", "title": "ボウリングのレーンの基準距離", "text": "ボウリングでは、ファウルラインのレーン側の縁から1番ピンの設置位置の中心までの基準距離が 60 ft ＝ 18.288 m。USBC の許容差は ±½ in（±12.7 mm）。基準距離を有効数字3桁で表すと 18.3 m（4桁は [1829](../18xx/1829.md)）。", "sources": ["usbc_manual"]}
     ],
     "1829": [
-      {"issue": 44, "category": "sports_dimension", "text": "ボウリングのファウルラインから1番ピンの中心までの 60 ft ＝ 18.288 m を有効数字4桁で読んだ数字列。3桁では [183](../1xx/183.md)。", "sources": ["usbc_manual"]}
+      {"issue": 44, "category": "sports_dimension", "text": "ボウリングのファウルラインから1番ピンの設置位置の中心までの基準距離 60 ft ＝ 18.288 m を有効数字4桁で読んだ数字列。3桁では [183](../1xx/183.md)。", "sources": ["usbc_manual"]}
     ],
     "610": [
       {"issue": 44, "category": "sports_dimension", "text": "北米プロアイスホッケー（NHL）のリンクの長さは 200 ft ＝ 60.96 m で、有効数字3桁では 61.0 m。幅は [85 ft](../2xx/259.md)。", "sources": ["nhl_rink"]}
@@ -586,7 +586,7 @@
       {"issue": 44, "category": "sports_dimension", "text": "北米プロアイスホッケー（NHL）のリンクの幅は 85 ft ＝ 25.908 m で、有効数字3桁では 25.9 m。長さは [200 ft](../6xx/610.md)。", "sources": ["nhl_rink"]}
     ],
     "173": [
-      {"issue": 44, "category": "sports_dimension", "text": "スティールダーツのボードは、床からブルの中心まで 1.73 m の高さに掛ける。5 ft 8 in ＝ 1.7272 m に当たる。投げる線までは [2.37 m](../2xx/237.md)。得点の数え方は [501](../5xx/501.md) を参照。", "sources": ["wdf_rules"]}
+      {"issue": 44, "category": "sports_dimension", "text": "スティールダーツのボードは、床からブルの中心まで 1.73 m の高さに掛ける。併記の 5 ft 8 in を厳密に換算すると 1.7272 m で、差は 2.8 mm。投げる線までは [2.37 m](../2xx/237.md)。得点の数え方は [501](../5xx/501.md) を参照。", "sources": ["wdf_rules"]}
     ],
     "1727": [
       {"issue": 44, "category": "sports_dimension", "text": "スティールダーツのブルの高さとして知られる 5 ft 8 in ＝ 1.7272 m を有効数字4桁で読んだ数字列。世界ダーツ連盟（WDF）の規則の値は [1.73 m](../1xx/173.md)。", "sources": ["wdf_rules"]}
@@ -598,16 +598,16 @@
       {"issue": 53, "category": "isotope", "text": "トリウム229の「229」は質量数。2024年に、フッ化カルシウム結晶中の原子核をレーザーで励起したことが報告された。波長は [148.3821(5) nm](../1xx/148.md)、周波数は 2020.409(7) THz。[ストロンチウム87](../0xx/087.md) の原子時計との周波数の比較も同年に発表された。", "sources": ["th229_prl", "th229_sr87"]}
     ],
     "148": [
-      {"issue": 53, "category": "wavelength", "text": "[トリウム229](../2xx/229.md) の原子核を励起したレーザー光の波長は 148.3821(5) nm で、有効数字3桁では 148 nm。真空紫外域にあり、質量数とは別の数字。", "sources": ["th229_prl"]}
+      {"issue": 53, "category": "wavelength", "title": "トリウム229の核遷移の波長", "text": "[トリウム229](../2xx/229.md) の原子核を励起したレーザー光の波長は 148.3821(5) nm で、有効数字3桁では 148 nm。真空紫外域にあり、質量数とは別の数字。", "sources": ["th229_prl"]}
     ],
     "87": [
       {"issue": 53, "category": "isotope", "text": "ストロンチウム87の「87」は質量数。光格子時計に使われ、時計遷移の波長は約 [698 nm](../6xx/698.md)、周波数は約 [429 THz](../4xx/429.md)。[トリウム229](../2xx/229.md) の核遷移の周波数を測る基準にもなった。", "sources": ["sr87_bipm", "th229_sr87"]}
     ],
     "698": [
-      {"issue": 53, "category": "wavelength", "text": "[ストロンチウム87](../0xx/087.md) の原子時計で使う時計遷移の波長は約 698.4457 nm で、有効数字3桁では 698 nm。周波数で表すと約 [429 THz](../4xx/429.md)。", "sources": ["sr87_bipm"]}
+      {"issue": 53, "category": "wavelength", "title": "ストロンチウム87の時計遷移の波長", "text": "[ストロンチウム87](../0xx/087.md) の原子時計で使う時計遷移の波長は約 698.4457 nm で、有効数字3桁では 698 nm。周波数で表すと約 [429 THz](../4xx/429.md)。", "sources": ["sr87_bipm"]}
     ],
     "429": [
-      {"issue": 53, "category": "clock_frequency", "text": "[ストロンチウム87](../0xx/087.md) の時計遷移の推奨周波数は 429 228 004 229 872.992 Hz（約 429 THz、2025年承認）。秒の二次表現の一つで、SI の秒の定義そのものではない。波長では約 [698 nm](../6xx/698.md)。", "sources": ["sr87_bipm"]}
+      {"issue": 53, "category": "clock_frequency", "title": "ストロンチウム87の時計遷移の周波数", "text": "[ストロンチウム87](../0xx/087.md) の時計遷移の推奨周波数は 429 228 004 229 872.992 Hz（約 429 THz、2025年承認）。秒の二次表現の一つで、SI の秒の定義そのものではない。波長では約 [698 nm](../6xx/698.md)。", "sources": ["sr87_bipm"]}
     ]
   }
 }

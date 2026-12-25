@@ -135,10 +135,29 @@ class WikipediaIssueWeightTests(unittest.TestCase):
             (153, "other", "魚の品種の数。", False),
             (545, "other", "ポンペイの壁の落書き。", True),
             (545, "other", "ポンペイの遺跡の面積。", False),
+            (732, "other", "サッカー選手として732試合で初ゴールを決めた。", False),
+            (238, "other", "テニスコートの誓い。", False),
+            (1097, "other", "テニスのダブルスコートの幅は10.97メートル。", True),
+            (305, "other", "NBAのリングの高さは3.05メートル。", True),
+            (173, "other", "フリー・スローラインの距離。", False),
+            (958, "other", "競泳女子100メートル平泳ぎの世界記録。", False),
+            (988, "other", "ミェシュコ1世はポーランドの君主。", False),
+            (87, "other", "トリウム229の原子核。", False),
+            (220, "other", "220冊の日本国憲法の書籍。", False),
+            (276, "other", "ヨハネによる福音書の著者。", False),
+            (801, "other", "『アルファとオメガ』はアニメーション映画。", False),
         ]
         for number, kind, text, matches in cases:
             with self.subTest(number=number, text=text):
                 self.assertEqual(wiki.issue_quote_bonus(number, kind, text) >= 30, matches)
+
+    def test_scored_quotes_reach_the_page_with_decimal_or_time_notation(self):
+        for n, quote in [(732, "サッカーのゴールの幅は7.32メートル。"),
+                         (958, "陸上男子100メートルの世界記録は9秒58。")]:
+            with self.subTest(n=n):
+                selected = wiki._filter_candidates_relevant_to_number([quote], n, kind="other")
+                page = gen.render_number_page(gen.build_info(n), None, None, None, None, {n: selected}, None)
+                self.assertIn(quote, page)
 
     def test_issue_trends_lift_science_and_number_theory_on_every_page(self):
         # 傾向の加点は話題名のない文を閾値30の上へ押し上げ、Issue 個別の加点よりは低い。
