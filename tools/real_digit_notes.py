@@ -46,7 +46,15 @@ def build_real_digit_notes(constants: list[dict], max_number: int) -> dict[str, 
         if len(fraction) > visible:
             expansion = integer + point + fraction[:visible] + r"\ldots"
 
-        for key in sorted({first3, first4, rounded3, rounded4}, key=int):
+        keys = {first3, first4, rounded3, rounded4}
+        integer_example = None
+        if constant.get("show_rounded_integer"):
+            # 1.01 × 10³ の「1010」は桁位置を示す例。4桁への丸めは元の値から求める。
+            if not 1000 <= value < 9995:
+                raise ValueError("整数表記の例は丸め前後とも整数部が4桁の正の値に限ります")
+            integer_example = rounded3 + "0"
+            keys.add(integer_example)
+        for key in sorted(keys, key=int):
             if int(key) > max_number:
                 continue
 
@@ -63,6 +71,9 @@ def build_real_digit_notes(constants: list[dict], max_number: int) -> dict[str, 
                 f"四捨五入すると、有効数字3桁で ${approximation3}$（数字列 {mark(rounded3)}）、"
                 f"有効数字4桁で ${approximation4}$（数字列 {mark(rounded4)}）になる。"
             )
+            if integer_example:
+                text += (f"有効数字3桁の値を整数で書くと {mark(integer_example)}。末尾の0は桁位置を示す。"
+                         f"元の値から直接4桁に丸めた数字列は {mark(rounded4)}。")
             note = {
                 "title": f"実数の数字列・{constant['name']}（{constant['symbol']}）",
                 "text": text,
@@ -70,5 +81,7 @@ def build_real_digit_notes(constants: list[dict], max_number: int) -> dict[str, 
             }
             if "issue" in constant:
                 note["issue"] = constant["issue"]
+            if "related_issues" in constant:
+                note["related_issues"] = constant["related_issues"]
             notes.setdefault(key, []).append(note)
     return notes

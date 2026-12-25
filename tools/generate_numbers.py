@@ -198,6 +198,10 @@ def _number_list_excerpt(
 
     def redundant(clause: str) -> bool:
         clause = clause.strip()
+        if "友愛数" in terms and re.fullmatch(r"2つの友愛数\s*\(\d+,\s*\d+\)\s*の[前後]者", clause):
+            return True
+        if "ヴァンパイア数" in terms and (m := re.fullmatch(rf"{n}\s*=\s*(\d+)\s*×\s*(\d+)", clause)):
+            return tuple(map(int, m.groups())) == _vampire_fangs().get(n)
         product = re.fullmatch(rf"(?:{n}\s*=\s*)?{_PRIME_POWER}(?:\s*×\s*{_PRIME_POWER})*", clause)
         if product and all(is_prime(int(p)) for p in re.findall(_PRIME_POWER, clause.split("=")[-1])):
             return True  # 素因数分解は『数学的性質』に載せている
@@ -212,8 +216,24 @@ def _number_list_excerpt(
     return "".join(kept).strip().rstrip("、").strip(), len(kept) < len(pairs)
 
 
+def _without_flag_evidence(text: str, flags: set[str]) -> str:
+    """既に解説した分類・順位・式だけを除き、同じ引用中の別の性質は残す。"""
+    if "婚約数（準友愛数）" in flags:
+        text = re.sub(r"\d+\s*と\s*\d+\s*は(?:\d+番目の)?婚約数である。$", "", text).rstrip()
+    if "友愛数" in flags:
+        text = re.sub(r"\(\d+,\s*\d+\)\s*は最小の友愛数の組である。$", "", text).rstrip()
+    for name in ("フリードマン数", "ピアポント素数"):
+        if name in flags and re.fullmatch(
+            rf"[^ぁ-んァ-ン一-龥]+(?:より|であり|と各桁を使って表せる)、?(?:\d+番目の)?"
+            rf"{name}\s*(?:\(Friedman number\))?(?:である)?。", text
+        ):
+            return ""
+    return text
+
+
 def _wikipedia_quote_lines(sentences: Sequence[str], n: int, section: str,
-                           source_url: str | None = None, omitted: bool = False) -> list[str]:
+                           source_url: str | None = None, omitted: bool = False,
+                           flags: set[str] | None = None) -> list[str]:
     """性質・その他・冒頭・数の一覧の出典、改変表示、省略の扱いをそろえる。"""
     limit, anchor = {
         "性質": (140, "#%E6%80%A7%E8%B3%AA"),
@@ -227,13 +247,18 @@ def _wikipedia_quote_lines(sentences: Sequence[str], n: int, section: str,
     verified = _verified_wikipedia_quotes().get(str(n), {})
     repairs = [r for r in verified.get("repairs", []) if r.get("section", "性質") == section]
     lines: list[str] = []
+    has_excerpt = False
     for text in sentences:
         digest = sha256(text.encode("utf-8")).hexdigest() if repairs else None
         repair = next((r for r in repairs if r["sha256"] == digest), None)
         source = (f"https://ja.wikipedia.org/w/index.php?oldid={verified['revision']}{anchor}"
                   if repair else page_url)
         for part in (repair["quotes"] if repair else [text]):
-            formatted = format_quote(part, limit)
+            excerpt_text = _without_flag_evidence(part, flags) if flags else part
+            if not excerpt_text:
+                continue
+            has_excerpt = True
+            formatted = format_quote(excerpt_text, limit)
             if formatted is None:
                 continue
             excerpt, changed, shortened = formatted
@@ -249,10 +274,10 @@ def _wikipedia_quote_lines(sentences: Sequence[str], n: int, section: str,
             else:
                 label = "短い引用"
                 body = f"「{excerpt}」"
-            if shortened or omitted:
+            if shortened or omitted or excerpt_text != part:
                 notes.append("一部省略")
             lines.append(f"- {heading}（{label}）: {body}（出典: {source} / {' / '.join(notes)}）")
-    if sentences and not lines:
+    if has_excerpt and not lines:
         lines.append(f"- [Wikipediaの{section}で原文を確認]({page_url})")
     return lines
 
@@ -1506,6 +1531,9 @@ def _keith_sequences() -> dict[int, list[int]]:
     return sequences
 
 
+_PAIR_OFFSETS = {"友愛数": 0, "婚約数（準友愛数）": 1}
+
+
 def _aliquot_partner(n: int, offset: int) -> int:
     return _seq_sigma(n) - n - offset
 
@@ -1529,20 +1557,25 @@ def _taxicab_two() -> set[int]:
     return {first} if first is not None else set()
 
 
-def _issue_65_evidence(name: str, n: int) -> str:
+def _sequence_evidence(name: str, n: int) -> str:
     if name == "フリードマン数":
+        rank = sorted(_friedman_expressions()).index(n) + 1
         if n in _vampire_fangs():
-            return " 次のヴァンパイア数の牙の積がそのまま代表式になる。"
-        return f" ${n}={_friedman_expressions()[n]}$。"
+            return f" {rank}番目。次のヴァンパイア数の牙の積がそのまま代表式になる。"
+        return f" {rank}番目で、${n}={_friedman_expressions()[n]}$。"
     if name == "ヴァンパイア数":
         a, b = _vampire_fangs()[n]
-        return rf" ${n}={a}\times {b}$。"
+        rank = sorted(_vampire_fangs()).index(n) + 1
+        return rf" {rank}番目で、${n}={a}\times {b}$。"
     if name == "キース数":
         return " " + " → ".join(map(str, _keith_sequences()[n])) + "。"
-    if name in ("友愛数", "婚約数（準友愛数）"):
-        offset = int(name == "婚約数（準友愛数）")
+    if name in _PAIR_OFFSETS:
+        offset = _PAIR_OFFSETS[name]
         other = _aliquot_partner(n, offset)
-        return f" 相手は {page_link(other)}。真の約数の和は {n} で {other + offset}、{other} で {n + offset}。"
+        pairs = sorted(a for a in _sequence_table()[name][0] if a < _aliquot_partner(a, offset))
+        rank = pairs.index(min(n, other)) + 1
+        return (f" 小さい方の数の順で{rank}組目。相手は {page_link(other)}。"
+                f"真の約数の和は {n} で {other + offset}、{other} で {n + offset}。")
     if name == "不思議数":
         return f" 真の約数の和は {_seq_sigma(n) - n}。部分和を全探索しても {n} は現れない。"
     if name == "ジューガ数":
@@ -1550,7 +1583,8 @@ def _issue_65_evidence(name: str, n: int) -> str:
                                for p, _ in prime_factorization(n)) + "。"
     if name == "ピアポント素数":
         exps = dict(prime_factorization(n - 1))
-        return rf" ${n}=2^{{{exps.get(2, 0)}}}\times 3^{{{exps.get(3, 0)}}}+1$。"
+        rank = sorted(_sequence_table()[name][0]).index(n) + 1
+        return rf" {rank}番目で、${n}=2^{{{exps.get(2, 0)}}}\times 3^{{{exps.get(3, 0)}}}+1$。"
     return ""
 
 
@@ -1571,9 +1605,9 @@ _ISSUE_65_SPECS = [
                        all((n // p - 1) % p == 0 for p, _ in prime_factorization(n))},
      "すべての素因数 $p$ が $n/p-1$ を割り切る合成数 $n$。カーマイケル数で調べるのは $p-1$ が $n-1$ を割る条件。"
      "（OEIS [A007850](https://oeis.org/A007850)）"),
-    ("友愛数", lambda: _paired_numbers(0),
+    ("友愛数", lambda: _paired_numbers(_PAIR_OFFSETS["友愛数"]),
      "真の約数の和が互いに相手の数になる異なる2数。（OEIS [A063990](https://oeis.org/A063990)）"),
-    ("婚約数（準友愛数）", lambda: _paired_numbers(1),
+    ("婚約数（準友愛数）", lambda: _paired_numbers(_PAIR_OFFSETS["婚約数（準友愛数）"]),
      "真の約数の和が互いに相手より1大きい異なる2数。（OEIS [A005276](https://oeis.org/A005276)）"),
     ("ピアポント素数", lambda: {n for n in range(2, _SEQ_LIMIT) if is_prime(n)
                           and all(p in (2, 3) for p, _ in prime_factorization(n - 1))},
@@ -1790,7 +1824,7 @@ def sequence_flag_details(n: int, already: set[str]) -> list[tuple[str, str]]:
             if isinstance(c, dict) and c.get("ja"):
                 desc = (desc + " \u30b3\u30e1\u30f3\u30c8\uff08OEIS \u306e\u5f53\u8a72\u6570\u5217\u3088\u308a\u548c\u8a33\u30fb\u8981\u7d04\u3001CC BY-SA 4.0\uff09: " + c["ja"])
             if name in ISSUE_65_FLAGS:
-                desc += _issue_65_evidence(name, n)
+                desc += _sequence_evidence(name, n)
             elif name == "ウィーフェリッヒ素数":
                 desc += f"$2^{{{n - 1}}}-1$ は ${n}^2={n * n}$ で割り切れる。"
             elif name == "ウィルソン素数":
@@ -1879,6 +1913,7 @@ SCIENCE_FILTER_LABELS = {
     "inch_dimension": "インチ由来の寸法",
     "sports_dimension": "競技の寸法",
     "distance_unit": "距離の単位",
+    "unit_conversion": "単位の基準表示",
     "clock_frequency": "原子時計の遷移",
 }
 
@@ -2583,10 +2618,12 @@ def render_number_page(
         )
         property_pins = (wikipedia_pins or {}).get(n, {}).get("property", [])
         props_pairs = _prioritize_cached_quotes(props_pairs, n, "property", property_pins)
-        # 数学ノートに載せた等式だけの引用は重ねて掲載しない。
+        # 数学ノートや数列の解説に載せた等式だけの引用は重ねて掲載しない。
+        explained = [note["text"] for note in math_notes]
+        explained.extend(detail for name, detail in flag_details if name in ISSUE_65_FLAGS)
         props_pairs = [s for s in props_pairs
-                       if not any(f"${s.removesuffix('。')}$" in note["text"] for note in math_notes)]
-        wikipedia_points.extend(_wikipedia_quote_lines(props_pairs, n, "性質"))
+                       if not any(f"${s.removesuffix('。')}$" in detail for detail in explained)]
+        wikipedia_points.extend(_wikipedia_quote_lines(props_pairs, n, "性質", flags=set(math_flag_names)))
     elif (list_item := (wikipedia_list_items or {}).get(n)) and (
             excerpt := _number_list_excerpt(list_item["text"], n, flag_details)):
         # 単独の記事がない数は、リダイレクト先の数の一覧の1行を引用する。

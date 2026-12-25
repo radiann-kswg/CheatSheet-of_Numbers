@@ -867,11 +867,15 @@
       "name": "1インチ（mm）",
       "symbol": "in",
       "decimal": "25.400",
-      "description": "国際インチは 25.4 mm ちょうど。この長さを基準に、CSS の [1 pt](../3xx/353.md)・[1 px](../2xx/265.md) や三脚ねじの [1/4 in](../6xx/635.md) の換算が決まる。",
+      "description": "国際インチは 25.4 mm ちょうど。この長さを基準に、CSS の [1 pt](../3xx/353.md)・[1 px](../2xx/265.md) や三脚ねじの [1/4 in](../6xx/635.md) の換算が決まる。面積は [平方インチ](../6xx/645.md)、体積は [立方インチ](../1xx/164.md) に対応する。",
       "sources": {
         "NIST SP 811 付録 B.8（inch）": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
         "W3C・CSS Values and Units Module Level 3 §5.2（絶対長）": "https://www.w3.org/TR/css-values-3/#absolute-lengths"
-      }
+      },
+      "related_issues": [
+        38,
+        47
+      ]
     },
     {
       "issue": 43,
@@ -908,10 +912,14 @@
       "name": "国際ヤード（m）",
       "symbol": "yd",
       "decimal": "0.91440",
-      "description": "1 yd ＝ 3 ft ＝ 36 in ＝ 0.9144 m ちょうど。1 ft は 0.3048 m、[1 in](../2xx/254.md) は 25.4 mm になる。10 yd は 9.144 m、100 yd は 91.44 m で、サッカーの規則にある [9.15 m](../9xx/915.md) は併記値。",
+      "description": "1 yd ＝ 3 ft ＝ 36 in ＝ 0.9144 m ちょうど。1 ft は 0.3048 m、[1 in](../2xx/254.md) は 25.4 mm になる。10 yd は 9.144 m、100 yd は 91.44 m で、サッカーの規則にある [9.15 m](../9xx/915.md) は併記値。長さの [チェーン](../2xx/201.md) は22 ydで、体積の [立方ヤード](../7xx/765.md) は1辺が1 ydの立方体に対応する。",
       "sources": {
         "NIST SP 811 付録 B.8（yard、foot、inch）": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
-      }
+      },
+      "related_issues": [
+        38,
+        47
+      ]
     },
     {
       "issue": 60,
@@ -1099,6 +1107,1067 @@
       "description": "電力が約1.259倍になると1 dB増える。丸める前の比を10回掛けると $(10^{1/10})^{10}=10$（10 dB）。振幅では [約1.122倍](../11xx/1122.md)。",
       "sources": {
         "NIST SP 811 §8.7（対数量の単位）": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "米液量ガロン（L）",
+      "symbol": "US gal",
+      "decimal": "3.785411784",
+      "description": "米液量1ガロンは231立方インチ。[英ガロン](../4xx/455.md) より小さく、[原油1バレル](../1xx/159.md) はこの42倍。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "英ガロン（L）",
+      "symbol": "imp gal",
+      "decimal": "4.54609",
+      "description": "英帝国単位の1ガロンは4.54609 L。米液量の [1ガロン](../3xx/379.md) と同じく、4クォートまたは8パイントに分ける。",
+      "sources": {
+        "英国 Weights and Measures Act 1985 別表1": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1/enacted"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "米液量クォート（L）",
+      "symbol": "US qt",
+      "decimal": "0.946352946",
+      "description": "[米液量ガロン](../3xx/379.md) の4分の1で、[米液量パイント](../4xx/473.md) の2倍。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "英クォート（L）",
+      "symbol": "imp qt",
+      "decimal": "1.1365225",
+      "description": "[英ガロン](../4xx/455.md) の4分の1で、[英パイント](../5xx/568.md) の2倍。1 Lを超える点で [米液量クォート](../9xx/946.md) と違う。",
+      "sources": {
+        "英国 Weights and Measures Act 1985 別表1": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1/enacted"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "米液量パイント（mL）",
+      "symbol": "US pt",
+      "decimal": "473.176473",
+      "description": "[米液量ガロン](../3xx/379.md) の8分の1。1パイントを米国では [16液量オンス](../2xx/296.md)、英国では [20液量オンス](../2xx/284.md) に分ける。[米乾量パイント](../5xx/551.md) とも容量が異なる。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c",
+        "英国 Weights and Measures Act 1985 別表1": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1/enacted"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "英パイント（mL）",
+      "symbol": "imp pt",
+      "decimal": "568.26125",
+      "description": "[英ガロン](../4xx/455.md) の8分の1。[米液量パイント](../4xx/473.md) より大きいが、20等分するので [英液量オンス](../2xx/284.md) は米国のものより小さい。",
+      "sources": {
+        "英国 Weights and Measures Act 1985 別表1": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1/enacted",
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "米液量オンス（mL）",
+      "symbol": "US fl oz",
+      "decimal": "29.5735295625",
+      "description": "[米液量パイント](../4xx/473.md) の16分の1で、[英液量オンス](../2xx/284.md) より大きい。質量の [常衡オンス](../2xx/283.md) とは別の単位。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c",
+        "英国 Weights and Measures Act 1985 別表1": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1/enacted"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "英液量オンス（mL）",
+      "symbol": "imp fl oz",
+      "decimal": "28.4130625",
+      "description": "[英パイント](../5xx/568.md) の20分の1。米国の16分割より細かく、[米液量オンス](../2xx/296.md) より小さくなる。",
+      "sources": {
+        "英国 Weights and Measures Act 1985 別表1": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1/enacted",
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "米慣用カップ（mL）",
+      "symbol": "cup",
+      "decimal": "236.5882365",
+      "description": "1カップは [米液量オンス](../2xx/296.md) の8倍で、[大さじ](../1xx/148.md) 16杯分。調理の目安や米国の栄養表示で使う240 mLとは差がある。",
+      "sources": {
+        "NBS LC 1098 換算表": "https://nvlpubs.nist.gov/nistpubs/Legacy/LC/nbslettercircular1098.pdf#page=8",
+        "NIST 調理用の目安": "https://www.nist.gov/pml/owm/metric-si/metric-kitchen/metric-kitchen-cooking-measurement-equivalencies",
+        "米国の栄養表示規則 21 CFR 101.9": "https://www.govinfo.gov/content/pkg/CFR-2024-title21-vol2/xhtml/CFR-2024-title21-vol2-sec101-9.html"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "米慣用の大さじ（mL）",
+      "symbol": "tbsp",
+      "decimal": "14.78676478125",
+      "description": "大さじ1杯は [米液量オンス](../2xx/296.md) の半分で、[小さじ](../4xx/493.md) 3杯分。調理の目安や米国の栄養表示では15 mLとする。",
+      "sources": {
+        "NBS LC 1098 換算表": "https://nvlpubs.nist.gov/nistpubs/Legacy/LC/nbslettercircular1098.pdf#page=8",
+        "NIST 調理用の目安": "https://www.nist.gov/pml/owm/metric-si/metric-kitchen/metric-kitchen-cooking-measurement-equivalencies",
+        "米国の栄養表示規則 21 CFR 101.9": "https://www.govinfo.gov/content/pkg/CFR-2024-title21-vol2/xhtml/CFR-2024-title21-vol2-sec101-9.html"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "米慣用の小さじ（mL）",
+      "symbol": "tsp",
+      "decimal": "4.92892159375",
+      "description": "小さじ1杯は [大さじ](../1xx/148.md) の3分の1。調理の目安や米国の栄養表示では5 mLとする。",
+      "sources": {
+        "NBS LC 1098 換算表": "https://nvlpubs.nist.gov/nistpubs/Legacy/LC/nbslettercircular1098.pdf#page=8",
+        "NIST 調理用の目安": "https://www.nist.gov/pml/owm/metric-si/metric-kitchen/metric-kitchen-cooking-measurement-equivalencies",
+        "米国の栄養表示規則 21 CFR 101.9": "https://www.govinfo.gov/content/pkg/CFR-2024-title21-vol2/xhtml/CFR-2024-title21-vol2-sec101-9.html"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "常衡ポンド（kg）",
+      "symbol": "lb",
+      "decimal": "0.45359237",
+      "description": "国際ポンドは0.45359237 kg。1 lb は [16オンス](../2xx/283.md)、[256ドラム](../1xx/177.md)、[7000グレーン](../6xx/648.md) に分けられる。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c",
+        "NBS 年報（1959年）": "https://nvlpubs.nist.gov/nistpubs/Legacy/MP/nbsmiscellaneouspub229.pdf#page=21"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "常衡オンス（g）",
+      "symbol": "oz",
+      "decimal": "28.349523125",
+      "description": "[常衡ポンド](../4xx/454.md) の16分の1。437.5グレーンで、[トロイオンス](../3xx/311.md) より軽い。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "トロイオンス（g）",
+      "symbol": "oz t",
+      "decimal": "31.1034768",
+      "description": "トロイ衡の1オンスは [480グレーン](../6xx/648.md) で、[20ペニーウェイト](../1xx/156.md) に等しい。[常衡の1オンス](../2xx/283.md) とは重さが違う。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "グレーン（g）",
+      "symbol": "gr",
+      "decimal": "0.06479891",
+      "description": "[常衡ポンド](../4xx/454.md) の7000分の1。トロイ衡でも同じグレーンを使い、[1トロイオンス](../3xx/311.md) は480グレーン。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "ストーン（kg）",
+      "symbol": "st",
+      "decimal": "6.35029318",
+      "description": "英国式の1ストーンは [14ポンド](../4xx/454.md)。8ストーンで [1ロングハンドレッドウェイト](../5xx/508.md) になる。",
+      "sources": {
+        "英国 Weights and Measures Act 1985 別表1": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1/enacted"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "米ショートトン（kg）",
+      "symbol": "short ton",
+      "decimal": "907.18474",
+      "description": "[常衡ポンド](../4xx/454.md) で2000 lb。[英ロングトン](../1xx/102.md) はこれより240 lb重い。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "英ロングトン（kg）",
+      "symbol": "long ton",
+      "decimal": "1016.0469088",
+      "description": "[英ハンドレッドウェイト](../5xx/508.md) の20倍、2240 lb は1016.0469088 kg。[米ショートトン](../9xx/907.md) ともメートルトン（1000 kg）とも異なる。",
+      "sources": {
+        "英国 Weights and Measures Act 1985 別表1": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1/enacted",
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c"
+      },
+      "show_rounded_integer": true
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "原油バレル（L）",
+      "symbol": "bbl",
+      "decimal": "158.987294928",
+      "description": "石油用の1バレルは [米液量ガロン](../3xx/379.md) の42倍。バレルの容量は用途により異なる。3桁の159は三脚ねじのピッチ1.59 mmの数字列と偶然一致する。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "米乾量パイント（mL）",
+      "symbol": "dry pt",
+      "decimal": "550.6104713575",
+      "description": "[米ブッシェル](../3xx/352.md) の64分の1。容量は [米液量](../4xx/473.md) と [英帝国単位](../5xx/568.md) のパイントの間にある。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "米ブッシェル（L）",
+      "symbol": "bu",
+      "decimal": "35.23907016688",
+      "description": "米乾量の1ブッシェルは2150.42立方インチ。4ペック、32乾量クォート、[64乾量パイント](../5xx/551.md) に等しく、作物の質量は種類で変わる。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "米ジル（mL）",
+      "symbol": "US gi",
+      "decimal": "118.29411825",
+      "description": "[米液量パイント](../4xx/473.md) の4分の1で、[米液量オンス](../2xx/296.md) の4倍。[英ジル](../1xx/142.md) より小さい。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "英ジル（mL）",
+      "symbol": "imp gi",
+      "decimal": "142.0653125",
+      "description": "[英パイント](../5xx/568.md) の4分の1で、[英液量オンス](../2xx/284.md) の5倍。",
+      "sources": {
+        "英国 Weights and Measures Act 1985 別表1": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1/enacted"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "ペニーウェイト（g）",
+      "symbol": "dwt",
+      "decimal": "1.55517384",
+      "description": "トロイ衡で [24グレーン](../6xx/648.md)。20倍すると [1トロイオンス](../3xx/311.md) になる。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "常衡ドラム（g）",
+      "symbol": "dr",
+      "decimal": "1.7718451953125",
+      "description": "[常衡オンス](../2xx/283.md) の16分の1の質量。液量ドラムは容量を表す。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        45
+      ],
+      "link_digits": true,
+      "name": "英ロングハンドレッドウェイト（kg）",
+      "symbol": "long cwt",
+      "decimal": "50.80234544",
+      "description": "英国式では [8ストーン](../6xx/635.md) で112 lb。20倍で [1ロングトン](../1xx/102.md) となる。",
+      "sources": {
+        "英国 Weights and Measures Act 1985 別表1": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1/enacted"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "重量ポンド（N）",
+      "symbol": "lbf",
+      "decimal": "4.4482216152605",
+      "description": "[常衡1ポンド](../4xx/454.md) の質量に標準重力加速度9.80665 m/s²を掛けた力。1平方インチ当たりの力で [psi](../6xx/689.md) を定める。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+        "NIST SP 811 脚注": "https://www.nist.gov/physical-measurement-laboratory/nist-guide-si-footnotes"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "平方インチ当たりの重量ポンド（kPa）",
+      "symbol": "psi",
+      "decimal": "6.89475729316836133672267",
+      "description": "[1 lbf](../4xx/445.md) を [1 in²](../6xx/645.md) で割った圧力。[30 psi](../2xx/207.md) は換算前の値を30倍して求める。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "30 psi の圧力（kPa）",
+      "symbol": "30 psi",
+      "decimal": "206.842718795050840101680",
+      "description": "圧力の換算例。[1 psi](../6xx/689.md) の換算係数を丸めず30倍すると約206.84 kPa。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "重量ポンド・フィートのトルク（N·m）",
+      "symbol": "lbf·ft",
+      "decimal": "1.3558179483314004",
+      "description": "長さ [1 ft](../3xx/305.md) の腕に直角に [1 lbf](../4xx/445.md) の力を加えたときの力のモーメント。トルクは N·m、仕事は J で表す。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "重量ポンド・インチのトルク（N·m）",
+      "symbol": "lbf·in",
+      "decimal": "0.1129848290276167",
+      "description": "腕の長さが [1インチ](../2xx/254.md) なら、同じ力を直角にかけたときのトルクは [1フィートの場合](../1xx/136.md) の12分の1。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "機械馬力（W）",
+      "symbol": "hp",
+      "decimal": "745.69987158227022",
+      "description": "毎秒550 ft·lbfの仕事率。約745.7 Wを3桁に丸めると電気馬力の746 Wと数字がそろう。仏馬力は別の単位。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "国際蒸気表の英熱量（J）",
+      "symbol": "Btu（IT）",
+      "decimal": "1055.05585262",
+      "description": "1 Btu（IT）は1055.05585262 J。熱化学 Btu とは換算係数が異なる。[Whでの値](../2xx/293.md) や 10万倍の換算 と比較できる。",
+      "sources": {
+        "NIST SP 811 脚注": "https://www.nist.gov/physical-measurement-laboratory/nist-guide-si-footnotes",
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      },
+      "show_rounded_integer": true
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "英熱量のワット時換算（Wh）",
+      "symbol": "Btu（IT）",
+      "decimal": "0.29307107017222222222222",
+      "description": "1 Wh は3600 J。[国際蒸気表の1 Btu](../10xx/1055.md) をジュールで表した値を3600で割る。",
+      "sources": {
+        "NIST SP 811 脚注": "https://www.nist.gov/physical-measurement-laboratory/nist-guide-si-footnotes",
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "慣用水銀柱インチ（hPa）",
+      "symbol": "inHg",
+      "decimal": "33.86389",
+      "description": "慣用値は約33.86389 hPa。32 °F・60 °Fでの水銀柱には別の係数がある。[飛行高度の基準表示](../2xx/299.md) でも inHg を使う。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "標準気圧（kPa）",
+      "symbol": "atm",
+      "decimal": "101.325",
+      "description": "1標準気圧は101325 Pa。1000で割ると101.325 kPaで、[ヘクトパスカル表記](../10xx/1013.md) とは小数点の位置が変わる。",
+      "sources": {
+        "第10回国際度量衡総会 決議4": "https://www.bipm.org/en/committees/cg/cgpm/10-1954/resolution-4"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "標準気圧（hPa）",
+      "symbol": "atm",
+      "decimal": "1013.25",
+      "description": "101325 Paを100で割ると1013.25 hPa。[FAAの29.92 inHg](../2xx/299.md) は高度計の基準表示。",
+      "sources": {
+        "第10回国際度量衡総会 決議4": "https://www.bipm.org/en/committees/cg/cgpm/10-1954/resolution-4",
+        "FAA・Flight Level": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-f.html"
+      },
+      "show_rounded_integer": true
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "時速1マイル（m/s）",
+      "symbol": "mph",
+      "decimal": "0.44704",
+      "description": "[陸上の1マイル](../1xx/161.md) は1609.344 m。1時間は3600秒なので、秒速に直すには1609.344を3600で割る。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "時速20マイル（km/h）",
+      "symbol": "20 mph",
+      "decimal": "32.18688",
+      "description": "英国の制限速度表にある例。20に1.609344を掛けると32.18688 km/h。表では32 km/hを併記する。",
+      "sources": {
+        "英国政府・制限速度": "https://www.gov.uk/speed-limits",
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "時速30マイル（km/h）",
+      "symbol": "30 mph",
+      "decimal": "48.28032",
+      "description": "英国の制限速度表の30 mphは48.28032 km/h。陸上リーグは3マイルの距離で、数字列の共通部分は30と3の比に由来する。",
+      "sources": {
+        "英国政府・制限速度": "https://www.gov.uk/speed-limits",
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "時速60マイル（km/h）",
+      "symbol": "60 mph",
+      "decimal": "96.56064",
+      "description": "英国の制限速度表にある例。[1マイル](../1xx/161.md) を1分で進む速さで、[30 mph](../4xx/483.md) の2倍。",
+      "sources": {
+        "英国政府・制限速度": "https://www.gov.uk/speed-limits",
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "時速70マイル（km/h）",
+      "symbol": "70 mph",
+      "decimal": "112.65408",
+      "description": "70に1.609344を掛けると112.65408 km/h。3桁に丸めた113 km/hと英国政府の併記値112 km/h を区別する。",
+      "sources": {
+        "英国政府・制限速度": "https://www.gov.uk/speed-limits",
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "華氏1度の温度差（K）",
+      "symbol": "Δ°F",
+      "decimal": "0.55555555555555555555555",
+      "description": "華氏で1度分の温度差は $5/9$ K。温度差の換算では、[華氏の温度](../2xx/273.md) を摂氏に直すときの32の引き算は要らない。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "華氏32度（K）",
+      "symbol": "32 °F",
+      "decimal": "273.15",
+      "description": "0 °Cは273.15 K。華氏の数値を $F$ とすると、ケルビンでの数値は $(F-32)\\times5/9+273.15$。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "華氏212度（K）",
+      "symbol": "212 °F",
+      "decimal": "373.15",
+      "description": "100 °Cは373.15 K。[32 °F](../2xx/273.md) との温度差は180 °F、つまり100 K。水の沸点は気圧で変わる。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+        "NIST・温度計と沸点": "https://www.nist.gov/pml/sensor-science/thermodynamic-metrology/mercury-thermometer-alternatives/mercury-thermometer-7"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "小説『華氏451度』の表題（°C）",
+      "symbol": "451 °F",
+      "decimal": "232.777777777777777777777",
+      "description": "ブラッドベリの小説の表題を $(451-32)\\times5/9$ で摂氏に換算した例。[絶対温度](../5xx/506.md) にも直せる。紙一般の発火温度を示す値としては扱わない。",
+      "sources": {
+        "Simon & Schuster・Fahrenheit 451": "https://www.simonandschuster.com/books/Fahrenheit-451/Ray-Bradbury/9781451673319",
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "華氏451度の絶対温度（K）",
+      "symbol": "451 °F",
+      "decimal": "505.927777777777777777777",
+      "description": "小説の題名にある温度を [摂氏](../2xx/233.md) に直し、丸めず273.15を加えてケルビンで表す。",
+      "sources": {
+        "Simon & Schuster・Fahrenheit 451": "https://www.simonandschuster.com/books/Fahrenheit-451/Ray-Bradbury/9781451673319",
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "米冷凍トン（kW）",
+      "symbol": "RT",
+      "decimal": "3.51685284206666666666666",
+      "description": "1時間当たり [12000 Btu（IT）](../10xx/1055.md) の熱を取り去る冷却能力。機器の消費電力は効率で変わる。3桁の352は米ブッシェルの35.2 Lの数字列と偶然一致する。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+        "NIST SP 811 脚注": "https://www.nist.gov/physical-measurement-laboratory/nist-guide-si-footnotes"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "10万英熱量の換算例（MJ）",
+      "symbol": "100000 Btu（IT）",
+      "decimal": "105.505585262",
+      "description": "[国際蒸気表の英熱量](../10xx/1055.md) を10万倍すると105.505585262 MJ。米国サームの [105.4804 MJ](../1xx/105.md) とECサームの105.506 MJのどちらとも差がある。",
+      "sources": {
+        "NIST SP 811 脚注": "https://www.nist.gov/physical-measurement-laboratory/nist-guide-si-footnotes",
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "ノット（m/s）",
+      "symbol": "kn",
+      "decimal": "0.51444444444444444444444",
+      "description": "毎時 [1海里](../18xx/1852.md) の速さ。海里をメートルに、時間を秒に直すと $1852/3600$ m/s。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "華氏100度（K）",
+      "symbol": "100 °F",
+      "decimal": "310.927777777777777777777",
+      "description": "絶対温度への換算例。$(100-32)\\times5/9+273.15$ Kで、[98.6 °F](../3xx/310.md) より約0.778 K高い。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "華氏98.6度（K）",
+      "symbol": "98.6 °F",
+      "decimal": "310.15",
+      "description": "$(98.6-32)\\times5/9=37$ なので37 °C。絶対温度は310.15 Kとなる。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "華氏0度の絶対温度（K）",
+      "symbol": "0 °F",
+      "decimal": "255.372222222222222222222",
+      "description": "[摂氏の値](../1xx/178.md) に273.15を足す。華氏で0度でも、絶対温度では約255 K。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "華氏0度の摂氏換算（°C）",
+      "symbol": "0 °F",
+      "decimal": "-17.777777777777777777777",
+      "description": "$(0-32)\\times5/9$ により約−17.8 °C。178は負号を除いた数字列で、[ケルビン換算](../2xx/255.md) は正の値になる。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "華氏350度の予熱設定（°C）",
+      "symbol": "350 °F",
+      "decimal": "176.666666666666666666666",
+      "description": "バナナブレッドのレシピに見られるオーブンの予熱設定。$(350-32)\\times5/9$ で摂氏に直す。",
+      "sources": {
+        "King Arthur Baking・バナナブレッド": "https://www.kingarthurbaking.com/recipes/whole-grain-banana-bread-recipe",
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "華氏とランキン度の原点の差（°R）",
+      "symbol": "0 °F",
+      "decimal": "459.67",
+      "description": "華氏での数値に459.67を足すとランキン度での絶対温度になる。0 °Fを換算したときの460の末尾の0も有効数字。メタンの臨界圧力4.60 MPaと3桁がそろうのは偶然。",
+      "sources": {
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "米国サーム（MJ）",
+      "symbol": "therm（U.S.）",
+      "decimal": "105.4804",
+      "description": "米国の定義では105.4804 MJ。[ECサーム](../1xx/106.md) との差は0.0256 MJ。4桁に丸めた105.5から3桁に丸め直すと、元の値から得た105が106に変わってしまう。",
+      "sources": {
+        "米国連邦官報（1968年7月27日）": "https://www.govinfo.gov/content/pkg/FR-1968-07-27/pdf/FR-1968-07-27.pdf#page=48",
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        46
+      ],
+      "link_digits": true,
+      "name": "ECサーム（MJ）",
+      "symbol": "therm（EC）",
+      "decimal": "105.506",
+      "description": "旧欧州共同体の定義では105.506 MJ。[米国サーム](../1xx/105.md) より大きく、10万 Btu（IT）の105.505585262 MJともわずかに違う。",
+      "sources": {
+        "欧州共同体指令 80/181/EEC": "https://eur-lex.europa.eu/eli/dir/1980/181/oj/eng/pdf#page=11",
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        47
+      ],
+      "link_digits": true,
+      "name": "国際フィート（m）",
+      "symbol": "ft",
+      "decimal": "0.30480",
+      "description": "[12インチ](../2xx/254.md) で0.3048 mちょうど。旧米測量フィートは $1200/3937$ mで、古い測量データを扱う際に区別する。",
+      "sources": {
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        47
+      ],
+      "link_digits": true,
+      "name": "陸上マイル（km）",
+      "symbol": "mi",
+      "decimal": "1.609344",
+      "description": "国際フィートを使った1マイルは [5280 ft](../3xx/305.md) で1609.344 m。航空や航海で使う [1海里](../18xx/1852.md) は1852 m。",
+      "sources": {
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors",
+        "NIST SP 811 付録B.8": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        47
+      ],
+      "link_digits": true,
+      "name": "チェーン（m）",
+      "symbol": "ch",
+      "decimal": "20.1168",
+      "description": "[国際フィート](../3xx/305.md) で66 ft、つまり22 yd。10チェーンで1ハロンになる。",
+      "sources": {
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors",
+        "ICC・クリケットのピッチ": "https://www.icc-cricket.com/news/mens-test-match-clause-6-the-pitch"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        47
+      ],
+      "link_digits": true,
+      "name": "ハロン（m）",
+      "symbol": "fur",
+      "decimal": "201.168",
+      "description": "10チェーンで660 ft、201.168 m。チェーンとハロンは小数点の位置が一つずれるので先頭の数字がそろう。8ハロンが [1マイル](../1xx/161.md)。",
+      "sources": {
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        47
+      ],
+      "link_digits": true,
+      "name": "エーカー（ha）",
+      "symbol": "acre",
+      "decimal": "0.40468564224",
+      "description": "1チェーンに1ハロンを掛けた面積で43560 ft²。国際フィートで4046.8564224 m²を求め、1万で割るとヘクタールになる。",
+      "sources": {
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        47
+      ],
+      "link_digits": true,
+      "name": "平方インチ（cm²）",
+      "symbol": "in²",
+      "decimal": "6.4516",
+      "description": "[1インチ](../2xx/254.md) は2.54 cm。面積の換算では2.54を二乗する。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c",
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        47
+      ],
+      "link_digits": true,
+      "name": "立方インチ（cm³）",
+      "symbol": "in³",
+      "decimal": "16.387064",
+      "description": "[1インチ](../2xx/254.md) は2.54 cm。体積の換算では2.54を三乗する。[米液量ガロン](../3xx/379.md) は231 in³。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c",
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        47
+      ],
+      "link_digits": true,
+      "name": "立方フィート（L）",
+      "symbol": "ft³",
+      "decimal": "28.316846592",
+      "description": "[国際フィート](../3xx/305.md) を三乗し、立方メートルからリットルに直すと28.316846592 L。[1立方ヤード](../7xx/765.md) はその27倍。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c",
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        47
+      ],
+      "link_digits": true,
+      "name": "ロッド（m）",
+      "symbol": "rd",
+      "decimal": "5.0292",
+      "description": "[国際フィート](../3xx/305.md) で16.5 ft。4ロッドは [1チェーン](../2xx/201.md) になる。",
+      "sources": {
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        47
+      ],
+      "link_digits": true,
+      "name": "ファゾム（m）",
+      "symbol": "ftm",
+      "decimal": "1.8288",
+      "description": "[国際フィート](../3xx/305.md) で6 ft、つまり [2ヤード](../9xx/914.md) に相当する長さ。",
+      "sources": {
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        47
+      ],
+      "link_digits": true,
+      "name": "陸上リーグ（km）",
+      "symbol": "league",
+      "decimal": "4.828032",
+      "description": "ここでは [陸上マイル](../1xx/161.md) の3倍で4828.032 m。[海里](../18xx/1852.md) は使わない。3桁の483は19インチラックの前面パネルの幅483 mmと偶然一致する。",
+      "sources": {
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        47
+      ],
+      "link_digits": true,
+      "name": "平方マイル（km²）",
+      "symbol": "mi²",
+      "decimal": "2.589988110336",
+      "description": "[陸上マイル](../1xx/161.md) のキロメートル換算値を二乗した面積。[640エーカー](../4xx/405.md) に相当する。",
+      "sources": {
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        47
+      ],
+      "link_digits": true,
+      "name": "エーカーフィート（m³）",
+      "symbol": "acre-ft",
+      "decimal": "1233.48183754752",
+      "description": "[1エーカー](../4xx/405.md) に深さ [1 ft](../3xx/305.md) まで水を張る体積。43560 ft³は1233.48183754752 m³。途中で1233.5に丸めず、元の値から4桁を求める。",
+      "sources": {
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        47
+      ],
+      "link_digits": true,
+      "name": "立方ヤード（m³）",
+      "symbol": "yd³",
+      "decimal": "0.764554857984",
+      "description": "[1ヤード](../9xx/914.md) は3 ft。一辺を3倍すると体積は27倍になり、1 yd³は [27 ft³](../2xx/283.md) に相当する。",
+      "sources": {
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c",
+        "NIST・フィートと関連単位の換算": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
+      }
+    },
+    {
+      "issue": 38,
+      "related_issues": [
+        47
+      ],
+      "link_digits": true,
+      "name": "ボードフィート（L）",
+      "symbol": "board foot",
+      "decimal": "2.359737216",
+      "description": "木材の材積で、1単位は12 in × 12 in × 1 in、つまり [144立方インチ](../1xx/164.md)。製材時の材積と仕上げ後の実寸による体積を区別する。",
+      "sources": {
+        "米国農務省森林局・木材の計量": "https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf07232804/pdf07232804dpi300.pdf#page=51",
+        "NIST Handbook 44 付録C": "https://www.nist.gov/document/2025-nist-handbook-44-appx-c"
       }
     }
   ]

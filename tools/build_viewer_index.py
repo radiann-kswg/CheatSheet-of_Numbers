@@ -277,10 +277,10 @@ def _build_record(n: int, lore: dict) -> dict:
     else:
         property_filters.append("composite")
     property_filters.append("even" if info.is_even else "odd")
-    flags_65 = []
+    sequence_issue_flags = []
     for name, _detail in gen.math_flag_details(n, info):
         if name in gen.ISSUE_65_FLAGS:
-            flags_65.append(name)
+            sequence_issue_flags.append(name)
         key = FLAG_NAME_TO_KEY.get(name)
         if key and key not in property_filters:
             property_filters.append(key)
@@ -328,9 +328,10 @@ def _build_record(n: int, lore: dict) -> dict:
     for note in [*math_notes, *science_notes, *entries]:
         if isinstance(note, dict) and "issue" in note:
             summary = note.get("title") or note["text"].split("。", 1)[0]
-            issue_snippets.setdefault(str(note["issue"]), summary)
-    if flags_65:
-        issue_snippets["65"] = "・".join(flags_65)
+            for issue in [note["issue"], *note.get("related_issues", [])]:
+                issue_snippets.setdefault(str(issue), summary)
+    if sequence_issue_flags:
+        issue_snippets["65"] = "・".join(sequence_issue_flags)
     if issue_snippets:
         record["issueSnippets"] = issue_snippets
     return record

@@ -66,3 +66,13 @@ class NumberCategoriesTest(unittest.TestCase):
                 partner = sum(i for i in range(1, n) if n % i == 0) - offset
                 self.assertIn(partner, self.numbers(key))
                 self.assertIn(f"相手は [{partner}](../{partner//100}xx/{partner:03d}.md)", self.page(n))
+
+    def test_unique_evidence(self):
+        self.assertIn("taxicab number", self.rows[1729]["searchText"])
+        self.assertEqual(self.page(1729).count("1729 = 1^{3} + 12^{3}"), 1)
+        self.assertIn("0.0014043", self.page(128))
+        self.assertIn("1210 = 11^{3} - 11^{2}", self.page(1210))
+        for n in (75, 109, 128, 220, 289, 347, 1024, 1184, 1210, 1395, 1925):
+            for line in self.page(n).splitlines():
+                if line.startswith("- Wikipedia"):
+                    self.assertNotRegex(line, r"友愛数|婚約数|フリードマン数|ピアポント素数|1395 = 15")

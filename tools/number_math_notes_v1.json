@@ -970,7 +970,7 @@
     "1729": [
       {
         "title": "ラマヌジャンのタクシー数",
-        "text": "数学者ハーディが療養中のラマヌジャンを見舞い、乗ってきたタクシーの番号1729を平凡な数だと話すと、ラマヌジャンはすぐに立方数の和にまつわる性質を指摘したという。この逸話から、1729はハーディ・ラマヌジャン数とも呼ばれる。",
+        "text": "数学者ハーディが療養中のラマヌジャンを見舞い、乗ってきたタクシーの番号1729を平凡な数だと話すと、ラマヌジャンはすぐに立方数の和にまつわる性質を指摘したという。タクシー数（taxicab number）の名はこの逸話に由来し、1729はハーディ・ラマヌジャン数とも呼ばれる。",
         "sources": {
           "G. H. Hardy『Ramanujan』の回想（セント・アンドルーズ大学 MacTutor）": "https://mathshistory.st-andrews.ac.uk/Biographies/Hardy/quotations/",
           "S. Banerjee「Ramanujan cab numbers」（ケンブリッジ大学）": "https://www.repository.cam.ac.uk/items/189f55de-e5e6-415d-9468-9514614407e8"

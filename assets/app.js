@@ -159,23 +159,11 @@ function syncPrimeGroup() {
 	}
 }
 
-function matchesCategory(recordValues, selectedSet) {
-	if (selectedSet.size === 0) {
-		return true;
-	}
+function matchesCategory(recordValues, selectedSet, primeTypes = null) {
+	if (selectedSet.size === 0) return true;
 	for (const key of selectedSet) {
-		if (recordValues.includes(key)) {
-			return true;
-		}
-	}
-	return false;
-}
-
-function matchesProperties(values) {
-	if (!state.selectedProperties.size) return true;
-	for (const key of state.selectedProperties) {
-		if (!values.includes(key)) continue;
-		if (key !== "prime" || matchesCategory(values, state.selectedPrimeTypes)) return true;
+		if (!recordValues.includes(key)) continue;
+		if (key !== "prime" || !primeTypes || matchesCategory(recordValues, primeTypes)) return true;
 	}
 	return false;
 }
@@ -185,7 +173,7 @@ function filterRecords(keyword, issue) {
 		const issueOk = !issue || Boolean(record.issueSnippets?.[issue]);
 		const keywordOk = !keyword || record.searchText.includes(keyword);
 		const loreOk = matchesCategory(record.loreFilters, state.selectedLore);
-		const propOk = matchesProperties(record.propertyFilters);
+		const propOk = matchesCategory(record.propertyFilters, state.selectedProperties, state.selectedPrimeTypes);
 		return issueOk && keywordOk && loreOk && propOk;
 	});
 }
