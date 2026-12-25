@@ -343,6 +343,14 @@
         "sources": {
           "Dishong・Renault「The Fibonacci sequence under a modulus」§§1, 3": "https://msp.org/involve/2018/11-5/involve-v11-n5-p04-p.pdf"
         }
+      },
+      {
+        "issue": 56,
+        "title": "円周率の級数の初項に現れる1123",
+        "text": "ラマヌジャンの1914年の論文には、$\\frac4\\pi=\\frac{1123}{882}-\\cdots$ と始まる級数もある。階乗で書き直すと $\\frac4\\pi=\\frac1{882}\\sum_{k=0}^\\infty\\frac{(-1)^k(4k)!(1123+21460k)}{(k!)^4\\,4^{4k}\\,882^{2k}}$。初項だけで $\\pi\\approx4\\cdot882/1123=3.141585\\ldots$ となり、差は約 $7.6\\times10^{-6}$。[1103](../11xx/1103.md) で始まる級数より初項の差は大きい。",
+        "sources": {
+          "Ramanujan「Modular equations and approximations to π」（1914年）": "https://ramanujan.sirinudi.org/Volumes/published/ram06.html"
+        }
       }
     ],
     "1124": [
@@ -1164,6 +1172,149 @@
         "sources": {
           "D. H. J. Polymath「Variants of the Selberg sieve, and bounded intervals containing many primes」Research in the Mathematical Sciences 1（2014年）": "https://doi.org/10.1186/s40687-014-0012-7",
           "James Maynard「Small gaps between primes」Annals of Mathematics 181（2015年）": "https://doi.org/10.4007/annals.2015.181.1.7"
+        }
+      }
+    ],
+    "1103": [
+      {
+        "issue": 56,
+        "title": "円周率の級数の初項に現れる1103",
+        "text": "ラマヌジャンの1914年の論文の式(44)は $\\frac{1}{2\\pi\\sqrt2}=\\frac{1103}{99^2}+\\cdots$ と始まる。階乗で書き直すと $\\frac1\\pi=\\frac{2\\sqrt2}{9801}\\sum_{k=0}^\\infty\\frac{(4k)!(1103+26390k)}{(k!)^4\\,396^{4k}}$ で、分母の底は [396](../3xx/396.md)。初項だけで $\\pi\\approx\\frac{9801}{2\\sqrt2\\cdot1103}=3.14159273\\ldots$ となり、差は約 $7.64\\times10^{-8}$。1103は円周率の桁を切り出した数ではなく、式の係数。同じ論文の [1123](../11xx/1123.md) も参照。",
+        "sources": {
+          "Ramanujan「Modular equations and approximations to π」（1914年）": "https://ramanujan.sirinudi.org/Volumes/published/ram06.html"
+        }
+      }
+    ],
+    "396": [
+      {
+        "issue": 56,
+        "title": "円周率の級数の分母の底",
+        "text": "$396=4\\times99$。初項に [1103](../11xx/1103.md) が現れるラマヌジャンの円周率の級数を階乗で書くと、第 $k$ 項の分母に $396^{4k}$ が入る。1項進むごとに項の大きさはおよそ $256/396^4\\approx1.0\\times10^{-8}$ 倍になり、約8桁ずつ精度が増える。",
+        "sources": {
+          "Ramanujan「Modular equations and approximations to π」（1914年）": "https://ramanujan.sirinudi.org/Volumes/published/ram06.html"
+        }
+      }
+    ],
+    "882": [
+      {
+        "issue": 56,
+        "title": "円周率の級数の分母882",
+        "text": "初項の分子に [1123](../11xx/1123.md) が現れるラマヌジャンの円周率の級数で、分母に入る数。$882=2\\times21^2$。同じ論文の別の級数では [396](../3xx/396.md) が同じ役割を持つ。",
+        "sources": {
+          "Ramanujan「Modular equations and approximations to π」（1914年）": "https://ramanujan.sirinudi.org/Volumes/published/ram06.html"
+        }
+      }
+    ],
+    "314": [
+      {
+        "issue": 56,
+        "title": "円周率の桁と、円周率の級数の係数",
+        "text": "314は円周率の先頭3桁として現れる。[1103](../11xx/1103.md)・[1123](../11xx/1123.md) は、円周率を計算するラマヌジャンの級数の係数で、円周率の桁を切り出した数ではない。",
+        "sources": {
+          "Ramanujan「Modular equations and approximations to π」（1914年）": "https://ramanujan.sirinudi.org/Volumes/published/ram06.html"
+        }
+      }
+    ],
+    "139": [
+      {
+        "issue": 58,
+        "title": "ラマヌジャンの誕生日を並べた魔方陣の定和",
+        "text": "第1行を 22・12・18・87（[12月22日](../12xx/1222.md)・1887年）とする4×4の魔方陣で、各行の和が139になる。並びは第1行から 22・12・18・87 / 88・17・9・25 / 10・24・89・16 / 19・86・23・11。各列・2本の対角線・四隅・中央の4マス・四隅に寄せた2×2の4組も、和はすべて139（検算）。生年月日は出典で確認したが、この方陣を誰が作ったかは確認できていない。",
+        "sources": {
+          "インド政府広報局・National Mathematics Day（2022年）": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/dec/doc20221222146801.pdf"
+        }
+      }
+    ],
+    "1222": [
+      {
+        "issue": 58,
+        "title": "ラマヌジャンの誕生日（12月22日）",
+        "text": "数学者ラマヌジャンは1887年12月22日に生まれた。インドはこの日を「全国数学の日」としている。生年月日を 22・12・18・87 と第1行に置いた4×4の魔方陣があり、定和は [139](../1xx/139.md)。",
+        "sources": {
+          "インド政府広報局・National Mathematics Day（2022年）": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/dec/doc20221222146801.pdf"
+        }
+      }
+    ],
+    "34": [
+      {
+        "issue": 58,
+        "title": "4次の魔方陣の定和と『メレンコリアI』",
+        "text": "1から16までを1回ずつ使う4×4の魔方陣の定和は $(1+2+\\cdots+16)/4=34$。デューラーの銅版画『メレンコリアI』に描かれた方陣もその一つで、最下行の 4・15・14・1 の中央に制作年 [1514](../15xx/1514.md) が読める。日付を並べた魔方陣の例は [139](../1xx/139.md) を参照。",
+        "sources": {
+          "ナショナル・ギャラリー（ワシントン）・Melencolia I": "https://www.nga.gov/artworks/6641-melencolia-i"
+        }
+      }
+    ],
+    "1514": [
+      {
+        "issue": 58,
+        "title": "『メレンコリアI』の魔方陣に現れる制作年",
+        "text": "デューラーの銅版画『メレンコリアI』の制作年。画中の4×4の魔方陣は、最下行 4・15・14・1 の中央の2マスが 15・14 と並ぶ。行・列・対角線の和は [34](../0xx/034.md)。",
+        "sources": {
+          "ナショナル・ギャラリー（ワシントン）・Melencolia I": "https://www.nga.gov/artworks/6641-melencolia-i"
+        }
+      }
+    ],
+    "1223": [
+      {
+        "issue": 61,
+        "title": "左から1桁ずつ落としても素数",
+        "text": "1223 → 223 → 23 → 3 と左端の桁を順に落としても、すべて素数のまま残る。左切り捨て可能素数で [997](../9xx/997.md) の次に当たり、4桁では最小。本書の範囲の4桁はこのほかに [1283](../12xx/1283.md)・[1367](../13xx/1367.md)・[1373](../13xx/1373.md)・[1523](../15xx/1523.md)・[1613](../16xx/1613.md)・[1823](../18xx/1823.md)・[1997](../19xx/1997.md) の7個。左右どちらからでも成り立つ例は [797](../7xx/797.md)。",
+        "sources": {
+          "OEIS A024785（左切り捨て可能素数）": "https://oeis.org/A024785"
+        }
+      }
+    ],
+    "797": [
+      {
+        "issue": 61,
+        "title": "左右どちらから桁を落としても素数",
+        "text": "左からは 797 → 97 → 7、右からは 797 → 79 → 7 で、どの段階も素数。両側で切り捨て可能な素数のうち、本書の範囲では最大（全数検算）。左からだけの例は [1223](../12xx/1223.md)。",
+        "sources": {
+          "OEIS A020994（両側切り捨て可能素数）": "https://oeis.org/A020994"
+        }
+      }
+    ],
+    "1093": [
+      {
+        "issue": 64,
+        "title": "合同式を1段強く満たす素数",
+        "text": "素数に対して必ず成り立つ合同式を、法を1段上げても満たす素数が4種類知られている。①ウィーフェリッヒ素数：$2^{p-1}\\equiv1\\pmod{p^2}$。既知は1093と3511だけ。②ウィルソン素数：$(p-1)!\\equiv-1\\pmod{p^2}$。既知は [5](../0xx/005.md)・[13](../0xx/013.md)・[563](../5xx/563.md) だけ。③ウォルステンホルム素数：$\\binom{2p-1}{p-1}\\equiv1\\pmod{p^4}$（$p\\ge5$ なら $p^3$ までは必ず成り立つ）。既知は16843と2124679だけ。④ウォール・孫・孫素数：$F_{p-(p/5)}\\equiv0\\pmod{p^2}$（$p\\ne2,5$、$(p/5)$ はルジャンドル記号）。1つも見つかっていない。③に当てはまらない素数について、下自然密度が 0.29463231207 を超えるとする論文も2026年12月に公開された（査読前の主張）。",
+        "sources": {
+          "Wikipedia（英語版）・Wieferich prime": "https://en.wikipedia.org/wiki/Wieferich_prime",
+          "Wikipedia（英語版）・Wilson prime": "https://en.wikipedia.org/wiki/Wilson_prime",
+          "Booker ほか・ウォルステンホルム素数の探索（arXiv:2101.11157）": "https://arxiv.org/abs/2101.11157",
+          "Vitaliy Ogarko（arXiv:2612.34727、査読前）": "https://arxiv.org/abs/2612.34727"
+        }
+      }
+    ],
+    "5": [
+      {
+        "issue": 64,
+        "title": "ウィルソンの定理を1段強く満たす素数",
+        "text": "素数 $p$ では必ず $(p-1)!\\equiv-1\\pmod p$。5 では法を $p^2$ にしても成り立つ（$4!=24=25-1$）。知られているのは 5・[13](../0xx/013.md)・[563](../5xx/563.md) の3個だけ。同じように1段強い合同式を満たす素数は [1093](../10xx/1093.md) を参照。",
+        "sources": {
+          "Wikipedia（英語版）・Wilson prime": "https://en.wikipedia.org/wiki/Wilson_prime"
+        }
+      }
+    ],
+    "13": [
+      {
+        "issue": 64,
+        "title": "ウィルソンの定理を1段強く満たす素数",
+        "text": "素数 $p$ では必ず $(p-1)!\\equiv-1\\pmod p$。13 では法を $p^2$ にしても成り立つ（$12!=479001600=169\\times2834329-1$）。知られているのは [5](../0xx/005.md)・13・[563](../5xx/563.md) の3個だけ。同じように1段強い合同式を満たす素数は [1093](../10xx/1093.md) を参照。",
+        "sources": {
+          "Wikipedia（英語版）・Wilson prime": "https://en.wikipedia.org/wiki/Wilson_prime"
+        }
+      }
+    ],
+    "563": [
+      {
+        "issue": 64,
+        "title": "ウィルソンの定理を1段強く満たす素数",
+        "text": "素数 $p$ では必ず $(p-1)!\\equiv-1\\pmod p$。563 では法を $p^2$ にしても成り立つ（$562!+1$ が $563^2=316969$ で割り切れる）。知られているのは [5](../0xx/005.md)・[13](../0xx/013.md)・563 の3個だけ。同じように1段強い合同式を満たす素数は [1093](../10xx/1093.md) を参照。",
+        "sources": {
+          "Wikipedia（英語版）・Wilson prime": "https://en.wikipedia.org/wiki/Wilson_prime"
         }
       }
     ]

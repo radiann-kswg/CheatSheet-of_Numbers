@@ -15,6 +15,7 @@ import re
 import urllib.parse
 
 from number_issue_notes import (
+    add_digit_multiple_notes,
     add_fibonacci_notes,
     add_palindrome_notes,
     add_reciprocal_notes,
@@ -1406,6 +1407,18 @@ def _seq_carmichael() -> set[int]:
     return hits
 
 
+def _seq_wilson_prime() -> set[int]:
+    hits = set()
+    for p in range(2, _SEQ_LIMIT):
+        if is_prime(p):
+            residue = 1
+            for k in range(2, p):
+                residue = residue * k % (p * p)
+            if residue == p * p - 1:
+                hits.add(p)
+    return hits
+
+
 def _seq_constructible_polygon_sides() -> set[int]:
     return {n for n in range(3, _SEQ_LIMIT) if ((phi := _seq_totient(n)) & (phi - 1)) == 0}
 
@@ -1531,6 +1544,10 @@ _SEQUENCE_SPECS: list[tuple[str, "typing.Callable[[], set[int]]", str]] = [
      "差が 2 の二つの素数 $p$ と $p+2$ の積で表される数。（OEIS [A037074](https://oeis.org/A037074)）"),
     ("3平方数の和で表せない数", _seq_require_four_squares,
      "平方数（0 を含む）を三つ足しても表せず、四つ必要な正整数。ルジャンドルの三平方定理により $4^a(8b+7)$（$a,b$ は非負整数）の形と一致する。（OEIS [A004215](https://oeis.org/A004215)）"),
+    ("ウィーフェリッヒ素数", lambda: {p for p in range(2, _SEQ_LIMIT) if is_prime(p) and pow(2, p - 1, p * p) == 1},
+     "$2^{p-1} \\equiv 1 \\pmod{p^2}$ を満たす素数 $p$。フェルマーの小定理の合同式を、法 $p^2$ でも満たす。（OEIS [A001220](https://oeis.org/A001220)）"),
+    ("ウィルソン素数", _seq_wilson_prime,
+     "$(p-1)! \\equiv -1 \\pmod{p^2}$ を満たす素数 $p$。ウィルソンの定理の合同式を、法 $p^2$ でも満たす。（OEIS [A007540](https://oeis.org/A007540)）"),
     ("カーマイケル数", _seq_carmichael,
      "互いに素な任意の整数 $a$ に対して $a^{n-1} \\equiv 1 \\pmod n$ となる合成数 $n$。コルセルトの判定条件では、平方因子がなく、全ての素因数 $p$ の $p-1$ が $n-1$ を割り切る。（OEIS [A002997](https://oeis.org/A002997)）"),
     ("作図可能な正多角形の辺数", _seq_constructible_polygon_sides,
@@ -2163,6 +2180,7 @@ def _load_number_math_notes() -> dict[str, list[dict]]:
     add_palindrome_notes(notes, MAX_NUMBER, prime_factorization)
     add_reciprocal_notes(notes, MAX_NUMBER, primes, prime_factorization)
     add_fibonacci_notes(notes, MAX_NUMBER, primes)
+    add_digit_multiple_notes(notes, MAX_NUMBER)
     return notes
 
 

@@ -205,3 +205,32 @@ def add_rotation_notes(notes: dict[str, list[dict]], limit: int) -> None:
             add_note(notes, n, 4, f"{dimension}次元空間の回転の自由度",
                      f"{dimension}本の座標軸から2本を選ぶ座標平面は ${dimension}({dimension}-1)/2={n}$ 個。"
                      f"各平面に1つの独立な微小回転が対応する。4次元の例は {page_link(6)}。", sources)
+
+
+def add_digit_multiple_notes(notes: dict[str, list[dict]], limit: int, max_factor: int = 10) -> None:
+    """n から kn までの倍数がすべて数字 d を含む最小の n（k≥2）を調べる。"""
+    source = {
+        "数の性質を集めた一覧（Erich Friedman, What's Special About This Number?）":
+            "https://erich-friedman.github.io/numbers.html"
+    }
+    for digit in "123456789":
+        spans: dict[int, list[int]] = {}
+        n = 1
+        for factor in range(2, max_factor + 1):
+            while n <= limit and not all(digit in str(n * k) for k in range(1, factor + 1)):
+                n += 1
+            if n > limit:
+                break
+            spans.setdefault(n, []).append(factor)
+        pages = list(spans)
+        for index, n in enumerate(pages):
+            last = spans[n][-1]
+            products = "・".join(str(n * k) for k in range(1, last + 1))
+            text = f"{products} のすべてに数字{digit}が現れる。1倍から{last}倍までがこうなる正の整数のうち最小（1から順に検算）。"
+            if last < max_factor and digit not in str(n * (last + 1)):
+                text += f"{last + 1}倍の {n * (last + 1)} には{digit}が現れない。"
+            if index + 1 < len(pages):
+                text += f"{spans[pages[index + 1]][-1]}倍まで続く最小の数は {page_link(pages[index + 1])}。"
+            elif index:
+                text += f"{spans[pages[index - 1]][-1]}倍までなら {page_link(pages[index - 1])} が最小。"
+            add_note(notes, n, 62, f"倍数に続けて現れる数字{digit}", text, source)

@@ -135,6 +135,21 @@ class WikipediaIssueWeightTests(unittest.TestCase):
             (153, "other", "魚の品種の数。", False),
             (545, "other", "ポンペイの壁の落書き。", True),
             (545, "other", "ポンペイの遺跡の面積。", False),
+            (1103, "property", "ラマヌジャンの円周率の級数の係数。", True),
+            (34, "property", "4×4の魔方陣の定和。", True),
+            (1514, "other", "デューラーが『メレンコリアI』を制作。", True),
+            (959, "other", "太陽の視直径は約32分角。", True),
+            (960, "other", "太陽の季節の歌。", False),
+            (1223, "property", "左切り捨て可能素数である。", True),
+            (1183, "property", "4倍までの倍数がすべて数字3を含む。", True),
+            (917, "other", "氷の密度。", True),
+            (917, "other", "氷川町の郵便番号。", False),
+            (1093, "property", "ヴィーフェリッヒ素数である。", True),
+            (563, "property", "ウィルソン素数である。", True),
+            (563, "property", "ウィルソンの定理。", False),
+            (1616, "other", "プランク長の数値。", True),
+            (869, "other", "1ネーパのデシベル値。", True),
+            (870, "other", "1ネーパのデシベル値。", False),
         ]
         for number, kind, text, matches in cases:
             with self.subTest(number=number, text=text):
