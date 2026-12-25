@@ -58,7 +58,8 @@ class WikipediaQuotePageTests(unittest.TestCase):
         self.assertIsNone(excerpt(1021, "1021 - エマープ(1021 ←→ 1201)"))
         # 区切りのハイフンは本文に残さず、除いた項があれば一部省略として扱う。
         self.assertEqual(excerpt(1104, "1104 - 2^{4} × 3 × 23 、46と48の最小公倍数、キース数"),
-                         ("46と48の最小公倍数、キース数", True))
+                         ("46と48の最小公倍数", True))
+        self.assertIsNone(excerpt(1104, "1104 - キース数"))
         self.assertEqual(excerpt(1004, "1004 - 朝鮮語で「天使」と発音が同じ。"),
                          ("朝鮮語で「天使」と発音が同じ。", False))
         # フラグにない情報（何番目の素数か）や、素数でない積は残す。

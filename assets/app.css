@@ -172,6 +172,23 @@ body {
 	margin: 0;
 }
 
+#prime-types {
+	flex: 1 0 100%;
+	min-width: 0;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 8px;
+	border: 1px solid var(--edge, var(--line));
+	border-radius: 8px;
+	background: var(--soft, var(--accent-soft));
+}
+
+#prime-types legend {
+	color: var(--accent);
+	font-size: 0.82rem;
+	font-weight: 700;
+}
+
 .sidebar-foot {
 	flex: 0 0 auto;
 	display: flex;

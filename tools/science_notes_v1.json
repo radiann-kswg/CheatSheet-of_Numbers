@@ -6,6 +6,10 @@
     "openngc_license": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "sources": {
+    "nist_b8_units": ["NIST SP 811 付録B.8", "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"],
+    "nist_foot_units": ["NIST・フィートと関連単位の換算", "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"],
+    "cgpm_atm": ["第10回国際度量衡総会 決議4", "https://www.bipm.org/en/committees/cg/cgpm/10-1954/resolution-4"],
+    "faa_flight_level": ["FAA・Flight Level", "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-f.html"],
     "as6264": ["Alliance Memory・AS6C6264","https://www.alliancememory.com/wp-content/uploads/Alliance-Memory_64K_AS6C6264v2.0July2017.pdf"],
     "as62256": ["Alliance Memory・AS6C62256","https://www.alliancememory.com/wp-content/uploads/AS6C62256-23-March-2016-rev1.2.pdf"],
     "cy62256": ["Cypress・CY62256N 注文コード表","https://www.infineon.com/assets/row/public/documents/10/49/infineon-cy62256n-256-kbit-32-k-8-static-ram-datasheet-en.pdf#page=13"],
@@ -108,6 +112,9 @@
     "sr87_bipm": ["BIPM・ストロンチウム87の推奨周波数（2025年）","https://www.bipm.org/documents/20126/288515313/87Sr_429THz_2025/bbd827f7-3e1e-5fbe-6bd8-0eadd9b5b674"]
   },
   "entries": {
+    "299": [
+      {"issue": 38, "related_issues": [46], "category": "unit_conversion", "title": "FAAのフライトレベルの基準表示", "text": "米国のフライトレベルの基準は高度計で29.92 inHgと表示する。表示の先頭3桁は299、4桁は2992。[慣用水銀柱インチ](../3xx/339.md) の換算係数をこの表示値に掛け戻すと丸めの影響が出る。[標準気圧](../10xx/1013.md) の換算には定義値101325 Paを使う。", "sources": ["faa_flight_level", "cgpm_atm", "nist_b8_units"]}
+    ],
     "0": [
       {"issue": 8, "category": "ic_part_numbers", "text": "TIのSN74LS00・SN74HC00の機能番号00は、2入力NANDゲート4回路を指す。先頭の [74](074.md) が商用区分、LSとHCは異なるロジックファミリー。", "sources": ["ti_logic", "ti_ls00", "ti_hc00"]}
     ],
@@ -553,7 +560,7 @@
       {"issue": 44, "category": "sports_dimension", "text": "NBA のフリースローラインは、バックボードの面から 15 ft ＝ 4.572 m で、有効数字3桁では 4.57 m。3ポイントラインの円弧は [23 ft 9 in](../7xx/724.md)。", "sources": ["nba_rule1"]}
     ],
     "201": [
-      {"issue": 44, "category": "sports_dimension", "text": "クリケットのピッチの長さは 22 yd ＝ 20.1168 m で、有効数字3桁では 20.1 m。国際クリケット評議会（ICC）の競技条件の併記値は 20.12 m。", "sources": ["icc_pitch"]}
+      {"issue": 44, "category": "sports_dimension", "text": "クリケットのピッチの長さは1チェーンに等しく、22 yd ＝ 20.1168 m で、有効数字3桁では 20.1 m。国際クリケット評議会（ICC）の競技条件の併記値は 20.12 m。", "sources": ["icc_pitch", "nist_foot_units"]}
     ],
     "108": [
       {"issue": 44, "category": "sports_dimension", "text": "ゴルフのホールの直径は 4¼ in ＝ 107.95 mm で、規則の併記値は 108 mm。深さは [4 in 以上](../1xx/102.md)。", "sources": ["usga_hole"]}
@@ -592,7 +599,7 @@
       {"issue": 44, "category": "sports_dimension", "text": "スティールダーツのブルの高さとして知られる 5 ft 8 in ＝ 1.7272 m を有効数字4桁で読んだ数字列。世界ダーツ連盟（WDF）の規則の値は [1.73 m](../1xx/173.md)。", "sources": ["wdf_rules"]}
     ],
     "1852": [
-      {"issue": 44, "category": "distance_unit", "text": "1海里は 1,852 m ちょうどで、航空と航海の距離に使う。同じ「マイル」でも、道路などで使う陸上の1マイル（5,280 ft）は 1,609.344 m。海里はヤード・ポンド法の長さから決めた単位ではない。", "sources": ["faa_gen26"]}
+      {"issue": 44, "category": "distance_unit", "text": "1海里は 1,852 m ちょうどで、航空と航海の距離に使う。同じ「マイル」でも、道路などで使う [陸上の1マイル](../16xx/1609.md)（5,280 国際 ft）は 1,609.344 m。毎時1海里は [1ノット](../5xx/514.md)。海里はヤード・ポンド法の長さから決めた単位ではない。", "sources": ["faa_gen26", "nist_b8_units"], "related_issues": [38, 46, 47]}
     ],
     "229": [
       {"issue": 53, "category": "isotope", "text": "トリウム229の「229」は質量数。2024年に、フッ化カルシウム結晶中の原子核をレーザーで励起したことが報告された。波長は [148.3821(5) nm](../1xx/148.md)、周波数は 2020.409(7) THz。[ストロンチウム87](../0xx/087.md) の原子時計との周波数の比較も同年に発表された。", "sources": ["th229_prl", "th229_sr87"]}
