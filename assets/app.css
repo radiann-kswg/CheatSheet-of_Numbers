@@ -168,6 +168,10 @@ body {
 	cursor: pointer;
 }
 
+.chip input {
+	margin: 0;
+}
+
 #prime-types {
 	flex: 1 0 100%;
 	min-width: 0;
@@ -183,10 +187,6 @@ body {
 	color: var(--accent);
 	font-size: 0.82rem;
 	font-weight: 700;
-}
-
-.chip input {
-	margin: 0;
 }
 
 .sidebar-foot {
