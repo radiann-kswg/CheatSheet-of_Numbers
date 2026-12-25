@@ -144,7 +144,7 @@ VS Code 上で **KaTeX** 記法（拡張機能 `jeff-tian.markdown-katex`、`.vs
 | Erich Friedman の数の一覧、Taneja の魔方陣、Zenodo 公開の Ogarko の研究報告 | 倍数の例・配置の照合、査読前の主張の確認 | 各権利者に帰属 | **参照リンク**。倍数と各組の和を独立に検算し、研究報告は著者・対象と査読状況を明記する。本文・図表の転載や一括取得は行わない |
 | IAU の決議、NASA SVS、IAPWS の公開文書、NIST SP 811・CODATA 推奨値 | 公称値・物性値・対数単位・プランク単位の数値 | 資料ごと | **参照リンク**。定義値・計算検証値・測定の推奨値を区別し、換算と丸めは独立に計算する。図表の転載や一括取得は行わない |
 | NIST Handbook 44・NBS 公刊資料、NIST のフィート換算表、英国法令、米国官報・連邦規則、欧州共同体指令、CGPM 決議 | ヤード・ポンド法などの定義と換算 | 資料ごと | **参照リンク**。換算は定義から計算し、規則上の表示値や概算を区別 |
-| FAA、英国政府の速度表、USDA 森林局、King Arthur Baking、Simon & Schuster | 単位の使用例、作品名 | 資料ごと | **参照リンク**。事例を独自に要約し、本文・表・レシピは転載しない |
+| FAA、英国政府の速度表、ペンシルベニア州立大学の林業資料、King Arthur Baking、Simon & Schuster | 単位の使用例、作品名 | 資料ごと | **参照リンク**。事例を独自に要約し、本文・表・レシピは転載しない |
 | Erich Friedman の Math Magic、Online Judge、正多角形の作図に関する論文 | 数列の定義・条件 | 各著作権者 | **参照リンク**。所属や代表式は独立に計算 |
 | ProofWiki | 定義・定理・個別数の例（**和訳**） | CC BY-SA 3.0（翻案は 4.0 で公開可） | 未採用（採用可）。個別数のページあり（例: Perfect Number/Examples/496）。数学的定義の出典として有力 |
 | Cheiro『Cheiro’s Book of Numbers』 | 複合数10〜52の歴史的な解釈 | PD 原著 | **採用**。[1927年米国版の書誌・権利情報](https://catalog.hathitrust.org/api/volumes/full/htid/uiug.30112041800472.json)と[英国版第7刷](https://archive.org/details/in.ernet.dli.2015.70770)の第13章を照合。底本・頁・和訳の旨を記載し、番号の象徴と相互参照を短く要約する |
