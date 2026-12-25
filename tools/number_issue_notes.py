@@ -210,7 +210,7 @@ def add_rotation_notes(notes: dict[str, list[dict]], limit: int) -> None:
 def add_digit_multiple_notes(notes: dict[str, list[dict]], limit: int, max_factor: int = 10) -> None:
     """n から kn までの倍数がすべて数字 d を含む最小の n（k≥2）を調べる。"""
     source = {
-        "数の性質を集めた一覧（Erich Friedman, What's Special About This Number?）":
+        "着想元はErich Friedmanの1183の例（各最小値は独立に計算）":
             "https://erich-friedman.github.io/numbers.html"
     }
     for digit in "123456789":
@@ -231,6 +231,6 @@ def add_digit_multiple_notes(notes: dict[str, list[dict]], limit: int, max_facto
                 text += f"{last + 1}倍の {n * (last + 1)} には{digit}が現れない。"
             if index + 1 < len(pages):
                 text += f"{spans[pages[index + 1]][-1]}倍まで続く最小の数は {page_link(pages[index + 1])}。"
-            elif index:
+            if index:
                 text += f"{spans[pages[index - 1]][-1]}倍までなら {page_link(pages[index - 1])} が最小。"
             add_note(notes, n, 62, f"倍数に続けて現れる数字{digit}", text, source)

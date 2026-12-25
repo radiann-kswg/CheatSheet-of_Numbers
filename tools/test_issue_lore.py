@@ -7,7 +7,7 @@ import unittest
 
 import build_viewer_index as viewer
 import generate_numbers as gen
-from number_issue_notes import square_scaling_notes
+from number_issue_notes import add_digit_multiple_notes, square_scaling_notes
 
 
 class IssueLoreTests(unittest.TestCase):
@@ -115,15 +115,38 @@ class IssueLoreTests(unittest.TestCase):
                       ((0, 0), (0, 2), (2, 0), (2, 2), (1, 1))]
             lines.append([square[r][c] for r in (0, 3) for c in (0, 3)])
             self.assertEqual({sum(line) for line in lines}, {total})
+        page = gen.render_number_page(gen.build_info(139), None, None, None, None, None, None)
+        self.assertIn(" / ".join("・".join(map(str, row)) for row in birthday), page)
         self.assertAlmostEqual(9801 / (2 * sqrt(2) * 1103) - pi, 7.64e-8, delta=1e-10)
         self.assertAlmostEqual(4 * 882 / 1123 - pi, -7.614e-6, delta=1e-9)
 
     def test_digit_multiples_are_minimal(self):
-        def holds(n, digit, count):
-            return all(digit in str(n * k) for k in range(1, count + 1))
-        for digit, count, least in (("3", 2, 153), ("3", 3, 1153), ("3", 4, 1183), ("5", 7, 125), ("9", 10, 99)):
-            with self.subTest(digit=digit, count=count):
-                self.assertEqual(next(n for n in range(1, 2000) if holds(n, digit, count)), least)
+        expected = {}
+        for digit in "123456789":
+            for count in range(2, 11):
+                # 探索開始位置を引き継がず、各条件で独立に最小値を求める。
+                least = next((n for n in range(1, gen.MAX_NUMBER + 1)
+                              if all(digit in str(n * k) for k in range(1, count + 1))), None)
+                if least is not None:
+                    expected[least, digit] = count
+        notes = {}
+        add_digit_multiple_notes(notes, gen.MAX_NUMBER)
+        self.assertEqual(sum(map(len, notes.values())), len(expected))
+        for (n, digit), count in expected.items():
+            with self.subTest(n=n, digit=digit):
+                products = "・".join(str(n * k) for k in range(1, count + 1))
+                page = gen.render_number_page(gen.build_info(n), None, None, None, None, None, None)
+                self.assertIn(f"{products} のすべてに数字{digit}が現れる。1倍から{count}倍", page)
+
+    def test_decibel_decimal_prefixes(self):
+        constants = json.loads((gen.ROOT / "tools/real_constants_v1.json").read_text(encoding="utf-8"))
+        ten = Decimal(10)
+        values = {"Np": 20 / ten.ln(), "dB": ten.ln() / 20,
+                  "$10^{1/20}$": ten ** (Decimal(1) / 20), "$10^{1/10}$": ten ** (Decimal(1) / 10)}
+        prefixes = {c["symbol"]: c["decimal"] for c in constants["constants"] if c.get("issue") == 67}
+        self.assertEqual(values.keys(), prefixes.keys())
+        for symbol, value in values.items():
+            self.assertTrue(str(value).startswith(prefixes[symbol]), symbol)
 
     def test_letter_values_and_triangular_numbers_in_lore(self):
         greek = dict(zip("αβγδεϛζηθικλμνξοπϟρστυφχψωϡ", [*range(1, 10), *range(10, 100, 10), *range(100, 1000, 100)]))
@@ -259,6 +282,16 @@ class IssueLoreTests(unittest.TestCase):
             (1028, "25", ("16×16方陣", "半行・半列")),
             (208, "26", ("二重魔法核", "207.976652")),
             (436, "27", ("平方和", "4項は3→11通り")),
+            (1103, "56", ("1103+26390k", "396^{4k}", "9801")),
+            (1123, "56", ("1123+21460k", "882^{2k}", "(-1)^k")),
+            (34, "58", ("4・15・14・1", "1514")),
+            (960, "60", ("959.634", "959.645", r"\arctan", r"\arcsin")),
+            (1223, "61", ("0を含まない", "1223 → 223 → 23 → 3")),
+            (1153, "62", ("153", "1183")),
+            (1091, "63", ("273.152519", "101,325", "L/kg")),
+            (1093, "64", ("16843", "2124679", "全素数")),
+            (1616, "66", ("1.616255(18)", "プランク時間")),
+            (869, "67", ("電力比", "基準量")),
         ]
         for number, issue, terms in cases:
             with self.subTest(number=number):

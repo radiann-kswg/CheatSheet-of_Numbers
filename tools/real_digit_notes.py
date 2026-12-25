@@ -51,7 +51,11 @@ def build_real_digit_notes(constants: list[dict], max_number: int) -> dict[str, 
                 continue
 
             def mark(digits: str) -> str:
-                return f"**{digits}**" if digits == key else digits
+                if digits == key:
+                    return f"**{digits}**"
+                if constant.get("link_digits") and int(digits) <= max_number:
+                    return f"[{digits}](../{digits[:-2]}xx/{digits}.md)"
+                return digits
 
             text = (
                 f"{constant['description']}十進表記は ${expansion}$ で始まる。"
