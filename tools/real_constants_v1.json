@@ -912,6 +912,194 @@
       "sources": {
         "NIST SP 811 付録 B.8（yard、foot、inch）": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
       }
+    },
+    {
+      "issue": 60,
+      "name": "1 au から見た太陽の角半径（公称半径から計算、秒角）",
+      "symbol": "$\\theta$",
+      "decimal": "959.23118608616",
+      "description": "公称太陽半径695,700 kmと1 au＝149,597,870.7 km（どちらも定義値）から $\\arcsin(R/d)$ で計算した幾何学的な角半径。実際の見かけの大きさは地球との距離などで変わる。半径を696,000 kmとする日食計算の例は [960](../9xx/960.md)、直径は [1918](../19xx/1918.md)。",
+      "sources": {
+        "IAU 2015 決議 B3（公称換算定数）": "https://www.iau.org/common/Uploaded%20files/IAUGA2015-Resolution-B3-recommended-nominal-conversion.pdf#page=2",
+        "IAU 2012 決議 B2（天文単位の定義）": "https://drive.google.com/file/d/1FBKjaswlP-rTs6z6V4WygXsbdHKVHYcP/view"
+      }
+    },
+    {
+      "issue": 60,
+      "name": "日食計算の例で使う太陽の角半径（秒角）",
+      "symbol": "$\\theta$",
+      "decimal": "959.634",
+      "description": "NASAの2017年日食の計算例では、太陽半径 $R=696{,}000$ km、距離 $d=1$ au で959.634秒角とする。同じ半径を使う別の例では959.645秒角。独立に計算すると、前者は $\\arctan(R/d)$、後者は $\\arcsin(R/d)$ を小数第3位まで丸めた値と一致する。公称半径での後者の値は [約959.231秒角](../9xx/959.md)。",
+      "sources": {
+        "NASA SVS・2017年日食の計算定数": "https://svs.gsfc.nasa.gov/4314",
+        "NASA SVS・同じ半径で959.645秒角とする例": "https://svs.gsfc.nasa.gov/4516/"
+      }
+    },
+    {
+      "issue": 60,
+      "name": "1 au から見た太陽の角直径（公称半径から計算、秒角）",
+      "symbol": "$2\\theta$",
+      "decimal": "1918.462372",
+      "description": "公称太陽半径と天文単位から計算した [角半径](../9xx/959.md) を、丸める前に2倍した値。約32分角に当たる。",
+      "sources": {
+        "IAU 2015 決議 B3（公称換算定数）": "https://www.iau.org/common/Uploaded%20files/IAUGA2015-Resolution-B3-recommended-nominal-conversion.pdf#page=2",
+        "IAU 2012 決議 B2（天文単位の定義）": "https://drive.google.com/file/d/1FBKjaswlP-rTs6z6V4WygXsbdHKVHYcP/view"
+      }
+    },
+    {
+      "issue": 60,
+      "name": "公称太陽放射照度（W/m²）",
+      "symbol": "$\\mathcal{S}^{\\mathrm N}_\\odot$",
+      "decimal": "1361.0",
+      "description": "1 auの距離で受ける太陽の放射を表す換算用の公称値で、ちょうど1361 W/m²と定める。実測の全太陽放射照度は太陽活動とともに変動する。",
+      "sources": {
+        "IAU 2015 決議 B3（公称換算定数）": "https://www.iau.org/common/Uploaded%20files/IAUGA2015-Resolution-B3-recommended-nominal-conversion.pdf#page=2"
+      }
+    },
+    {
+      "issue": 60,
+      "name": "公称太陽半径（10⁸ m）",
+      "symbol": "$\\mathcal{R}^{\\mathrm N}_\\odot$",
+      "decimal": "6.9570",
+      "description": "換算用の公称値で、ちょうど $6.957\\times10^8$ mと定める。太陽の半径の測定値そのものではない。1 auから見た角半径は [約959秒角](../9xx/959.md)。",
+      "sources": {
+        "IAU 2015 決議 B3（公称換算定数）": "https://www.iau.org/common/Uploaded%20files/IAUGA2015-Resolution-B3-recommended-nominal-conversion.pdf#page=2"
+      }
+    },
+    {
+      "issue": 63,
+      "name": "氷の密度（標準気圧での融点、kg/m³）",
+      "symbol": "$\\rho$",
+      "decimal": "916.721463419",
+      "description": "普通の氷（氷Ih）の101,325 Pa・273.152519 Kでの密度。状態方程式の計算検証値で、すべての桁が測定で確かめられているわけではない。逆数の比体積は [1091](../10xx/1091.md)、低温・高圧での密度は [942](../9xx/942.md)。",
+      "sources": {
+        "IAPWS R10-06(2009)・氷Ihの状態方程式 表6": "https://iapws.org/public/documents/S1atB/Ice-Rev2009.pdf#page=12"
+      }
+    },
+    {
+      "issue": 63,
+      "name": "氷の比体積（標準気圧での融点、L/kg）",
+      "symbol": "$v$",
+      "decimal": "1.09084388214",
+      "description": "101,325 Pa・273.152519 Kでの普通の氷（氷Ih）1 kgの体積。[密度](../9xx/917.md) の逆数 $v=1/\\rho$ を m³/kg で求め、1000倍して L/kg で表すと約1.09 L/kg。",
+      "sources": {
+        "IAPWS R10-06(2009)・氷Ihの状態方程式 表6": "https://iapws.org/public/documents/S1atB/Ice-Rev2009.pdf#page=12"
+      }
+    },
+    {
+      "issue": 63,
+      "name": "氷の密度（100 K・100 MPa、kg/m³）",
+      "symbol": "$\\rho$",
+      "decimal": "941.678203297",
+      "description": "氷Ihの低温・高圧での計算検証値。日常の氷の密度ではない。標準気圧の融点では [917 kg/m³](../9xx/917.md)。",
+      "sources": {
+        "IAPWS R10-06(2009)・氷Ihの状態方程式 表6": "https://iapws.org/public/documents/S1atB/Ice-Rev2009.pdf#page=12"
+      }
+    },
+    {
+      "issue": 63,
+      "name": "氷の比エンタルピーの大きさ（三重点、kJ/kg）",
+      "symbol": "$|h|$",
+      "decimal": "333.444253966",
+      "description": "水の三重点（273.16 K・611.657 Pa）での氷Ihの比エンタルピー −333.444253966 kJ/kgの絶対値。同じ状態の液体の水をほぼ0とする基準なので、氷1 kgを溶かす熱（融解熱）の約333.4 kJに当たる。",
+      "sources": {
+        "IAPWS R10-06(2009)・氷Ihの状態方程式 表6": "https://iapws.org/public/documents/S1atB/Ice-Rev2009.pdf#page=12"
+      }
+    },
+    {
+      "issue": 66,
+      "name": "プランク長（10⁻³⁵ m）",
+      "symbol": "$l_P$",
+      "decimal": "1.616255",
+      "description": "$l_P=\\sqrt{\\hbar G/c^3}$。$\\hbar$・$c$・$G$ から作る自然な尺度の一つで、2022 CODATA推奨値は $1.616255(18)\\times10^{-35}$ m。これより短い長さが存在しないと実験で確かめられたわけではない。光がこの長さを進む時間が [プランク時間](../5xx/539.md)。SIで $h,c,k_B$ は定義値で、プランク単位の不確かさは $G$ の測定に由来する。",
+      "sources": {
+        "2022 CODATA 推奨値の報告 表XXXIII": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=45"
+      },
+      "link_digits": true
+    },
+    {
+      "issue": 66,
+      "name": "プランク時間（10⁻⁴⁴ s）",
+      "symbol": "$t_P$",
+      "decimal": "5.391247",
+      "description": "$t_P=l_P/c$。光が [プランク長](../16xx/1616.md) を進む時間で、2022 CODATA推奨値は $5.391247(60)\\times10^{-44}$ s。これが最短の時間だという実験的な裏付けはない。",
+      "sources": {
+        "2022 CODATA 推奨値の報告 表XXXIII": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=45"
+      },
+      "link_digits": true
+    },
+    {
+      "issue": 66,
+      "name": "プランク温度（10³² K）",
+      "symbol": "$T_P$",
+      "decimal": "1.416784",
+      "description": "$T_P=\\sqrt{\\hbar c^5/G}/k_B$。2022 CODATA推奨値は $1.416784(16)\\times10^{32}$ K。最高温度だと実験で確かめられたわけではない。[プランクエネルギー](../12xx/1221.md) をボルツマン定数で割った値。",
+      "sources": {
+        "2022 CODATA 推奨値の報告 表XXXIII": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=45"
+      },
+      "link_digits": true
+    },
+    {
+      "issue": 66,
+      "name": "プランク質量（10⁻⁸ kg）",
+      "symbol": "$m_P$",
+      "decimal": "2.176434",
+      "description": "$m_P=\\sqrt{\\hbar c/G}$。2022 CODATA推奨値は $2.176434(24)\\times10^{-8}$ kgで、約22 μg。エネルギーに直した値は [1221](../12xx/1221.md)。",
+      "sources": {
+        "2022 CODATA 推奨値の報告 表XXXIII": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=45"
+      },
+      "link_digits": true
+    },
+    {
+      "issue": 66,
+      "name": "プランクエネルギー（10¹⁹ GeV）",
+      "symbol": "$m_Pc^2$",
+      "decimal": "1.220890",
+      "description": "[プランク質量](../2xx/218.md) に相当するエネルギー。2022 CODATA推奨値は $1.220890(14)\\times10^{19}$ GeV。",
+      "sources": {
+        "2022 CODATA 推奨値の報告 表XXXIII": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=45"
+      },
+      "link_digits": true
+    },
+    {
+      "issue": 67,
+      "name": "1ネーパをデシベルで表した値",
+      "symbol": "Np",
+      "decimal": "8.68588963806503655",
+      "description": "振幅比 $r$ はネーパでは $\\ln r$、デシベルでは $20\\log_{10}r$ と表す。比が $e$ のとき1 Npなので、1 Np＝$20/\\ln10$ dB。逆の換算は [115](../1xx/115.md)・[1151](../11xx/1151.md)。電力比 $q=P/P_0$ なら $\\tfrac12\\ln q$ Np、$10\\log_{10}q$ dB。レベルを示すときは基準量も明記する。",
+      "sources": {
+        "NIST SP 811 §8.7（対数量の単位）": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8"
+      }
+    },
+    {
+      "issue": 67,
+      "name": "1デシベルをネーパで表した値",
+      "symbol": "dB",
+      "decimal": "0.115129254649702284",
+      "description": "1 dB＝$\\ln10/20$ Np。1ベル（10 dB）は $\\ln10/2\\approx1.1513$ Npで、同じ数字列になる。逆の換算は [869](../8xx/869.md)。",
+      "sources": {
+        "NIST SP 811 §8.7（対数量の単位）": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8"
+      }
+    },
+    {
+      "issue": 67,
+      "name": "1デシベルの振幅比",
+      "symbol": "$10^{1/20}$",
+      "decimal": "1.12201845430196",
+      "description": "同一インピーダンスでの電圧や音圧などの振幅が約1.122倍になると1 dB増える。電力では [約1.259倍](../12xx/1259.md)。",
+      "sources": {
+        "NIST SP 811 §8.7（対数量の単位）": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8"
+      }
+    },
+    {
+      "issue": 67,
+      "name": "1デシベルの電力比",
+      "symbol": "$10^{1/10}$",
+      "decimal": "1.25892541179416",
+      "description": "電力が約1.259倍になると1 dB増える。丸める前の比を10回掛けると $(10^{1/10})^{10}=10$（10 dB）。振幅では [約1.122倍](../11xx/1122.md)。",
+      "sources": {
+        "NIST SP 811 §8.7（対数量の単位）": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8"
+      }
     }
   ]
 }

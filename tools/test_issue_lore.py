@@ -2,12 +2,12 @@ import json
 from decimal import Decimal
 import unicodedata
 from itertools import combinations
-from math import gcd, prod
+from math import factorial, gcd, pi, prod, sqrt
 import unittest
 
 import build_viewer_index as viewer
 import generate_numbers as gen
-from number_issue_notes import square_scaling_notes
+from number_issue_notes import add_digit_multiple_notes, square_scaling_notes
 
 
 class IssueLoreTests(unittest.TestCase):
@@ -42,6 +42,16 @@ class IssueLoreTests(unittest.TestCase):
             "55": {1411, 1412, 1413, 1600, 1688, 1689},
             "57": {17, 153, 276},
             "59": {545, 731, 801, 1308},
+            "56": {314, 396, 882, 1103, 1123},
+            "58": {34, 139, 1222, 1514},
+            "60": {136, 191, 192, 695, 696, 959, 960, 1361, 1918},
+            "61": {797, 1223},
+            "62": {12, 24, 25, 37, 47, 49, 51, 63, 84, 97, 98, 99, 124, 125, 153, 237, 284, 471, 487, 531, 563,
+                   624, 625, 642, 1153, 1183, 1248, 1249, 1563, 1632, 1789},
+            "63": {109, 333, 916, 917, 941, 942, 1090, 1091},
+            "64": {5, 13, 563, 1093},
+            "66": {122, 141, 142, 161, 162, 217, 218, 539, 1220, 1221, 1416, 1417, 1616},
+            "67": {112, 115, 125, 126, 868, 869, 1122, 1151, 1258, 1259},
         }
         required = {
             "7": {8, 23, 24, 89, 109, 112, 144, 377, 1094, 1123, 1124, 1154, 1176, 1187, 1188},
@@ -83,10 +93,65 @@ class IssueLoreTests(unittest.TestCase):
         self.assertEqual({r["n"] for r in records if "distance_unit" in r["propertyFilters"]}, {1524, 1852})
         path = gen.ROOT / "tools" / "wikipedia_ja_importance_overrides_v1.json"
         rules = json.loads(path.read_text(encoding="utf-8"))["issue_weights"]
-        for issue in (44, 50, 51, 52, 53, 54, 55, 57, 59):
+        for issue in (44, *range(50, 65), 66, 67):
             with self.subTest(issue=issue):
                 weighted = {n for rule in rules if rule["issue"] == issue for n in rule["numbers"]}
                 self.assertEqual(weighted, {n for n, issues in snippets.items() if str(issue) in issues})
+
+    def test_wieferich_and_wilson_prime_flags(self):
+        records = json.loads(viewer.OUTPUT_PATH.read_text(encoding="utf-8"))["numbers"]
+        flags = {key: {r["n"] for r in records if key in r["propertyFilters"]} for key in ("wieferich_prime", "wilson_prime")}
+        self.assertEqual(flags, {"wieferich_prime": {1093}, "wilson_prime": {5, 13, 563}})
+        for n in (5, 13, 563):  # 定義と根拠はフラグの解説だけに置く。
+            details = dict(gen.math_flag_details(n, gen.build_info(n)))["ウィルソン素数"]
+            self.assertIn(f"${n - 1}!+1$ は ${n}^2={n * n}$ で割り切れる", details)
+            note, = [row for row in gen._load_number_math_notes()[str(n)] if row.get("issue") == 64]
+            self.assertNotIn("equiv", note["text"])
+        primes = [p for p in range(2, gen.MAX_NUMBER + 1) if gen.is_prime(p)]
+        self.assertEqual({p for p in primes if (2 ** (p - 1) - 1) % p**2 == 0}, {1093})
+        self.assertEqual({p for p in primes if (factorial(p - 1) + 1) % p**2 == 0}, {5, 13, 563})
+
+    def test_magic_squares_and_ramanujan_series(self):
+        birthday = ((22, 12, 18, 87), (88, 17, 9, 25), (10, 24, 89, 16), (19, 86, 23, 11))
+        durer = ((16, 3, 2, 13), (5, 10, 11, 8), (9, 6, 7, 12), (4, 15, 14, 1))
+        for square, total in ((birthday, 139), (durer, 34)):
+            lines = [*square, *zip(*square), [square[i][i] for i in range(4)], [square[i][3 - i] for i in range(4)]]
+            lines += [[square[r + i][c + j] for i in (0, 1) for j in (0, 1)] for r, c in
+                      ((0, 0), (0, 2), (2, 0), (2, 2), (1, 1))]
+            lines.append([square[r][c] for r in (0, 3) for c in (0, 3)])
+            self.assertEqual({sum(line) for line in lines}, {total})
+        page = gen.render_number_page(gen.build_info(139), None, None, None, None, None, None)
+        self.assertIn(" / ".join("・".join(map(str, row)) for row in birthday), page)
+        self.assertAlmostEqual(9801 / (2 * sqrt(2) * 1103) - pi, 7.64e-8, delta=1e-10)
+        self.assertAlmostEqual(4 * 882 / 1123 - pi, -7.614e-6, delta=1e-9)
+
+    def test_digit_multiples_are_minimal(self):
+        expected = {}
+        for digit in "123456789":
+            for count in range(2, 11):
+                # 探索開始位置を引き継がず、各条件で独立に最小値を求める。
+                least = next((n for n in range(1, gen.MAX_NUMBER + 1)
+                              if all(digit in str(n * k) for k in range(1, count + 1))), None)
+                if least is not None:
+                    expected[least, digit] = count
+        notes = {}
+        add_digit_multiple_notes(notes, gen.MAX_NUMBER)
+        self.assertEqual(sum(map(len, notes.values())), len(expected))
+        for (n, digit), count in expected.items():
+            with self.subTest(n=n, digit=digit):
+                products = "・".join(str(n * k) for k in range(1, count + 1))
+                page = gen.render_number_page(gen.build_info(n), None, None, None, None, None, None)
+                self.assertIn(f"{products} のすべてに数字{digit}が現れる。1倍から{count}倍", page)
+
+    def test_decibel_decimal_prefixes(self):
+        constants = json.loads((gen.ROOT / "tools/real_constants_v1.json").read_text(encoding="utf-8"))
+        ten = Decimal(10)
+        values = {"Np": 20 / ten.ln(), "dB": ten.ln() / 20,
+                  "$10^{1/20}$": ten ** (Decimal(1) / 20), "$10^{1/10}$": ten ** (Decimal(1) / 10)}
+        prefixes = {c["symbol"]: c["decimal"] for c in constants["constants"] if c.get("issue") == 67}
+        self.assertEqual(values.keys(), prefixes.keys())
+        for symbol, value in values.items():
+            self.assertTrue(str(value).startswith(prefixes[symbol]), symbol)
 
     def test_letter_values_and_triangular_numbers_in_lore(self):
         greek = dict(zip("αβγδεϛζηθικλμνξοπϟρστυφχψωϡ", [*range(1, 10), *range(10, 100, 10), *range(100, 1000, 100)]))
@@ -222,6 +287,16 @@ class IssueLoreTests(unittest.TestCase):
             (1028, "25", ("16×16方陣", "半行・半列")),
             (208, "26", ("二重魔法核", "207.976652")),
             (436, "27", ("平方和", "4項は3→11通り")),
+            (1103, "56", ("1103+26390k", "396^{4k}", "9801")),
+            (1123, "56", ("1123+21460k", "882^{2k}", "(-1)^k")),
+            (34, "58", ("4・15・14・1", "1514")),
+            (960, "60", ("959.634", "959.645", r"\arctan", r"\arcsin")),
+            (1223, "61", ("0を含まない", "1223 → 223 → 23 → 3")),
+            (1153, "62", ("153", "1183")),
+            (1091, "63", ("273.152519", "101,325", "L/kg")),
+            (1093, "64", ("16843", "2124679", "全素数")),
+            (1616, "66", ("1.616255(18)", "プランク時間")),
+            (869, "67", ("電力比", "基準量")),
         ]
         for number, issue, terms in cases:
             with self.subTest(number=number):
