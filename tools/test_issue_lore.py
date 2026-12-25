@@ -102,6 +102,11 @@ class IssueLoreTests(unittest.TestCase):
         records = json.loads(viewer.OUTPUT_PATH.read_text(encoding="utf-8"))["numbers"]
         flags = {key: {r["n"] for r in records if key in r["propertyFilters"]} for key in ("wieferich_prime", "wilson_prime")}
         self.assertEqual(flags, {"wieferich_prime": {1093}, "wilson_prime": {5, 13, 563}})
+        for n in (5, 13, 563):  # 定義と根拠はフラグの解説だけに置く。
+            details = dict(gen.math_flag_details(n, gen.build_info(n)))["ウィルソン素数"]
+            self.assertIn(f"${n - 1}!+1$ は ${n}^2={n * n}$ で割り切れる", details)
+            note, = [row for row in gen._load_number_math_notes()[str(n)] if row.get("issue") == 64]
+            self.assertNotIn("equiv", note["text"])
         primes = [p for p in range(2, gen.MAX_NUMBER + 1) if gen.is_prime(p)]
         self.assertEqual({p for p in primes if (2 ** (p - 1) - 1) % p**2 == 0}, {1093})
         self.assertEqual({p for p in primes if (factorial(p - 1) + 1) % p**2 == 0}, {5, 13, 563})

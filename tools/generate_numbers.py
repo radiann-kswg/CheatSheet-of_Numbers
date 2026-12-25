@@ -1623,6 +1623,10 @@ def sequence_flag_details(n: int, already: set[str]) -> list[tuple[str, str]]:
             c = oeis_comments.get(name)
             if isinstance(c, dict) and c.get("ja"):
                 desc = (desc + " \u30b3\u30e1\u30f3\u30c8\uff08OEIS \u306e\u5f53\u8a72\u6570\u5217\u3088\u308a\u548c\u8a33\u30fb\u8981\u7d04\u3001CC BY-SA 4.0\uff09: " + c["ja"])
+            if name == "ウィーフェリッヒ素数":
+                desc += f"$2^{{{n - 1}}}-1$ は ${n}^2={n * n}$ で割り切れる。"
+            elif name == "ウィルソン素数":
+                desc += f"${n - 1}!+1$ は ${n}^2={n * n}$ で割り切れる。"
             details.append((name, desc))
     return details
 
