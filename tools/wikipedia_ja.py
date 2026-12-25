@@ -127,8 +127,7 @@ def _filter_candidates_relevant_to_number(
             continue
         # Always keep pinned candidates, even if they don't contain number tokens.
         # 数字を限定した Issue の加点規則に一致する文も、その数字の記事の話題として残す。
-        if (pins and any(p in s2 for p in pins)) or any(
-                pattern.search(s2) for pattern, _ in _issue_quote_rules().get((n, kind), ())):
+        if (pins and any(p in s2 for p in pins)) or matches_number_issue(n, kind, s2):
             out.append(s2)
             continue
         # Ignore leading ordinal/parenthetical markers like "(603) ...".
@@ -550,6 +549,11 @@ def _issue_quote_rules() -> dict[tuple[int, str], list[tuple[re.Pattern[str], in
         for n in rule.get("numbers", [None]):
             rules.setdefault((n, rule["kind"]), []).append((pattern, bonus))
     return rules
+
+
+def matches_number_issue(n: int, kind: str, text: str) -> bool:
+    """番号を限定した規則だけを対象にし、全ページ共通の加点は含めない。"""
+    return any(pattern.search(text) for pattern, _ in _issue_quote_rules().get((n, kind), ()))
 
 
 def issue_quote_bonus(n: int | None, kind: str, text: str) -> int:

@@ -1,4 +1,6 @@
 import json
+from decimal import Decimal
+import unicodedata
 from itertools import combinations
 from math import gcd, prod
 import unittest
@@ -30,6 +32,16 @@ class IssueLoreTests(unittest.TestCase):
             "39": {162, 246, 600},
             "43": {102, 127, 152, 159, 216, 254, 264, 265, 279, 352, 353, 356, 381, 406, 445, 483, 635, 762, 889,
                    953, 1016, 1270, 1524, 1588},
+            "44": {102, 108, 110, 152, 165, 173, 183, 184, 201, 237, 238, 244, 259, 274, 287, 305, 422, 427, 457, 488,
+                   549, 610, 724, 732, 914, 915, 1097, 1372, 1402, 1524, 1727, 1829, 1852},
+            "50": {958, 969, 984, 1049, 1919},
+            "51": {966, 988},
+            "52": {30, 40, 1377},
+            "53": {87, 148, 229, 429, 698},
+            "54": {93, 220, 333},
+            "55": {1411, 1412, 1413, 1600, 1688, 1689},
+            "57": {17, 153, 276},
+            "59": {545, 731, 801, 1308},
         }
         required = {
             "7": {8, 23, 24, 89, 109, 112, 144, 377, 1094, 1123, 1124, 1154, 1176, 1187, 1188},
@@ -61,6 +73,50 @@ class IssueLoreTests(unittest.TestCase):
             texts = [note["text"] for note in gen.science_notes(n) if note.get("issue") == 43]
             self.assertTrue(any("PDIP" in text and "15.24 mm" in text for text in texts))
             self.assertTrue(any("写真用紙" in text and "152.4 mm" in text for text in texts))
+
+    def test_sports_dimensions_and_new_weights_cover_their_pages(self):
+        records = json.loads(viewer.OUTPUT_PATH.read_text(encoding="utf-8"))["numbers"]
+        snippets = {r["n"]: r.get("issueSnippets", {}) for r in records}
+        sports = {r["n"] for r in records if "sports_dimension" in r["propertyFilters"]}
+        # 1852（海里）は競技の寸法ではなく、距離の単位として載せる。
+        self.assertEqual(sports, {n for n, issues in snippets.items() if "44" in issues} - {1852})
+        self.assertEqual({r["n"] for r in records if "distance_unit" in r["propertyFilters"]}, {1524, 1852})
+        path = gen.ROOT / "tools" / "wikipedia_ja_importance_overrides_v1.json"
+        rules = json.loads(path.read_text(encoding="utf-8"))["issue_weights"]
+        for issue in (44, 50, 51, 52, 53, 54, 55, 57, 59):
+            with self.subTest(issue=issue):
+                weighted = {n for rule in rules if rule["issue"] == issue for n in rule["numbers"]}
+                self.assertEqual(weighted, {n for n, issues in snippets.items() if str(issue) in issues})
+
+    def test_letter_values_and_triangular_numbers_in_lore(self):
+        greek = dict(zip("αβγδεϛζηθικλμνξοπϟρστυφχψωϡ", [*range(1, 10), *range(10, 100, 10), *range(100, 1000, 100)]))
+        entries = gen._load_number_lore()["entries"]
+        for word, total in (("ΦΜΕ", 545), ("Ἄνθουσα", 731), ("Τύχη", 1308), ("περιστερά", 801)):
+            with self.subTest(word=word):
+                note, = [row for row in entries[str(total)] if row.get("issue") == 59]
+                self.assertIn(word, note["text"])
+                letters = [c for c in unicodedata.normalize("NFD", word.lower()) if not unicodedata.combining(c)]
+                values = [greek[c] for c in letters]
+                self.assertEqual(sum(values), total)
+                self.assertIn("＋".join(map(str, values)) + f"＝{total}", note["text"])
+        self.assertEqual(greek["α"] + greek["ω"], 801)
+        for k in (17, 23):
+            total = sum(range(1, k + 1))
+            note, = [row for row in entries[str(total)] if row.get("issue") == 57]
+            self.assertIn(f"1から{k}まで", note["text"])
+
+    def test_yard_conversion_and_sports_measurements(self):
+        constants = json.loads((gen.ROOT / "tools/real_constants_v1.json").read_text(encoding="utf-8"))
+        yard = next(Decimal(c["decimal"]) for c in constants["constants"] if c.get("issue") == 44 and c["symbol"] == "yd")
+        self.assertEqual(yard, Decimal("0.9144"))
+        inch = yard / 36
+        for n, inches in [(914, 360), (184, 726), (287, 1128), (183, 720), (237, Decimal("93.25"))]:
+            with self.subTest(n=n):
+                texts = [a["text"] for a in gen.science_notes(n) if a.get("issue") == 44]
+                self.assertIn(format((inch * inches).normalize(), "f") + " m", " ".join(texts))
+        rules = " ".join(a["text"] for a in gen.science_notes(915) if a.get("issue") == 44)
+        self.assertIn("9.15 m", rules)
+        self.assertIn("9.144 m", rules)
 
     def test_carmichael_and_constructible_polygon_flags(self):
         records = json.loads(viewer.OUTPUT_PATH.read_text(encoding="utf-8"))["numbers"]

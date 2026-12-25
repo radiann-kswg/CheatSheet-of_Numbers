@@ -902,6 +902,16 @@
       "sources": {
         "W3C・CSS Values and Units Module Level 3 §5.2（絶対長）": "https://www.w3.org/TR/css-values-3/#absolute-lengths"
       }
+    },
+    {
+      "issue": 44,
+      "name": "国際ヤード（m）",
+      "symbol": "yd",
+      "decimal": "0.91440",
+      "description": "1 yd ＝ 3 ft ＝ 36 in ＝ 0.9144 m ちょうど。1 ft は 0.3048 m、[1 in](../2xx/254.md) は 25.4 mm になる。10 yd は 9.144 m、100 yd は 91.44 m で、サッカーの規則にある [9.15 m](../9xx/915.md) は併記値。",
+      "sources": {
+        "NIST SP 811 付録 B.8（yard、foot、inch）": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
     }
   ]
 }
