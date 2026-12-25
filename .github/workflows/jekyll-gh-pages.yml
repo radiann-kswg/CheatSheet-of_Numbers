@@ -39,7 +39,7 @@ jobs:
           echo "e6bfe5deebd4c7ccd272055bab63bd3ab2c73b907b6e6a22d352740a81381fd4  $katex" | sha256sum --check
           node tools/check_wikipedia_katex.cjs "$katex"
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Prepare static site
         run: |
           mkdir -p _site
@@ -58,7 +58,7 @@ jobs:
             ./ _site/
           touch _site/.nojekyll
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
 
   # Deployment job
   deploy:
