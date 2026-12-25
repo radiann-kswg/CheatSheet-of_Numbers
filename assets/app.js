@@ -15,7 +15,7 @@ const state = {
 	filters: { lore: [], properties: [] },
 	selectedLore: new Set(),
 	selectedProperties: new Set(),
-	selectedPrimeTypes: new Set(),
+	selectedSubtypes: new Set(),
 	currentPath: "",
 };
 const visibleButtons = new Map();
@@ -125,47 +125,59 @@ function setupFilterGroup(container, filterDefs, selectedSet, onChange) {
 	}
 }
 
+// 大分類のチップを選ぶと、すぐ下に小分類（"parent" を持つ定義）が開く。
 function setupProperties() {
 	const properties = state.filters.properties;
-	const children = properties.filter(filter => filter.parent === "prime");
-	setupFilterGroup(propertyFiltersEl, properties.filter(filter => !filter.parent),
-		state.selectedProperties, () => {
-			syncPrimeGroup();
-			renderListByCurrentFilters();
-		});
+	const top = properties.filter(filter => !filter.parent);
+	setupFilterGroup(propertyFiltersEl, top, state.selectedProperties, () => {
+		syncSubGroups();
+		renderListByCurrentFilters();
+	});
 
-	const prime = propertyFiltersEl.querySelector('input[value="prime"]');
-	if (!prime || !children.length) return;
-	const group = document.createElement("fieldset");
-	group.id = "prime-types";
-	const legend = document.createElement("legend");
-	legend.textContent = "素数の種類（複数選択でいずれか）";
-	const chips = document.createElement("div");
-	chips.className = "chip-list";
-	setupFilterGroup(chips, children, state.selectedPrimeTypes, renderListByCurrentFilters);
-	group.append(legend, chips);
-	prime.setAttribute("aria-controls", group.id);
-	prime.closest("label").after(group);
-	syncPrimeGroup();
+	for (const parent of top) {
+		const children = properties.filter(filter => filter.parent === parent.key);
+		if (!children.length) continue;
+		const group = document.createElement("fieldset");
+		group.id = `sub-${parent.key}`;
+		group.className = "subtypes";
+		group.dataset.parent = parent.key;
+		const legend = document.createElement("legend");
+		legend.textContent = `${parent.label}の種類（複数選択でいずれか）`;
+		const chips = document.createElement("div");
+		chips.className = "chip-list";
+		setupFilterGroup(chips, children, state.selectedSubtypes, renderListByCurrentFilters);
+		group.append(legend, chips);
+		const input = propertyFiltersEl.querySelector(`input[value="${parent.key}"]`);
+		input.setAttribute("aria-controls", group.id);
+		input.closest("label").after(group);
+	}
+	syncSubGroups();
 }
 
-function syncPrimeGroup() {
-	const group = document.getElementById("prime-types");
-	if (!group) return;
-	group.hidden = !state.selectedProperties.has("prime");
-	if (group.hidden) {
-		state.selectedPrimeTypes.clear();
-		for (const input of group.querySelectorAll("input")) input.checked = false;
+function syncSubGroups() {
+	for (const group of propertyFiltersEl.querySelectorAll(".subtypes")) {
+		group.hidden = !state.selectedProperties.has(group.dataset.parent);
+		if (!group.hidden) continue;
+		for (const input of group.querySelectorAll("input")) {
+			input.checked = false;
+			state.selectedSubtypes.delete(input.value);
+		}
 	}
 }
 
-function matchesCategory(recordValues, selectedSet, primeTypes = null) {
-	if (selectedSet.size === 0) return true;
-	for (const key of selectedSet) {
-		if (!recordValues.includes(key)) continue;
-		if (key !== "prime" || !primeTypes || matchesCategory(recordValues, primeTypes)) return true;
-	}
-	return false;
+function matchesCategory(recordValues, selectedSet) {
+	return selectedSet.size === 0 || [...selectedSet].some(key => recordValues.includes(key));
+}
+
+// 大分類どうしは「いずれか」。小分類を選んだ大分類は、その小分類に絞る。
+function matchesProperties(recordValues) {
+	if (state.selectedProperties.size === 0) return true;
+	return [...state.selectedProperties].some(key => {
+		const children = state.filters.properties.filter(filter => filter.parent === key).map(filter => filter.key);
+		const picked = children.filter(child => state.selectedSubtypes.has(child));
+		// 見出しだけの大分類はレコードに自分のキーが無いので、子のどれかで判定する。
+		return (picked.length ? picked : [key, ...children]).some(k => recordValues.includes(k));
+	});
 }
 
 function filterRecords(keyword, issue) {
@@ -173,7 +185,7 @@ function filterRecords(keyword, issue) {
 		const issueOk = !issue || Boolean(record.issueSnippets?.[issue]);
 		const keywordOk = !keyword || record.searchText.includes(keyword);
 		const loreOk = matchesCategory(record.loreFilters, state.selectedLore);
-		const propOk = matchesCategory(record.propertyFilters, state.selectedProperties, state.selectedPrimeTypes);
+		const propOk = matchesProperties(record.propertyFilters);
 		return issueOk && keywordOk && loreOk && propOk;
 	});
 }
@@ -358,14 +370,15 @@ async function bootstrap() {
 		jumpRangeEl.textContent = `（${jumpEl.min}〜${jumpEl.max}）`;
 	}
 
-	setupFilterGroup(loreFiltersEl, state.filters.lore, state.selectedLore, renderListByCurrentFilters);
+	setupFilterGroup(loreFiltersEl, state.filters.lore.filter(filter => !filter.hidden),
+		state.selectedLore, renderListByCurrentFilters);
 	setupProperties();
 
 	searchEl.addEventListener("input", renderListByCurrentFilters);
 	clearFiltersEl.addEventListener("click", () => {
 		state.selectedLore.clear();
 		state.selectedProperties.clear();
-		syncPrimeGroup();
+		syncSubGroups();
 		searchEl.value = "";
 		document
 			.querySelectorAll(".chip input[type='checkbox']")

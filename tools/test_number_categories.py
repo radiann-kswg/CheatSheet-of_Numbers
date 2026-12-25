@@ -34,6 +34,14 @@ class NumberCategoriesTest(unittest.TestCase):
         self.assertEqual(self.numbers("weird"), {70, 836})
         self.assertTrue({2, 3} <= self.numbers("pierpont_prime"))
 
+    def test_every_property_filter_has_a_group(self):
+        index = json.loads((ROOT / "assets/numbers-index.json").read_text(encoding="utf-8"))
+        defs = index["filters"]["properties"]
+        top = [d["key"] for d in defs if "parent" not in d]
+        self.assertEqual(top[:5], ["special", "prime", "composite", "even", "odd"])
+        self.assertTrue(all(key.startswith("group_") for key in top[5:]), top[5:])
+        self.assertLessEqual({d["parent"] for d in defs if "parent" in d}, set(top))
+
     def test_prime_subsets(self):
         self.assertEqual(len(self.children), 22)
         primes = self.numbers("prime")

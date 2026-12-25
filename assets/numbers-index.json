@@ -1,10 +1,11 @@
 {
- "generatedAt": "2026-12-25T14:41:07",
+ "generatedAt": "2026-12-25T17:01:13",
  "filters": {
   "lore": [
    {
     "key": "numerology",
-    "label": "数秘・エンジェル"
+    "label": "数秘・エンジェル",
+    "hidden": true
    },
    {
     "key": "gematria",
@@ -57,120 +58,177 @@
     "label": "奇数"
    },
    {
+    "key": "group_science",
+    "label": "科学・技術"
+   },
+   {
+    "key": "group_divisor",
+    "label": "約数・因数"
+   },
+   {
+    "key": "group_figurate",
+    "label": "図形数"
+   },
+   {
+    "key": "group_sequence",
+    "label": "数列・数え上げ"
+   },
+   {
+    "key": "group_formula",
+    "label": "式の形"
+   },
+   {
+    "key": "group_digits",
+    "label": "桁・並び"
+   },
+   {
+    "key": "group_other",
+    "label": "その他"
+   },
+   {
     "key": "isotope",
-    "label": "核種（質量数）"
+    "label": "核種（質量数）",
+    "parent": "group_science"
    },
    {
     "key": "wavelength",
-    "label": "レーザー波長"
+    "label": "レーザー波長",
+    "parent": "group_science"
    },
    {
     "key": "absorption_band",
-    "label": "分子の吸収帯"
+    "label": "分子の吸収帯",
+    "parent": "group_science"
    },
    {
     "key": "water_properties",
-    "label": "水の物性"
+    "label": "水の物性",
+    "parent": "group_science"
    },
    {
     "key": "nuclear_shell",
-    "label": "原子核の殻構造"
+    "label": "原子核の殻構造",
+    "parent": "group_science"
    },
    {
     "key": "messier",
-    "label": "メシエ天体"
+    "label": "メシエ天体",
+    "parent": "group_science"
    },
    {
     "key": "pregnancy_duration",
-    "label": "妊娠期間"
+    "label": "妊娠期間",
+    "parent": "group_science"
    },
    {
     "key": "ic_part_numbers",
-    "label": "IC型番"
+    "label": "IC型番",
+    "parent": "group_science"
    },
    {
     "key": "critical_point",
-    "label": "臨界点"
+    "label": "臨界点",
+    "parent": "group_science"
    },
    {
     "key": "density",
-    "label": "密度"
+    "label": "密度",
+    "parent": "group_science"
    },
    {
     "key": "temperature_fixed_point",
-    "label": "温度定点"
+    "label": "温度定点",
+    "parent": "group_science"
    },
    {
     "key": "inch_dimension",
-    "label": "インチ由来の寸法"
+    "label": "インチ由来の寸法",
+    "parent": "group_science"
    },
    {
     "key": "sports_dimension",
-    "label": "競技の寸法"
+    "label": "競技の寸法",
+    "parent": "group_science"
    },
    {
     "key": "distance_unit",
-    "label": "距離の単位"
+    "label": "距離の単位",
+    "parent": "group_science"
    },
    {
     "key": "unit_conversion",
-    "label": "単位の基準表示"
+    "label": "単位の基準表示",
+    "parent": "group_science"
    },
    {
     "key": "clock_frequency",
-    "label": "原子時計の遷移"
+    "label": "原子時計の遷移",
+    "parent": "group_science"
    },
    {
     "key": "square",
-    "label": "平方数"
+    "label": "平方数",
+    "parent": "group_figurate"
    },
    {
     "key": "cube",
-    "label": "立方数"
+    "label": "立方数",
+    "parent": "group_figurate"
    },
    {
     "key": "triangular",
-    "label": "三角数"
+    "label": "三角数",
+    "parent": "group_figurate"
    },
    {
     "key": "fibonacci",
-    "label": "フィボナッチ数"
+    "label": "フィボナッチ数",
+    "parent": "group_sequence"
    },
    {
     "key": "mersenne",
-    "label": "メルセンヌ数"
+    "label": "メルセンヌ数",
+    "parent": "group_formula"
    },
    {
     "key": "perfect",
-    "label": "完全数"
+    "label": "完全数",
+    "parent": "group_divisor"
    },
    {
     "key": "abundant",
-    "label": "過剰数"
+    "label": "過剰数",
+    "parent": "group_divisor"
    },
    {
     "key": "deficient",
-    "label": "不足数"
+    "label": "不足数",
+    "parent": "group_divisor"
    },
    {
     "key": "semiprime",
-    "label": "半素数"
+    "label": "半素数",
+    "parent": "group_divisor"
    },
    {
     "key": "sphenic",
-    "label": "楔数"
+    "label": "楔数",
+    "parent": "group_divisor"
    },
    {
     "key": "harshad",
-    "label": "ハーシャッド数"
+    "label": "ハーシャッド数",
+    "parent": "group_digits"
    },
    {
     "key": "happy",
-    "label": "ハッピー数"
+    "label": "ハッピー数",
+    "parent": "group_digits"
    },
    {
     "key": "palindrome",
-    "label": "回文数"
+    "label": "回文数",
+    "parent": "group_digits"
    },
    {
     "key": "palindromic_prime",
@@ -199,199 +257,248 @@
    },
    {
     "key": "highly_composite",
-    "label": "高度合成数"
+    "label": "高度合成数",
+    "parent": "group_divisor"
    },
    {
     "key": "factorial",
-    "label": "階乗数"
+    "label": "階乗数",
+    "parent": "group_sequence"
    },
    {
     "key": "lucas",
-    "label": "リュカ数"
+    "label": "リュカ数",
+    "parent": "group_sequence"
    },
    {
     "key": "pell",
-    "label": "ペル数"
+    "label": "ペル数",
+    "parent": "group_sequence"
    },
    {
     "key": "catalan",
-    "label": "カタラン数"
+    "label": "カタラン数",
+    "parent": "group_sequence"
    },
    {
     "key": "polygonal",
-    "label": "多角数"
+    "label": "多角数",
+    "parent": "group_figurate"
    },
    {
     "key": "centered_polygonal",
-    "label": "中心つき多角数"
+    "label": "中心つき多角数",
+    "parent": "group_figurate"
    },
    {
     "key": "pronic",
-    "label": "矩形数"
+    "label": "矩形数",
+    "parent": "group_figurate"
    },
    {
     "key": "tetrahedral",
-    "label": "三角錐数"
+    "label": "三角錐数",
+    "parent": "group_figurate"
    },
    {
     "key": "square_pyramidal",
-    "label": "四角錐数"
+    "label": "四角錐数",
+    "parent": "group_figurate"
    },
    {
     "key": "pentagonal_pyramidal",
-    "label": "五角錐数"
+    "label": "五角錐数",
+    "parent": "group_figurate"
    },
    {
     "key": "pentatope",
-    "label": "五胞体数"
+    "label": "五胞体数",
+    "parent": "group_figurate"
    },
    {
     "key": "stella_octangula",
-    "label": "星型八面体数"
+    "label": "星型八面体数",
+    "parent": "group_figurate"
    },
    {
     "key": "cake",
-    "label": "ケーキ数"
+    "label": "ケーキ数",
+    "parent": "group_figurate"
    },
    {
     "key": "lucky",
-    "label": "幸運数"
+    "label": "幸運数",
+    "parent": "group_other"
    },
    {
     "key": "ulam",
-    "label": "ウラム数"
+    "label": "ウラム数",
+    "parent": "group_other"
    },
    {
     "key": "smith",
-    "label": "スミス数"
+    "label": "スミス数",
+    "parent": "group_digits"
    },
    {
     "key": "narcissistic",
-    "label": "ナルシシスト数"
+    "label": "ナルシシスト数",
+    "parent": "group_digits"
    },
    {
     "key": "zuckerman",
-    "label": "ズッカーマン数"
+    "label": "ズッカーマン数",
+    "parent": "group_digits"
    },
    {
     "key": "powerful",
-    "label": "多冪数"
+    "label": "多冪数",
+    "parent": "group_divisor"
    },
    {
     "key": "achilles",
-    "label": "アキレス数"
+    "label": "アキレス数",
+    "parent": "group_divisor"
    },
    {
     "key": "proth",
-    "label": "プロス数"
+    "label": "プロス数",
+    "parent": "group_formula"
    },
    {
     "key": "leyland",
-    "label": "レイランド数"
+    "label": "レイランド数",
+    "parent": "group_formula"
    },
    {
     "key": "hamming",
-    "label": "ハミング数"
+    "label": "ハミング数",
+    "parent": "group_divisor"
    },
    {
     "key": "kaprekar",
-    "label": "カプレカ数"
+    "label": "カプレカ数",
+    "parent": "group_digits"
    },
    {
     "key": "semiperfect",
-    "label": "疑似完全数"
+    "label": "疑似完全数",
+    "parent": "group_divisor"
    },
    {
     "key": "perfect_totient",
-    "label": "完全トーシェント数"
+    "label": "完全トーシェント数",
+    "parent": "group_divisor"
    },
    {
     "key": "harmonic_divisor",
-    "label": "調和数（オア数）"
+    "label": "調和数（オア数）",
+    "parent": "group_divisor"
    },
    {
     "key": "superabundant",
-    "label": "超過剰数"
+    "label": "超過剰数",
+    "parent": "group_divisor"
    },
    {
     "key": "totient_value",
-    "label": "トーシェント数"
+    "label": "トーシェント数",
+    "parent": "group_divisor"
    },
    {
     "key": "factorion",
-    "label": "ファクトリオン"
+    "label": "ファクトリオン",
+    "parent": "group_digits"
    },
    {
     "key": "alt_factorial",
-    "label": "交互階乗"
+    "label": "交互階乗",
+    "parent": "group_sequence"
    },
    {
     "key": "bell",
-    "label": "ベル数"
+    "label": "ベル数",
+    "parent": "group_sequence"
    },
    {
     "key": "motzkin",
-    "label": "モツキン数"
+    "label": "モツキン数",
+    "parent": "group_sequence"
    },
    {
     "key": "derangement",
-    "label": "モンモール数"
+    "label": "モンモール数",
+    "parent": "group_sequence"
    },
    {
     "key": "euler_number",
-    "label": "オイラー数"
+    "label": "オイラー数",
+    "parent": "group_sequence"
    },
    {
     "key": "tangent_number",
-    "label": "タンジェント数"
+    "label": "タンジェント数",
+    "parent": "group_sequence"
    },
    {
     "key": "fermat",
-    "label": "フェルマー数"
+    "label": "フェルマー数",
+    "parent": "group_formula"
    },
    {
     "key": "euclid",
-    "label": "ユークリッド数"
+    "label": "ユークリッド数",
+    "parent": "group_formula"
    },
    {
     "key": "kummer",
-    "label": "クンマー数"
+    "label": "クンマー数",
+    "parent": "group_formula"
    },
    {
     "key": "cullen",
-    "label": "カレン数"
+    "label": "カレン数",
+    "parent": "group_formula"
    },
    {
     "key": "woodall",
-    "label": "ウッダル数"
+    "label": "ウッダル数",
+    "parent": "group_formula"
    },
    {
     "key": "carol",
-    "label": "キャロル数"
+    "label": "キャロル数",
+    "parent": "group_formula"
    },
    {
     "key": "kynea",
-    "label": "キネア数"
+    "label": "キネア数",
+    "parent": "group_formula"
    },
    {
     "key": "thabit",
-    "label": "サービット数"
+    "label": "サービット数",
+    "parent": "group_formula"
    },
    {
     "key": "tribonacci",
-    "label": "トリボナッチ数"
+    "label": "トリボナッチ数",
+    "parent": "group_sequence"
    },
    {
     "key": "tetranacci",
-    "label": "テトラナッチ数"
+    "label": "テトラナッチ数",
+    "parent": "group_sequence"
    },
    {
     "key": "jacobsthal",
-    "label": "ヤーコプスタール数"
+    "label": "ヤーコプスタール数",
+    "parent": "group_sequence"
    },
    {
     "key": "perrin",
-    "label": "ペラン数"
+    "label": "ペラン数",
+    "parent": "group_sequence"
    },
    {
     "key": "pythagorean_prime",
@@ -455,23 +562,28 @@
    },
    {
     "key": "brazilian",
-    "label": "ブラジル数"
+    "label": "ブラジル数",
+    "parent": "group_digits"
    },
    {
     "key": "odd_fibonacci_pseudoprime",
-    "label": "フィボナッチ擬素数（奇数）"
+    "label": "フィボナッチ擬素数（奇数）",
+    "parent": "group_other"
    },
    {
     "key": "nontotient",
-    "label": "ノントーシェント数"
+    "label": "ノントーシェント数",
+    "parent": "group_divisor"
    },
    {
     "key": "twin_prime_product",
-    "label": "双子素数の積"
+    "label": "双子素数の積",
+    "parent": "group_divisor"
    },
    {
     "key": "requires_four_squares",
-    "label": "3平方数の和で表せない数"
+    "label": "3平方数の和で表せない数",
+    "parent": "group_other"
    },
    {
     "key": "wieferich_prime",
@@ -485,39 +597,48 @@
    },
    {
     "key": "carmichael",
-    "label": "カーマイケル数"
+    "label": "カーマイケル数",
+    "parent": "group_other"
    },
    {
     "key": "friedman",
-    "label": "フリードマン数"
+    "label": "フリードマン数",
+    "parent": "group_digits"
    },
    {
     "key": "vampire",
-    "label": "ヴァンパイア数"
+    "label": "ヴァンパイア数",
+    "parent": "group_digits"
    },
    {
     "key": "keith",
-    "label": "キース数"
+    "label": "キース数",
+    "parent": "group_digits"
    },
    {
     "key": "weird",
-    "label": "不思議数"
+    "label": "不思議数",
+    "parent": "group_divisor"
    },
    {
     "key": "giuga",
-    "label": "ジューガ数"
+    "label": "ジューガ数",
+    "parent": "group_other"
    },
    {
     "key": "amicable",
-    "label": "友愛数"
+    "label": "友愛数",
+    "parent": "group_divisor"
    },
    {
     "key": "betrothed",
-    "label": "婚約数（準友愛数）"
+    "label": "婚約数（準友愛数）",
+    "parent": "group_divisor"
    },
    {
     "key": "taxicab_two",
-    "label": "タクシー数 Ta(2)"
+    "label": "タクシー数 Ta(2)",
+    "parent": "group_other"
    },
    {
     "key": "pierpont_prime",
@@ -536,7 +657,8 @@
    },
    {
     "key": "constructible_polygon",
-    "label": "作図可能な正多角形の辺数"
+    "label": "作図可能な正多角形の辺数",
+    "parent": "group_other"
    }
   ]
  },

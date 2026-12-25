@@ -426,7 +426,7 @@ pre {
 	accent-color: var(--accent);
 }
 
-#prime-types {
+.subtypes {
 	flex: 1 0 100%;
 	min-width: 0;
 	box-sizing: border-box;
@@ -437,7 +437,7 @@ pre {
 	background: var(--soft, var(--accent-soft));
 }
 
-#prime-types legend {
+.subtypes legend {
 	color: var(--accent);
 	font-size: 0.82rem;
 	font-weight: 700;
@@ -557,6 +557,11 @@ pre {
 
 	.filter-scroll {
 		max-height: clamp(5rem, 16vh, 9rem);
+	}
+
+	/* 小分類を開いている間は、数行は見える高さにする。 */
+	.filter-scroll:has(.subtypes:not([hidden])) {
+		max-height: 40vh;
 	}
 
 	.doc-scroll {

@@ -27,7 +27,8 @@ OUTPUT_PATH = ROOT / "assets" / "numbers-index.json"
 
 # ビューアーのチップ表示順（いわれカテゴリ）
 LORE_FILTER_DEFS = [
-    {"key": "numerology", "label": "数秘・エンジェル"},
+    # 全ページに付くので絞り込みにならない。定義は検索語のために残し、チップは出さない。
+    {"key": "numerology", "label": "数秘・エンジェル", "hidden": True},
     {"key": "gematria", "label": "ゲマトリア"},
     {"key": "kikkyo", "label": "吉凶・忌み数"},
     {"key": "folklore", "label": "伝承・神話・名数"},
@@ -37,6 +38,30 @@ LORE_FILTER_DEFS = [
     {"key": "fiction", "label": "創作作品"},
 ]
 
+# 性質カテゴリの大分類。基本の分類（特殊・素数・合成数・偶数・奇数）以外のチップは、
+# 素数の子（"parent": "prime"）か、ここに挙げた大分類のどれかに入れる。
+PROPERTY_GROUPS = {
+    "group_science": ("科学・技術", list(gen.SCIENCE_FILTER_LABELS)),
+    "group_divisor": ("約数・因数", (
+        "perfect abundant deficient semiperfect weird amicable betrothed harmonic_divisor "
+        "highly_composite superabundant semiprime sphenic powerful achilles perfect_totient "
+        "totient_value nontotient twin_prime_product hamming").split()),
+    "group_figurate": ("図形数", (
+        "square cube triangular polygonal centered_polygonal pronic tetrahedral square_pyramidal "
+        "pentagonal_pyramidal pentatope stella_octangula cake").split()),
+    "group_sequence": ("数列・数え上げ", (
+        "fibonacci lucas pell tribonacci tetranacci jacobsthal perrin catalan bell motzkin "
+        "derangement factorial alt_factorial euler_number tangent_number").split()),
+    "group_formula": ("式の形", (
+        "mersenne fermat proth cullen woodall carol kynea thabit leyland euclid kummer").split()),
+    "group_digits": ("桁・並び", (
+        "harshad happy palindrome smith narcissistic zuckerman kaprekar factorion brazilian "
+        "friedman vampire keith").split()),
+    "group_other": ("その他", (
+        "lucky ulam carmichael giuga odd_fibonacci_pseudoprime requires_four_squares "
+        "constructible_polygon taxicab_two").split()),
+}
+
 # ビューアーのチップ表示順（性質カテゴリ）。
 # 先頭は分類・偶奇、続いて古典フラグ、その後に拡張フラグ（フラグの解説と対応）。
 PROPERTY_FILTER_DEFS = [
@@ -45,6 +70,7 @@ PROPERTY_FILTER_DEFS = [
     {"key": "composite", "label": "合成数"},
     {"key": "even", "label": "偶数"},
     {"key": "odd", "label": "奇数"},
+    *({"key": key, "label": label} for key, (label, _) in PROPERTY_GROUPS.items()),
     *({"key": key, "label": label} for key, label in gen.SCIENCE_FILTER_LABELS.items()),
     {"key": "square", "label": "平方数"},
     {"key": "cube", "label": "立方数"},
@@ -147,6 +173,11 @@ PROPERTY_FILTER_DEFS = [
     {"key": "leyland_prime", "parent": "prime", "label": "レイランド素数"},
     {"key": "constructible_polygon", "label": "作図可能な正多角形の辺数"},
 ]
+
+_PARENT_OF = {key: group for group, (_, keys) in PROPERTY_GROUPS.items() for key in keys}
+for _def in PROPERTY_FILTER_DEFS:
+    if _def["key"] in _PARENT_OF:
+        _def["parent"] = _PARENT_OF[_def["key"]]
 
 # math_flag_details のフラグ名 → propertyFilters キー
 FLAG_NAME_TO_KEY = {
