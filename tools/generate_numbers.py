@@ -1687,6 +1687,9 @@ SCIENCE_FILTER_LABELS = {
     "density": "密度",
     "temperature_fixed_point": "温度定点",
     "inch_dimension": "インチ由来の寸法",
+    "sports_dimension": "競技の寸法",
+    "distance_unit": "距離の単位",
+    "clock_frequency": "原子時計の遷移",
 }
 
 

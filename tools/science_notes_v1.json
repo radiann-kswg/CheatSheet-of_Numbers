@@ -87,7 +87,25 @@
     "nist_h130_lumber": ["NIST Handbook 130 §2.10 表1（製造時の最小仕上げ寸法）","https://www.nist.gov/document/00-20-h130-iv-b-final-7pdf#page=24"],
     "nist_lumber": ["NIST「Nailing Down Lumber Standards」","https://www.nist.gov/pml/about-pml/pml-working-you/pml-working-you-archives/nailing-down-lumber-standards"],
     "sanwa_eia": ["サンワサプライ「サーバーラック EIA規格について」","https://www.sanwa.co.jp/product/desk_rack/server/server_select_eia.html"],
-    "racksolutions_eia": ["RackSolutions「What is EIA-310?」","https://help.racksolutions.com/hc/en-us/articles/10431608060692-What-is-EIA-310"]
+    "racksolutions_eia": ["RackSolutions「What is EIA-310?」","https://help.racksolutions.com/hc/en-us/articles/10431608060692-What-is-EIA-310"],
+    "ifab_field": ["IFAB・サッカー競技規則 第1条","https://www.theifab.com/laws/latest/the-field-of-play/"],
+    "nfl_rules": ["NFL・2025 Official Playing Rules 第1条","https://media.nfl.com/content/dam/communications/Official%20Playing%20Rules/2025%20Official%20Playing%20Rules.pdf#page=4"],
+    "mlb_field": ["MLB・Field Dimensions","https://www.mlb.com/official-information/basics/field"],
+    "nba_rule1": ["NBA・Rule No. 1","https://official.nba.com/rule-no-1-court-dimensions-equipment/"],
+    "nba_court": ["Dimensions.com・Basketball Court","https://www.dimensions.com/element/basketball-court"],
+    "icc_pitch": ["ICC・男子テストマッチ競技条件 第6条","https://www.icc-cricket.com/news/mens-test-match-clause-6-the-pitch"],
+    "usga_hole": ["USGA・ゴルフ規則 用語の定義（旧版）","https://www.usga.org/etc/designs/usga/content/rule-book/rule-14253.html"],
+    "usga_ball": ["USGA・用具規則（ボールの大きさ）","https://www.usga.org/custom-search-pages/rules/equipment-rules/rule-14611.html"],
+    "wa_marathon": ["World Athletics・マラソン","https://worldathletics.org/disciplines/road-running-event/marathon"],
+    "wa_110h": ["World Athletics・110 mハードル","https://worldathletics.org/disciplines/hurdles/110-metres-hurdles"],
+    "itf_tennis": ["ITF・Rules of Tennis 2026 第1条","https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf"],
+    "usbc_manual": ["USBC・Equipment Specifications and Certifications Manual","https://bowl.com/getmedia/7b8b2ee2-cd3a-4fe1-ba31-1389d8fc9bbf/es_manual.pdf"],
+    "nhl_rink": ["NHL・リンクの寸法と標示","https://www.nhl.com/kraken/news/dimensions-and-markings-of-regulation-ice-sheets-322765100"],
+    "wdf_rules": ["WDF・競技規則 第6条（2018年版）","https://site.dartswdf.com/wp-content/uploads/2020/05/2018-02-28_WDF_Playing_and_Tournament_Rules_rev20.pdf"],
+    "faa_gen26": ["FAA・AIP GEN 2.6（換算表）","https://www.faa.gov/Air_traffic/publications/atpubs/aip_html/part1_gen_section_2.6.html"],
+    "th229_prl": ["Tiedau ほか「Laser Excitation of the Th-229 Nucleus」（2024年）","https://doi.org/10.1103/PhysRevLett.132.182501"],
+    "th229_sr87": ["Zhang ほか「Frequency ratio of the 229mTh nuclear isomeric transition and the 87Sr atomic clock」（2024年）","https://arxiv.org/abs/2406.18719"],
+    "sr87_bipm": ["BIPM・ストロンチウム87の推奨周波数（2025年）","https://www.bipm.org/documents/20126/288515313/87Sr_429THz_2025/bbd827f7-3e1e-5fbe-6bd8-0eadd9b5b674"]
   },
   "entries": {
     "0": [
@@ -232,7 +250,9 @@
       {"issue": 20, "category": "absorption_band", "text": "酸素分子の近赤外吸収帯の一つは約 $1.06\\,\\mathrm{\\mu m}$ で、その個々の吸収線の強度や広がりが測定されている。[1.27 µm帯](127.md) と合わせて、[629 nmのγ帯](../6xx/629.md) より長い波長に現れる酸素の吸収例である。", "sources": ["o2shortinfrared", "o2a"]}
     ],
     "110": [
-      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ110（M110）はアンドロメダ銀河の伴銀河で、NGC側では [205](../2xx/205.md) に当たる。", "sources": ["openngc", "m32"]}
+      {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ110（M110）はアンドロメダ銀河の伴銀河で、NGC側では [205](../2xx/205.md) に当たる。", "sources": ["openngc", "m32"]},
+      {"issue": 44, "category": "sports_dimension", "text": "サッカーのペナルティーマークはゴールの中央から 12 yd ＝ 10.9728 m で、有効数字3桁では 11.0 m。競技規則の併記値は 11 m。テニスのダブルスコートの幅 36 ft も [同じ長さ](../10xx/1097.md)。", "sources": ["ifab_field", "itf_tennis"]},
+      {"issue": 44, "category": "sports_dimension", "text": "アメリカンフットボール（NFL）のフィールドは、エンドゾーンを含む長さが 360 ft ＝ 109.728 m で、有効数字3桁では 110 m。幅は [160 ft](../4xx/488.md)、ゴールライン間は [100 yd](../9xx/914.md)。", "sources": ["nfl_rules"]}
     ],
     "126": [
       {"issue": 26, "category": "nuclear_shell", "text": "126は [鉛208](../2xx/208.md) の中性子数。陽子数82とともに殻が閉じるため、鉛208は二重魔法核になる。", "sources": ["jlab_calcium", "nuclear_shell"]}
@@ -262,7 +282,8 @@
       {"issue": 3, "category": "messier", "text": "NGC 224 のメシエ番号は M31。", "sources": ["openngc"]}
     ],
     "237": [
-      {"issue": 3, "category": "wavelength", "text": "Nd:YAGレーザーの [946 nm](../9xx/946.md) 発振線の第4高調波は約237 nmの紫外光。公称基本波長から計算すると946÷4＝236.5 nm。", "sources": ["nd946"]}
+      {"issue": 3, "category": "wavelength", "text": "Nd:YAGレーザーの [946 nm](../9xx/946.md) 発振線の第4高調波は約237 nmの紫外光。公称基本波長から計算すると946÷4＝236.5 nm。", "sources": ["nd946"]},
+      {"issue": 44, "category": "sports_dimension", "text": "スティールダーツでは、投げる線（オッキ）からボードの面の真下まで水平に 2.37 m。7 ft 9¼ in ＝ 2.36855 m に当たる。ブルの高さは [1.73 m](../1xx/173.md)。", "sources": ["wdf_rules"]}
     ],
     "247": [
       {"issue": 3, "category": "ngc", "text": "NGC 247 は星がまばらな領域の見た目から「針の穴銀河」（Needle’s Eye Galaxy）とも呼ばれる。", "sources": ["c62"]},
@@ -433,14 +454,18 @@
     ],
     "152": [
       {"issue": 43, "category": "inch_dimension", "text": "広幅PDIP（JEDEC MS-011）の2列の間隔は 0.600 in ＝ 15.24 mm BSC（基準寸法）で、有効数字3桁では 15.2 mm（4桁は [1524](../15xx/1524.md)）。同じ列のピン間 [2.54 mm](../2xx/254.md) の6倍、狭幅の列間隔 [7.62 mm](../7xx/762.md) の2倍。", "sources": ["renesas_pdip24"]},
-      {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の長辺は 6 in ＝ 152.4 mm で、有効数字3桁では 152 mm。短辺は 4 in ＝ 101.6 mm（[102](102.md)）で、プリンターの用紙仕様には 102 × 152 mm と併記される。広幅PDIPの列間隔 15.24 mm と数字列が同じなのは 6 in と 0.6 in の換算だからで、長さは10倍違う。", "sources": ["epson_paper"]}
+      {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の長辺は 6 in ＝ 152.4 mm で、有効数字3桁では 152 mm。短辺は 4 in ＝ 101.6 mm（[102](102.md)）で、プリンターの用紙仕様には 102 × 152 mm と併記される。広幅PDIPの列間隔 15.24 mm と数字列が同じなのは 6 in と 0.6 in の換算だからで、長さは10倍違う。", "sources": ["epson_paper"]},
+      {"issue": 44, "category": "sports_dimension", "text": "NBA のコートの幅は 50 ft ＝ 15.24 m で、有効数字3桁では 15.2 m。長さは [94 ft](../2xx/287.md)。PDIP の列間隔 15.24 mm と数字列が同じなのは、600 in と 0.600 in の関係にあるためで、由来は別。", "sources": ["nba_court"]}
     ],
     "1524": [
       {"issue": 43, "category": "inch_dimension", "text": "広幅PDIP（JEDEC MS-011）の列間隔 0.600 in ＝ 15.24 mm を有効数字4桁で読んだ数字列。3桁では [152](../1xx/152.md)。", "sources": ["renesas_pdip24"]},
-      {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の長辺 6 in ＝ 152.4 mm を有効数字4桁で読んだ数字列。短辺は [101.6 mm](../10xx/1016.md)。PDIPの 15.24 mm とは長さが10倍違う。", "sources": ["epson_paper"]}
+      {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の長辺 6 in ＝ 152.4 mm を有効数字4桁で読んだ数字列。短辺は [101.6 mm](../10xx/1016.md)。PDIPの 15.24 mm とは長さが10倍違う。", "sources": ["epson_paper"]},
+      {"issue": 44, "category": "sports_dimension", "text": "NBA のコートの幅 50 ft ＝ 15.24 m を有効数字4桁で読んだ数字列。3桁では [152](../1xx/152.md)。", "sources": ["nba_court"]},
+      {"issue": 44, "category": "distance_unit", "text": "航空の高度に使うフィートでは、5,000 ft ＝ 1,524 m ちょうど。1 ft ＝ 0.3048 m と定義されているため端数が出ない。", "sources": ["faa_gen26"]}
     ],
     "102": [
-      {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の短辺は 4 in ＝ 101.6 mm で、有効数字3桁では 102 mm（4桁は [1016](../10xx/1016.md)）。長辺は 6 in ＝ 152.4 mm（[152](152.md)）。プリンターの用紙仕様には 102 × 152 mm と併記される。", "sources": ["epson_paper"]}
+      {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の短辺は 4 in ＝ 101.6 mm で、有効数字3桁では 102 mm（4桁は [1016](../10xx/1016.md)）。長辺は 6 in ＝ 152.4 mm（[152](152.md)）。プリンターの用紙仕様には 102 × 152 mm と併記される。", "sources": ["epson_paper"]},
+      {"issue": 44, "category": "sports_dimension", "text": "ゴルフのホールの深さは 4 in ＝ 101.6 mm 以上で、有効数字3桁では 102 mm。直径は [4¼ in](../1xx/108.md)。", "sources": ["usga_hole"]}
     ],
     "1016": [
       {"issue": 43, "category": "inch_dimension", "text": "4×6 in の写真用紙の短辺 4 in ＝ 101.6 mm を有効数字4桁で読んだ数字列。3桁では [102](../1xx/102.md)、長辺は [152.4 mm](../15xx/1524.md)。", "sources": ["epson_paper"]}
@@ -483,6 +508,106 @@
     ],
     "445": [
       {"issue": 43, "category": "inch_dimension", "text": "19インチラックの高さの単位 1U は 1.75 in ＝ 44.45 mm。44.4 mm と 44.5 mm の中点なので、有効数字3桁に四捨五入すると 44.5 mm。機器の前面パネルの幅は 19 in（[482.6 mm](483.md)）。", "sources": ["sanwa_eia", "racksolutions_eia"]}
+    ],
+    "732": [
+      {"issue": 44, "category": "sports_dimension", "text": "サッカーのゴールの内幅は 8 yd ＝ 7.3152 m で、競技規則の併記値は 7.32 m。高さは [8 ft](../2xx/244.md)。", "sources": ["ifab_field"]}
+    ],
+    "244": [
+      {"issue": 44, "category": "sports_dimension", "text": "サッカーのゴールの高さ（クロスバーの下端まで）は 8 ft ＝ 2.4384 m で、競技規則の併記値は 2.44 m。幅は [8 yd](../7xx/732.md) なので、幅と高さの比はちょうど 3：1。", "sources": ["ifab_field"]}
+    ],
+    "914": [
+      {"issue": 44, "category": "sports_dimension", "text": "サッカーのセンターサークルの半径は 10 yd。厳密に換算すると 9.144 m で有効数字3桁では 9.14 m だが、競技規則の併記値は [9.15 m](../9xx/915.md)。陸上の男子110 mハードルは同じ 10 yd の間隔を [9.14 m](../13xx/1372.md) と定める。", "sources": ["ifab_field", "wa_110h"]},
+      {"issue": 44, "category": "sports_dimension", "text": "アメリカンフットボール（NFL）のゴールライン間は 100 yd ＝ 91.44 m で、有効数字3桁では 91.4 m。両端のエンドゾーンを含めると [120 yd](../1xx/110.md)。", "sources": ["nfl_rules"]}
+    ],
+    "915": [
+      {"issue": 44, "category": "sports_dimension", "text": "サッカーの競技規則は、センターサークルの半径 10 yd に 9.15 m を併記する。厳密な換算値 [9.144 m](../9xx/914.md) を四捨五入した 9.14 m とは異なる、規則上の値。", "sources": ["ifab_field"]}
+    ],
+    "549": [
+      {"issue": 44, "category": "sports_dimension", "text": "サッカーのゴールエリアは、ゴールポストから左右とフィールド側へ 6 yd ずつ取る。換算すると 5.4864 m で有効数字3桁では 5.49 m、競技規則の併記値は 5.5 m。ペナルティーエリアは [18 yd](../1xx/165.md)。", "sources": ["ifab_field"]}
+    ],
+    "165": [
+      {"issue": 44, "category": "sports_dimension", "text": "サッカーのペナルティーエリアは、ゴールポストから左右とフィールド側へ 18 yd ずつ取る。換算すると 16.4592 m で、競技規則の併記値は 16.5 m。ゴールエリアの [6 yd](../5xx/549.md) の3倍。", "sources": ["ifab_field"]}
+    ],
+    "1097": [
+      {"issue": 44, "category": "sports_dimension", "text": "テニスのダブルスコートの幅は 36 ft ＝ 10.9728 m で、競技規則の併記値は 10.97 m。サッカーのペナルティーマークまでの [12 yd](../1xx/110.md) と同じ長さ。", "sources": ["itf_tennis"]}
+    ],
+    "488": [
+      {"issue": 44, "category": "sports_dimension", "text": "アメリカンフットボール（NFL）のフィールドの幅は 160 ft ＝ 48.768 m で、有効数字3桁では 48.8 m。長さはエンドゾーンを含めて [360 ft](../1xx/110.md)。", "sources": ["nfl_rules"]}
+    ],
+    "184": [
+      {"issue": 44, "category": "sports_dimension", "text": "野球の投手板から本塁の後端までは 60 ft 6 in ＝ 18.4404 m で、有効数字3桁では 18.4 m。塁間は [90 ft](../2xx/274.md)。", "sources": ["mlb_field"]}
+    ],
+    "274": [
+      {"issue": 44, "category": "sports_dimension", "text": "野球の内野は一辺 90 ft ＝ 27.432 m の正方形で、有効数字3桁では 27.4 m。投手板から本塁の後端までは [60 ft 6 in](../1xx/184.md)。", "sources": ["mlb_field"]}
+    ],
+    "305": [
+      {"issue": 44, "category": "sports_dimension", "text": "NBA のリングの高さは、床から上端まで 10 ft ＝ 3.048 m で、有効数字3桁では 3.05 m。", "sources": ["nba_rule1"]}
+    ],
+    "287": [
+      {"issue": 44, "category": "sports_dimension", "text": "NBA のコートの長さは 94 ft ＝ 28.6512 m で、有効数字3桁では 28.7 m。幅は [50 ft](../1xx/152.md)。", "sources": ["nba_court"]}
+    ],
+    "724": [
+      {"issue": 44, "category": "sports_dimension", "text": "NBA の3ポイントラインの円弧は、リングの中心から 23 ft 9 in ＝ 7.239 m で、有効数字3桁では 7.24 m。フリースローラインは [15 ft](../4xx/457.md)。", "sources": ["nba_rule1"]}
+    ],
+    "457": [
+      {"issue": 44, "category": "sports_dimension", "text": "NBA のフリースローラインは、バックボードの面から 15 ft ＝ 4.572 m で、有効数字3桁では 4.57 m。3ポイントラインの円弧は [23 ft 9 in](../7xx/724.md)。", "sources": ["nba_rule1"]}
+    ],
+    "201": [
+      {"issue": 44, "category": "sports_dimension", "text": "クリケットのピッチの長さは 22 yd ＝ 20.1168 m で、有効数字3桁では 20.1 m。国際クリケット評議会（ICC）の競技条件の併記値は 20.12 m。", "sources": ["icc_pitch"]}
+    ],
+    "108": [
+      {"issue": 44, "category": "sports_dimension", "text": "ゴルフのホールの直径は 4¼ in ＝ 107.95 mm で、規則の併記値は 108 mm。深さは [4 in 以上](../1xx/102.md)。", "sources": ["usga_hole"]}
+    ],
+    "427": [
+      {"issue": 44, "category": "sports_dimension", "text": "ゴルフボールの直径の下限は 1.680 in ＝ 42.672 mm で、有効数字3桁では 42.7 mm。規則の併記値は 42.67 mm。ホールの直径は [4¼ in](../1xx/108.md)。", "sources": ["usga_ball"]}
+    ],
+    "422": [
+      {"issue": 44, "category": "sports_dimension", "text": "マラソンの距離は 42.195 km と定められ、有効数字3桁では 42.2 km。1908年ロンドン五輪に由来する 26 mi 385 yd を厳密に換算すると 42.194988 km で、規定値より 12 mm 短い。", "sources": ["wa_marathon"]}
+    ],
+    "1372": [
+      {"issue": 44, "category": "sports_dimension", "text": "陸上の男子110 mハードルは、スタートから第1ハードルまで 13.72 m。15 yd ＝ 13.716 m に当たる。ハードル間は [9.14 m](../9xx/914.md)（10 yd ＝ 9.144 m）、最後のハードルからゴールまでは [14.02 m](../14xx/1402.md)。", "sources": ["wa_110h"]}
+    ],
+    "1402": [
+      {"issue": 44, "category": "sports_dimension", "text": "陸上の男子110 mハードルは、最後のハードルからゴールまで 14.02 m。[第1ハードルまでの 13.72 m](../13xx/1372.md) と9区間の 9.14 m を引いた残り（110 − 13.72 − 9 × 9.14 ＝ 14.02）に等しい。", "sources": ["wa_110h"]}
+    ],
+    "238": [
+      {"issue": 44, "category": "sports_dimension", "text": "テニスコートの長さは 78 ft ＝ 23.7744 m で、有効数字3桁では 23.8 m。競技規則の併記値は 23.77 m。ダブルスの幅は [36 ft](../10xx/1097.md)。", "sources": ["itf_tennis"]}
+    ],
+    "183": [
+      {"issue": 44, "category": "sports_dimension", "text": "ボウリングのレーンは、ファウルラインから1番ピンの中心まで 60 ft ＝ 18.288 m で、有効数字3桁では 18.3 m（4桁は [1829](../18xx/1829.md)）。", "sources": ["usbc_manual"]}
+    ],
+    "1829": [
+      {"issue": 44, "category": "sports_dimension", "text": "ボウリングのファウルラインから1番ピンの中心までの 60 ft ＝ 18.288 m を有効数字4桁で読んだ数字列。3桁では [183](../1xx/183.md)。", "sources": ["usbc_manual"]}
+    ],
+    "610": [
+      {"issue": 44, "category": "sports_dimension", "text": "北米プロアイスホッケー（NHL）のリンクの長さは 200 ft ＝ 60.96 m で、有効数字3桁では 61.0 m。幅は [85 ft](../2xx/259.md)。", "sources": ["nhl_rink"]}
+    ],
+    "259": [
+      {"issue": 44, "category": "sports_dimension", "text": "北米プロアイスホッケー（NHL）のリンクの幅は 85 ft ＝ 25.908 m で、有効数字3桁では 25.9 m。長さは [200 ft](../6xx/610.md)。", "sources": ["nhl_rink"]}
+    ],
+    "173": [
+      {"issue": 44, "category": "sports_dimension", "text": "スティールダーツのボードは、床からブルの中心まで 1.73 m の高さに掛ける。5 ft 8 in ＝ 1.7272 m に当たる。投げる線までは [2.37 m](../2xx/237.md)。得点の数え方は [501](../5xx/501.md) を参照。", "sources": ["wdf_rules"]}
+    ],
+    "1727": [
+      {"issue": 44, "category": "sports_dimension", "text": "スティールダーツのブルの高さとして知られる 5 ft 8 in ＝ 1.7272 m を有効数字4桁で読んだ数字列。世界ダーツ連盟（WDF）の規則の値は [1.73 m](../1xx/173.md)。", "sources": ["wdf_rules"]}
+    ],
+    "1852": [
+      {"issue": 44, "category": "distance_unit", "text": "1海里は 1,852 m ちょうどで、航空と航海の距離に使う。同じ「マイル」でも、道路などで使う陸上の1マイル（5,280 ft）は 1,609.344 m。海里はヤード・ポンド法の長さから決めた単位ではない。", "sources": ["faa_gen26"]}
+    ],
+    "229": [
+      {"issue": 53, "category": "isotope", "text": "トリウム229の「229」は質量数。2024年に、フッ化カルシウム結晶中の原子核をレーザーで励起したことが報告された。波長は [148.3821(5) nm](../1xx/148.md)、周波数は 2020.409(7) THz。[ストロンチウム87](../0xx/087.md) の原子時計との周波数の比較も同年に発表された。", "sources": ["th229_prl", "th229_sr87"]}
+    ],
+    "148": [
+      {"issue": 53, "category": "wavelength", "text": "[トリウム229](../2xx/229.md) の原子核を励起したレーザー光の波長は 148.3821(5) nm で、有効数字3桁では 148 nm。真空紫外域にあり、質量数とは別の数字。", "sources": ["th229_prl"]}
+    ],
+    "87": [
+      {"issue": 53, "category": "isotope", "text": "ストロンチウム87の「87」は質量数。光格子時計に使われ、時計遷移の波長は約 [698 nm](../6xx/698.md)、周波数は約 [429 THz](../4xx/429.md)。[トリウム229](../2xx/229.md) の核遷移の周波数を測る基準にもなった。", "sources": ["sr87_bipm", "th229_sr87"]}
+    ],
+    "698": [
+      {"issue": 53, "category": "wavelength", "text": "[ストロンチウム87](../0xx/087.md) の原子時計で使う時計遷移の波長は約 698.4457 nm で、有効数字3桁では 698 nm。周波数で表すと約 [429 THz](../4xx/429.md)。", "sources": ["sr87_bipm"]}
+    ],
+    "429": [
+      {"issue": 53, "category": "clock_frequency", "text": "[ストロンチウム87](../0xx/087.md) の時計遷移の推奨周波数は 429 228 004 229 872.992 Hz（約 429 THz、2025年承認）。秒の二次表現の一つで、SI の秒の定義そのものではない。波長では約 [698 nm](../6xx/698.md)。", "sources": ["sr87_bipm"]}
     ]
   }
 }
