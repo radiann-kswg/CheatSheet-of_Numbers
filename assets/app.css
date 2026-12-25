@@ -1,13 +1,28 @@
+/* 研究室PCの端末画面をイメージした配色と組版。CheatSheet 2サイト共通部。 */
 :root {
-	--bg: #f9f6ef;
-	--paper: #fffdf8;
-	--ink: #1f2a38;
-	--muted: #5b6470;
-	--line: #d9d7cf;
-	--accent: #9a3f1f;
-	--accent-soft: #ffe8db;
-	--chip: #f0ece2;
-	--shadow: 0 14px 28px rgba(31, 42, 56, 0.08);
+	color-scheme: light dark;
+	--bg: light-dark(#dbe4f4, #0a101f);
+	--panel: light-dark(#f4f7fd, #111a30);
+	--bar: light-dark(#cbd7f0, #19253f);
+	--ink: light-dark(#14203e, #d8e3ff);
+	--muted: light-dark(#404f77, #9fb0d8);
+	--line: light-dark(#a7b7dc, #2c3b66);
+	/* 入力欄などの枠。背景に対して 3:1 以上を確保する。 */
+	--edge: light-dark(#66769f, #6479b0);
+	--accent: light-dark(#27439b, #94b5ff);
+	--soft: light-dark(#d5e0fa, #203159);
+	--prompt: light-dark(#0b5f68, #6fd3c9);
+	--code: light-dark(#17213d, #060b17);
+	--code-ink: #dce6ff;
+	--mono: "JetBrains Mono", "M PLUS 1 Code", "Noto Sans Math", ui-monospace, "BIZ UDGothic", monospace;
+}
+
+:root[data-theme="light"] {
+	color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
 }
 
 * {
@@ -16,72 +31,322 @@
 
 body {
 	margin: 0;
-	color: var(--ink);
-	background:
-		radial-gradient(circle at 15% -10%, #ffe7bb 0%, transparent 35%),
-		radial-gradient(circle at 96% 8%, #ffc6b5 0%, transparent 40%),
-		var(--bg);
-	font-family: "M PLUS 1p", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, sans-serif;
 	min-height: 100vh;
+	color: var(--ink);
+	/* 走査線は背景だけに敷き、文字の上には重ねない。 */
+	background:
+		repeating-linear-gradient(transparent 0 3px, color-mix(in srgb, var(--line) 16%, transparent) 3px 4px),
+		var(--bg);
+	font-family: var(--mono);
+	font-size: 15px;
+	line-height: 1.7;
+	font-variant-ligatures: none;
+	scrollbar-color: var(--edge) transparent;
 }
 
-.bg-shape {
-	position: fixed;
-	width: 260px;
-	height: 260px;
-	border-radius: 50%;
-	filter: blur(65px);
-	opacity: 0.35;
-	z-index: -1;
-}
-
-.bg-shape-a {
-	background: #ffd575;
-	left: -90px;
-	top: 18%;
-}
-
-.bg-shape-b {
-	background: #ff9f7d;
-	right: -90px;
-	bottom: 10%;
-}
-
-.topbar {
-	padding: 28px 24px 18px;
-	text-align: center;
-}
-
-.topbar h1 {
-	margin: 0;
-	font-family: "Zen Kaku Gothic New", "Yu Gothic UI", system-ui, sans-serif;
-	font-size: clamp(1.5rem, 3vw, 2.2rem);
-}
-
-.topbar p {
-	margin: 8px 0 0;
-	color: var(--muted);
-	font-size: 0.95rem;
-}
-
-.layout {
-	width: min(1280px, 96vw);
-	margin: 0 auto 28px;
-	display: grid;
-	grid-template-columns: 360px minmax(0, 1fr);
-	gap: 16px;
-}
-
+.topbar,
 .sidebar,
 .content {
 	border: 1px solid var(--line);
-	border-radius: 18px;
-	background: var(--paper);
-	box-shadow: var(--shadow);
+	border-radius: 6px;
+	background: var(--panel);
+}
+
+.topbar,
+.layout {
+	width: min(1280px, 96vw);
+	margin-inline: auto;
+}
+
+.topbar {
+	margin-block: 16px 14px;
+	overflow: hidden;
+}
+
+.titlebar {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 12px;
+	border-bottom: 1px solid var(--line);
+	background: var(--bar);
+	color: var(--muted);
+	font-size: 0.8rem;
+}
+
+.theme-switch select {
+	margin-left: 4px;
+}
+
+.masthead {
+	padding: 12px 18px;
+}
+
+.masthead h1 {
+	margin: 0;
+	font-size: clamp(1.15rem, 3.4vw, 1.6rem);
+	line-height: 1.4;
+}
+
+.masthead p {
+	margin: 4px 0 0;
+	color: var(--muted);
+	font-size: 0.86rem;
+}
+
+/* 装飾の記号は読み上げない（"/ """ 非対応のブラウザは1行目を使う）。 */
+.masthead h1::before {
+	content: "$ ";
+	content: "$ " / "";
+	color: var(--prompt);
+}
+
+.masthead p::before {
+	content: "# ";
+	content: "# " / "";
+}
+
+.masthead h1::after {
+	content: "";
+	display: inline-block;
+	width: 0.55em;
+	height: 1.05em;
+	margin-left: 0.3em;
+	vertical-align: text-bottom;
+	background: var(--accent);
+	/* 5回だけ点滅して止まる。 */
+	animation: blink 1s steps(1) 5;
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+.layout {
+	margin-bottom: 24px;
+	display: grid;
+	gap: 14px;
+}
+
+input,
+select,
+button {
+	font: inherit;
+	color: inherit;
+}
+
+input,
+select {
+	border: 1px solid var(--edge);
+	border-radius: 4px;
+	background: var(--bg);
+}
+
+input::placeholder {
+	color: var(--muted);
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
+button {
+	cursor: pointer;
+	transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+button:active {
+	transform: scale(0.97);
+}
+
+.sidebar-head label {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--muted);
+	font-size: 0.82rem;
+}
+
+.sidebar-head label::before {
+	content: "> ";
+	content: "> " / "";
+	color: var(--prompt);
+}
+
+.sidebar-head input {
+	width: 100%;
+	padding: 7px 10px;
+}
+
+.doc-list {
+	list-style: none;
+	margin: 0;
+	padding: 6px;
+}
+
+.doc-list button {
+	position: relative;
+	width: 100%;
+	border: 0;
+	border-radius: 4px;
+	background: transparent;
+	text-align: left;
+	overflow-wrap: anywhere;
+	padding: 7px 8px 7px 24px;
+}
+
+.doc-list button.active {
+	background: var(--soft);
+	color: var(--accent);
+	font-weight: 700;
+}
+
+.doc-list button.active::before {
+	content: "▶";
+	content: "▶" / "";
+	position: absolute;
+	left: 7px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.doc-list button:hover {
+		background: var(--soft);
+	}
+}
+
+.content {
+	min-width: 0;
+}
+
+.doc-view {
+	padding: 16px 24px 24px;
+	overflow-wrap: anywhere;
+}
+
+.doc-view[data-path]::before {
+	content: "$ cat " attr(data-path);
+	content: "$ cat " attr(data-path) / "";
+	display: block;
+	margin: -16px -24px 16px;
+	padding: 4px 16px;
+	border-bottom: 1px solid var(--line);
+	border-radius: 5px 5px 0 0;
+	background: var(--bar);
+	color: var(--muted);
+	font-size: 0.8rem;
+}
+
+.doc-view h1,
+.doc-view h2,
+.doc-view h3 {
+	margin: 1.4em 0 0.5em;
+	line-height: 1.45;
+}
+
+.doc-view h1 {
+	margin-top: 0;
+	padding-bottom: 6px;
+	border-bottom: 2px solid var(--line);
+	font-size: 1.45rem;
+}
+
+.doc-view h2 {
+	font-size: 1.17rem;
+}
+
+.doc-view h3 {
+	font-size: 1.04rem;
+}
+
+.doc-view h2::before {
+	content: "## ";
+	content: "## " / "";
+	color: var(--prompt);
+}
+
+.doc-view h3::before {
+	content: "### ";
+	content: "### " / "";
+	color: var(--prompt);
+}
+
+.doc-view a {
+	color: var(--accent);
+	text-underline-offset: 3px;
+}
+
+.doc-view blockquote {
+	margin: 1em 0;
+	padding: 2px 14px;
+	border-left: 3px solid var(--accent);
+	color: var(--muted);
+}
+
+.doc-view table {
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+.doc-view th,
+.doc-view td {
+	border: 1px solid var(--line);
+	padding: 2px 10px;
+}
+
+.doc-view th {
+	background: var(--bar);
+}
+
+.doc-view code {
+	padding: 0 4px;
+	border-radius: 3px;
+	background: var(--soft);
+	font-family: var(--mono);
+}
+
+pre {
+	overflow: auto;
+	padding: 12px 16px;
+	border: 1px solid var(--line);
+	border-radius: 4px;
+	background: var(--code);
+	color: var(--code-ink);
+	font-family: var(--mono);
+	font-size: 0.87rem;
+	line-height: 1.6;
+}
+
+.doc-view pre code {
+	padding: 0;
+	background: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.masthead h1::after {
+		animation: none;
+	}
+
+	button {
+		transition: none;
+	}
+
+	button:active {
+		transform: none;
+		opacity: 0.7;
+	}
+}
+
+/* ---- Numbers Lore Viewer ---- */
+.layout {
+	grid-template-columns: 360px minmax(0, 1fr);
 }
 
 .sidebar {
-	max-height: calc(100vh - 120px);
+	max-height: calc(100vh - 150px);
 	display: flex;
 	flex-direction: column;
 	overflow: auto;
@@ -91,7 +356,6 @@ body {
 	flex: 0 0 auto;
 	padding: 12px;
 	border-bottom: 1px solid var(--line);
-	background: var(--paper);
 }
 
 .jump-row {
@@ -105,15 +369,15 @@ body {
 	min-width: 0;
 }
 
-.jump-row button {
-	border: 1px solid #c98c78;
-	background: #fff;
-	color: #8c3419;
-	border-radius: 10px;
-	padding: 6px 14px;
-	cursor: pointer;
-	font: inherit;
-	font-size: 0.9rem;
+.jump-row button,
+.sidebar-foot button,
+#more-results {
+	border: 1px solid var(--accent);
+	border-radius: 4px;
+	background: transparent;
+	color: var(--accent);
+	padding: 4px 12px;
+	font-size: 0.85rem;
 	white-space: nowrap;
 }
 
@@ -125,35 +389,20 @@ body {
 	border-bottom: 1px solid var(--line);
 }
 
-.sidebar-head label {
-	display: block;
-	margin-bottom: 8px;
-	color: var(--muted);
-	font-size: 0.85rem;
-}
-
-.sidebar-head input {
-	width: 100%;
-	border: 1px solid var(--line);
-	border-radius: 10px;
-	padding: 10px;
-	font: inherit;
-}
-
 .filter-block {
-	padding: 10px 12px;
+	padding: 8px 12px;
 	border-bottom: 1px dashed var(--line);
 }
 
 .filter-block h2 {
-	margin: 0 0 8px;
-	font-size: 0.95rem;
+	margin: 0 0 6px;
+	font-size: 0.88rem;
 }
 
 .chip-list {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px;
+	gap: 6px;
 }
 
 .chip {
@@ -161,15 +410,20 @@ body {
 	align-items: center;
 	gap: 6px;
 	border: 1px solid var(--line);
-	border-radius: 999px;
-	background: var(--chip);
-	padding: 6px 10px;
-	font-size: 0.83rem;
+	border-radius: 4px;
+	padding: 2px 8px;
+	font-size: 0.79rem;
 	cursor: pointer;
+}
+
+.chip:has(input:checked) {
+	border-color: var(--accent);
+	background: var(--soft);
 }
 
 .chip input {
 	margin: 0;
+	accent-color: var(--accent);
 }
 
 #prime-types {
@@ -179,7 +433,7 @@ body {
 	margin: 0;
 	padding: 8px;
 	border: 1px solid var(--edge, var(--line));
-	border-radius: 8px;
+	border-radius: 4px;
 	background: var(--soft, var(--accent-soft));
 }
 
@@ -194,8 +448,14 @@ body {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding: 10px 12px;
+	padding: 8px 12px;
 	border-bottom: 1px solid var(--line);
+}
+
+.sidebar-foot p {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.82rem;
 }
 
 /* 数字の索引もフィルタ枠とは独立にスクロールする */
@@ -205,87 +465,35 @@ body {
 	overflow-y: auto;
 }
 
-.sidebar-foot button {
-	border: 1px solid #c98c78;
-	background: #fff;
-	color: #8c3419;
-	border-radius: 8px;
-	padding: 6px 10px;
-	cursor: pointer;
-	font: inherit;
-	font-size: 0.84rem;
-}
-
-.sidebar-foot p {
-	margin: 0;
-	color: var(--muted);
-	font-size: 0.84rem;
-}
-
-.doc-list {
-	list-style: none;
-	margin: 0;
-	padding: 8px;
-}
-
 .doc-list li {
-	margin-bottom: 8px;
+	margin-bottom: 4px;
 }
 
 .doc-list li.empty {
 	color: var(--muted);
 	padding: 8px;
-	font-size: 0.9rem;
+	font-size: 0.88rem;
 }
 
 #more-results {
 	margin: 0 12px 12px;
-	padding: 6px 12px;
-	font: inherit;
-}
-
-.doc-list button {
-	width: 100%;
-	border: 1px solid transparent;
-	border-radius: 10px;
-	background: transparent;
-	text-align: left;
-	overflow-wrap: anywhere;
-	padding: 9px 10px;
-	color: inherit;
-	cursor: pointer;
-	transition: background-color 180ms ease, border-color 180ms ease;
-}
-
-.doc-list button.active {
-	background: var(--accent-soft);
-	border-color: #efc8b9;
-}
-
-@media (hover: hover) and (pointer: fine) {
-	.jump-row button:hover,
-	.sidebar-foot button:hover,
-	.doc-list button:hover {
-		background: var(--accent-soft);
-	}
 }
 
 .doc-list button strong {
 	display: block;
-	font-size: 0.92rem;
+	font-size: 0.9rem;
 }
 
 .doc-list button small {
 	display: block;
-	margin-top: 3px;
 	color: var(--muted);
-	font-size: 0.78rem;
-	line-height: 1.5;
+	font-size: 0.76rem;
+	font-weight: 400;
+	line-height: 1.55;
 }
 
-.doc-view {
-	padding: 20px;
-	overflow-wrap: anywhere;
+.content {
+	overflow-x: auto;
 }
 
 .doc-view table,
@@ -293,6 +501,17 @@ body {
 	display: block;
 	max-width: 100%;
 	overflow-x: auto;
+}
+
+/* 数式は KaTeX（Computer Modern 系）。端末フォントに x ハイトを合わせる。 */
+.doc-view .katex {
+	font-size: 1.18em;
+}
+
+.doc-view .katex-display {
+	padding: 4px 10px;
+	border-radius: 4px;
+	background: var(--soft);
 }
 
 .doc-view li .katex {
@@ -305,40 +524,12 @@ body {
 	margin-block: -0.4em;
 }
 
-.content {
-	min-width: 0;
-	overflow-x: auto;
-}
-
 .doc-view pre.markdown-source {
 	white-space: pre-wrap;
+	border: 0;
 	background: transparent;
 	color: inherit;
 	padding: 0;
-}
-
-.doc-view h1,
-.doc-view h2,
-.doc-view h3 {
-	margin-top: 1.15em;
-}
-
-.doc-view pre {
-	background: #1a2433;
-	color: #f3f7ff;
-	border-radius: 10px;
-	padding: 12px;
-	overflow: auto;
-	font-family: "IBM Plex Mono", monospace;
-	font-size: 0.87rem;
-}
-
-.doc-view code {
-	font-family: "IBM Plex Mono", monospace;
-}
-
-.doc-view a {
-	color: #1a5c9f;
 }
 
 @media (max-width: 980px) {

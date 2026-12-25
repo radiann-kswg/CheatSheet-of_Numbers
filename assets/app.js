@@ -292,6 +292,7 @@ async function loadDocument(path) {
 		renderMarkdownSource(markdown, path);
 	}
 	markCurrentDocument(path);
+	docViewEl.dataset.path = path;
 
 	const url = new URL(location.href);
 	url.hash = encodeURIComponent(path);
@@ -312,6 +313,7 @@ async function loadDocument(path) {
 
 function showError(error) {
 	markCurrentDocument("");
+	delete docViewEl.dataset.path;
 	docViewEl.textContent = `表示に失敗しました: ${error.message}`;
 }
 

@@ -4,6 +4,8 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="color-scheme" content="light dark">
+	<script src="assets/theme.js"></script>
 	<title>Numbers Lore Viewer</title>
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	<link rel="preload" as="fetch" href="assets/numbers-index.json" crossorigin>
@@ -27,17 +29,28 @@
 		preload.href = initialDocumentPath;
 		document.head.append(preload);
 	</script>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<!-- JetBrains Mono / M PLUS 1 Code / Noto Sans Math（いずれも SIL OFL 1.1） -->
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=M+PLUS+1+Code:wght@400;700&family=Noto+Sans+Math&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="assets/app.css">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 </head>
 
 <body>
-	<div class="bg-shape bg-shape-a" aria-hidden="true"></div>
-	<div class="bg-shape bg-shape-b" aria-hidden="true"></div>
-
 	<header class="topbar">
-		<h1>CheatSheet of Numbers</h1>
-		<p>数字のいわれと性質を、種類別フィルタで探索できるGitHub Pagesビューアー</p>
+		<div class="titlebar">
+			<span aria-hidden="true">■ □ □ student@lab-pc: ~/cheatsheet-of-numbers</span>
+			<label class="theme-switch">theme:<select id="theme">
+				<option value="auto">auto</option>
+				<option value="light">light</option>
+				<option value="dark">dark</option>
+			</select></label>
+		</div>
+		<div class="masthead">
+			<h1>CheatSheet of Numbers</h1>
+			<p>数字のいわれと性質を、種類別フィルタで探索できるGitHub Pagesビューアー</p>
+		</div>
 	</header>
 
 	<main class="layout">
