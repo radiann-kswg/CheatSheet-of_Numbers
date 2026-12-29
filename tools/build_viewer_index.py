@@ -368,7 +368,13 @@ def _build_record(n: int, lore: dict) -> dict:
         issue_snippets["65"] = "・".join(sequence_issue_flags)
     for name, (issues, text) in next_terms.items():
         for issue in issues:
-            issue_snippets.setdefault(str(issue), f"{name}: {text.split('。', 1)[0]}")
+            summary = f"{name}: {text.split('。', 1)[0]}"
+            key = str(issue)
+            # 1729 は立方和とカーマイケル数の両方で #80 の対象。
+            if key in issue_snippets:
+                issue_snippets[key] += " / " + summary
+            else:
+                issue_snippets[key] = summary
     if issue_snippets:
         record["issueSnippets"] = issue_snippets
     return record

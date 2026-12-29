@@ -2,7 +2,7 @@ import json
 from decimal import Decimal
 import unicodedata
 from itertools import combinations, permutations, product
-from math import factorial, gcd, pi, prod, sqrt
+from math import comb, factorial, gcd, pi, prod, sqrt
 import unittest
 from unittest.mock import patch
 
@@ -158,6 +158,51 @@ class IssueLoreTests(unittest.TestCase):
         self.assertEqual(gen._seq_sigma(8128), 2 * 8128)
         self.assertTrue(gen.is_prime(8191))
         self.assertEqual({2**3 + 16**3, 9**3 + 15**3}, {4104})
+
+    def test_outside_terms_and_search_descriptions(self):
+        def recurrence(a, b, factor=1):
+            while b <= gen.MAX_NUMBER:
+                a, b = b, a + factor * b
+            return a, b
+
+        for name, pair in [
+            ("フィボナッチ数", recurrence(0, 1)),
+            ("リュカ数", recurrence(2, 1)),
+            ("ペル数", recurrence(0, 1, 2)),
+            ("階乗数", (factorial(6), factorial(7))),
+            ("カタラン数", tuple(comb(2*n, n) // (n+1) for n in (8, 9))),
+        ]:
+            self.assertEqual(gen.NEXT_TERMS[name][:2], pair)
+
+        # 二つの列を同時に説明するページでも、次の項の検索結果に双方の説明を残す。
+        record = json.loads(viewer.OUTPUT_PATH.read_text(encoding="utf-8"))["numbers"][1729]
+        for term in ("4104", "2465"):
+            self.assertIn(term, record["issueSnippets"]["80"])
+            self.assertIn(term, record["searchText"])
+        self.assertNotIn("2465", record["issueSnippets"]["83"])
+        for name, (last, _, _, _) in gen.NEXT_TERMS.items():
+            self.assertIn("https://oeis.org/A", dict(gen.math_flag_details(last, gen.build_info(last)))[name])
+
+    def test_pandigital_and_partition_counts(self):
+        for k in range(4, 13):
+            base = next(n for n in range(1, 1000) if set("0123456789") <= set(str(n**k)))
+            self.assertTrue(any(f"={base**k}$" in note["text"]
+                                for note in gen._load_number_math_notes()[str(base)] if note.get("issue") == 71))
+        # 最大の奇数を使うか使わないかで場合分けし、生成側の配列更新と照合。
+        from functools import cache
+
+        @cache
+        def ways(total, part):
+            if not total:
+                return 1
+            if total < 0 or part <= 0:
+                return 0
+            return ways(total, part - 2) + ways(total - part, part - 2)
+
+        for size in range(84, 96):
+            n = ways(size, 99)
+            titles = [note["title"] for note in gen._load_number_math_notes()[str(n)] if note.get("issue") == 76]
+            self.assertEqual(titles, [f"{size}マスの自己共役ヤング図形の数"])
 
     def test_kaprekar_routine_latin_squares_and_genesis(self):
         def step(n: int, width: int) -> int:

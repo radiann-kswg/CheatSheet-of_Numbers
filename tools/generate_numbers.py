@@ -1871,6 +1871,14 @@ NEXT_TERMS: dict[str, tuple[int, int | str, tuple[int, ...], str]] = {
 }
 
 
+# フラグの定義側にリンクがない列。4104 の列と最小値 Ta(k) の列は別。
+_NEXT_TERM_SOURCES = {
+    "完全数": "A000396", "フィボナッチ数": "A000045", "階乗数": "A000142",
+    "リュカ数": "A000032", "ペル数": "A000129", "カタラン数": "A000108",
+    "高度合成数": "A002182", "タクシー数 Ta(2)": "A001235",
+}
+
+
 def next_term_notes(n: int, names: Sequence[str]) -> dict[str, tuple[tuple[int, ...], str]]:
     """n が収録範囲で最後の項になるフラグごとに、Issue 番号と次の項の説明を返す。"""
     notes = {}
@@ -1924,7 +1932,9 @@ def math_flag_details(n: int, info: "NumberInfo") -> list[tuple[str, str]]:
     for name, text in details:
         if name in following:  # OEIS コメントの和訳と混ざらないよう、その前に置く。
             body, mark, comment = text.partition(" コメント（OEIS")
-            text = body + following[name][1] + mark + comment
+            reference = _NEXT_TERM_SOURCES.get(name)
+            source = f"（次項の出典は OEIS [{reference}](https://oeis.org/{reference})）" if reference else ""
+            text = body + following[name][1] + source + mark + comment
         result.append((name, text))
     return result
 
@@ -2447,7 +2457,7 @@ def _load_number_math_notes() -> dict[str, list[dict]]:
     add_reciprocal_notes(notes, MAX_NUMBER, primes, prime_factorization)
     add_fibonacci_notes(notes, MAX_NUMBER, primes)
     add_digit_multiple_notes(notes, MAX_NUMBER)
-    add_pandigital_notes(notes)
+    add_pandigital_notes(notes, MAX_NUMBER)
     add_self_conjugate_notes(notes, MAX_NUMBER)
     add_kaprekar_routine_notes(notes)
     add_sqrt3_notes(notes)

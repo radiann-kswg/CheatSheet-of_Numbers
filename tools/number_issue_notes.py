@@ -239,7 +239,7 @@ def add_digit_multiple_notes(notes: dict[str, list[dict]], limit: int, max_facto
 FRIEDMAN = {"着想元はErich Friedmanの数の一覧（値は独立に計算）": "https://erich-friedman.github.io/numbers.html"}
 
 
-def add_pandigital_notes(notes: dict[str, list[dict]]) -> None:
+def add_pandigital_notes(notes: dict[str, list[dict]], limit: int) -> None:
     """十進の全数字が現れる累乗の最小の底（#71）と、倍数を並べて全数字を1回ずつ使う組（#73）。"""
     bases: dict[int, list[int]] = defaultdict(list)
     for power in range(4, 13):
@@ -253,6 +253,7 @@ def add_pandigital_notes(notes: dict[str, list[dict]]) -> None:
                  f"{values} の十進表記には0〜9がすべて1回以上現れる。{'・'.join(map(str, powers))}乗でこうなる最小の正整数が {base}。"
                  f"4〜12乗で比べた他の底は {others}。2乗では32043、3乗では2326（どちらも範囲外）。", FRIEDMAN)
 
+    # 4桁以上の整数では3数の合計が12桁以上になるため、探索は999までで十分。
     for a, b, digits in ((2, 6, "0123456789"), (3, 5, "0123456789"), (3, 9, "0123456789"),
                          (2, 3, "123456789"), (3, 5, "123456789")):
         solutions = [n for n in range(1, 1000) if sorted(f"{n}{a * n}{b * n}") == list(digits)]
@@ -260,9 +261,9 @@ def add_pandigital_notes(notes: dict[str, list[dict]]) -> None:
         for n in solutions:
             rest = [page_link(m) for m in solutions if m != n]
             for page in (n, a * n, b * n):
-                if page >= 2000:
+                if page > limit:
                     continue
-                row = "・".join(str(m) if m == page or m >= 2000 else page_link(m) for m in (n, a * n, b * n))
+                row = "・".join(str(m) if m == page or m > limit else page_link(m) for m in (n, a * n, b * n))
                 add_note(notes, page, 73, f"1・{a}・{b}倍で{kind}を1回ずつ使う組",
                          f"{n} の1倍・{a}倍・{b}倍 {row} を並べると、{kind}がちょうど1回ずつ現れる。"
                          + (f"同じ倍率では {'・'.join(rest)} も条件を満たし、これで全部。" if rest
@@ -286,30 +287,30 @@ def add_self_conjugate_notes(notes: dict[str, list[dict]], limit: int) -> None:
                  f"対角線で折り返しても変わらない（自己共役な）{total}マスのヤング図形も同数ある。"
                  f"対角線上のマスから右と下へ伸びる鉤形が、互いに異なる奇数個のマスになるため。{near}。",
                  {"ノースウェスタン大学・組合せ論講義ノート":
-                  "https://sites.math.northwestern.edu/scg479/courses/notes/lecture-notes-306.pdf#page=44"})
+                  "https://sites.math.northwestern.edu/scg479/courses/notes/lecture-notes-306.pdf#page=44",
+                  "OEIS A000700": "https://oeis.org/A000700"})
 
 
 def add_kaprekar_routine_notes(notes: dict[str, list[dict]]) -> None:
     sources = {"Emy Jones「The Kaprekar Routine」（2008年）":
-               "https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1021&context=mathmidexppap"}
+               "https://digitalcommons.unl.edu/mathmidexppap/22/"}
     add_note(notes, 495, 79, "3桁のカプレカ定数",
              "桁を大きい順に並べた数から小さい順に並べた数を引く操作（カプレカ操作）を繰り返す。"
              "ゾロ目を除く3桁の数は、先頭の0を補って3桁に保てば、6回以内に必ず495へ着く。$954-459=495$ なので、着いた後は動かない。"
-             f"4桁で同じ役をするのは6174（範囲外、7回以内）。2桁は1つの数に止まらず、{page_link(9)} などを巡る。"
+             f"4桁でゾロ目を除くと6174（範囲外、7回以内）に着く。2桁でゾロ目を除くと1つの数に止まらず、{page_link(9)} などを巡る。"
              f"平方を分割して足すと元に戻る「カプレカ数」（{page_link(999)} など）は定義の違う別の分類で、495は含まれない。", sources)
     cycle = (9, 81, 63, 27, 45)
     for n in cycle:
         path = " → ".join(f"{m:02}" if m == n else f"[{m:02}](../0xx/{m:03}.md)" for m in (*cycle, 9))
         add_note(notes, n, 79, "2桁のカプレカ操作の循環",
                  f"桁を大きい順に並べた数から小さい順に並べた数を引く操作を、09のように2桁に保って繰り返すと、ゾロ目以外は {path} の循環に入る。"
-                 f"3桁では1つの数 {page_link(495)} に着く。平方を分割して足す「カプレカ数」とは別の概念。", sources)
+                 f"3桁でゾロ目を除くと、1つの数 {page_link(495)} に着く。平方を分割して足す「カプレカ数」とは別の概念。", sources)
 
 
 def add_sqrt3_notes(notes: dict[str, list[dict]]) -> None:
     sources = {
         "Heath『A History of Greek Mathematics』第2巻 p.51": "https://www.ms.uky.edu/~sohum/ma330/files/HeathVolII.pdf#page=69",
-        "Katscher「Extracting Square Roots Made Easy」（MAA）":
-            "https://old.maa.org/press/periodicals/convergence/extracting-square-roots-made-easy-a-little-known-medieval-method-a-close-connection-between-our",
+        "MathPages「Archimedes and the Square Root of 3」": "https://www.mathpages.com/home/kmath038/kmath038.htm",
     }
     for x, y, archimedes in ((1351, 780, True), (265, 153, True), (362, 209, False), (989, 571, False)):
         difference = x * x - 3 * y * y

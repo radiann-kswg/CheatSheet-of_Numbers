@@ -179,8 +179,16 @@ class WikipediaIssueWeightTests(unittest.TestCase):
             (496, "property", "496の値とみたとき1つ前は360、次は306。", False),
             (495, "property", "3桁での第2定義のカプレカー数（カプレカー定数）である。", True),
             (243, "other", "金星の自転周期は約243日。", True),
+            (117, "other", "金星の太陽日は約117地球日。", True),
+            (117, "other", "金星の自転周期は5832時間。", False),
             (243, "other", "金星を描いた243番目の切手。", False),
             (296, "other", "旧約聖書の創世記を題材にした作品。", False),
+            (395, "other", "ヘブライ語の地名。", False),
+            (395, "other", "創世記の「天」の数価。", True),
+            (239, "property", "モツキン数で、次は2188。", False),
+            (239, "property", "次の項は 9369319。", True),
+            (1827, "property", "次は9369319。", False),
+            (1210, "property", "次の組は2620と2924。", True),
         ]
         for number, kind, text, matches in cases:
             with self.subTest(number=number, text=text):
