@@ -34,7 +34,7 @@
       "name": "黄金比",
       "symbol": "φ",
       "decimal": "1.6180339887498948482",
-      "description": "線分を大小二つに分け、全体と長い部分の比が、長い部分と短い部分の比に等しくなるときの比。その値は $(1+\\sqrt{5})/2$ である。",
+      "description": "線分を大小二つに分け、全体と長い部分の比が、長い部分と短い部分の比に等しくなるときの比。その値は $(1+\\sqrt{5})/2$ である。三辺の比が $1:\\sqrt{\\varphi}:\\varphi$ の直角三角形は [1272](../12xx/1272.md) を参照。",
       "sources": {
         "ユークリッド『原論』第2巻・命題11": "https://mathcs.clarku.edu/~djoyce/elements/bookII/propII11.html",
         "M. C. Irwin「Geometry of Continued Fractions」例2": "https://webhomes.maths.ed.ac.uk/~v1ranick/papers/irwin.pdf"
@@ -2168,6 +2168,74 @@
       "sources": {
         "ペンシルベニア州立大学・木材の計量": "https://extension.psu.edu/valuing-standing-timber",
         "NIST Handbook 44 付録C": "https://www.nist.gov/system/files/documents/2025/12/30/appc-26-HB44-20251222.pdf"
+      }
+    },
+    {
+      "issue": 72,
+      "link_digits": true,
+      "name": "ケプラー三角形の長い方の脚",
+      "symbol": "√φ",
+      "decimal": "1.27201964951406896425",
+      "description": "黄金比 $\\varphi$（[1618](../16xx/1618.md)）は $\\varphi^2=\\varphi+1$ を満たすため、$1:\\sqrt{\\varphi}:\\varphi$ を三辺の比とする直角三角形ができる（ケプラー三角形）。短辺を1としたときの、直角をはさむ長い方の辺。斜辺を1にすると [786](../7xx/786.md)。",
+      "sources": {
+        "Sugimoto「The Kepler Triangle and Its Kin」Forma 35（2020年）": "https://doi.org/10.5047/forma.2020.001"
+      }
+    },
+    {
+      "issue": 72,
+      "link_digits": true,
+      "name": "ケプラー三角形の辺の比",
+      "symbol": "1/√φ",
+      "decimal": "0.78615137775742328606",
+      "description": "黄金比 $\\varphi$（[1618](../16xx/1618.md)）は $\\varphi^2=\\varphi+1$ を満たすため、$1:\\sqrt{\\varphi}:\\varphi$ を三辺の比とする直角三角形ができる（ケプラー三角形）。斜辺に対する、直角をはさむ長い方の辺の比。短辺を1にすると [1272](../12xx/1272.md)。",
+      "sources": {
+        "Sugimoto「The Kepler Triangle and Its Kin」Forma 35（2020年）": "https://doi.org/10.5047/forma.2020.001"
+      }
+    },
+    {
+      "issue": 72,
+      "link_digits": true,
+      "name": "ケプラー三角形の小さい鋭角（度）",
+      "symbol": "arctan(1/√φ)",
+      "decimal": "38.172707627012",
+      "description": "黄金比 $\\varphi$（[1618](../16xx/1618.md)）は $\\varphi^2=\\varphi+1$ を満たすため、$1:\\sqrt{\\varphi}:\\varphi$ を三辺の比とする直角三角形ができる（ケプラー三角形）。最も短い辺に向かい合う角を度で表す。もう一方の鋭角は [518](../5xx/518.md)。",
+      "sources": {
+        "Sugimoto「The Kepler Triangle and Its Kin」Forma 35（2020年）": "https://doi.org/10.5047/forma.2020.001"
+      }
+    },
+    {
+      "issue": 72,
+      "link_digits": true,
+      "name": "ケプラー三角形の大きい鋭角（度）",
+      "symbol": "arctan √φ",
+      "decimal": "51.827292372987",
+      "description": "黄金比 $\\varphi$（[1618](../16xx/1618.md)）は $\\varphi^2=\\varphi+1$ を満たすため、$1:\\sqrt{\\varphi}:\\varphi$ を三辺の比とする直角三角形ができる（ケプラー三角形）。$\\sqrt{\\varphi}$ の辺に向かい合う角を度で表す。もう一方の鋭角は [382](../3xx/382.md)。",
+      "sources": {
+        "Sugimoto「The Kepler Triangle and Its Kin」Forma 35（2020年）": "https://doi.org/10.5047/forma.2020.001"
+      }
+    },
+    {
+      "issue": 72,
+      "link_digits": true,
+      "name": "黄金長方形の対角線の角（度）",
+      "symbol": "arctan(1/φ)",
+      "decimal": "31.717474411461",
+      "description": "縦横の比が黄金比 $\\varphi$（[1618](../16xx/1618.md)）の長方形で、対角線が長い辺となす角を度で表す。短い辺とは [583](../5xx/583.md)。",
+      "sources": {
+        "ユークリッド『原論』第2巻・命題11": "https://mathcs.clarku.edu/~djoyce/elements/bookII/propII11.html",
+        "M. C. Irwin「Geometry of Continued Fractions」例2": "https://webhomes.maths.ed.ac.uk/~v1ranick/papers/irwin.pdf"
+      }
+    },
+    {
+      "issue": 72,
+      "link_digits": true,
+      "name": "黄金長方形の対角線の余角（度）",
+      "symbol": "arctan φ",
+      "decimal": "58.282525588538",
+      "description": "縦横の比が黄金比 $\\varphi$（[1618](../16xx/1618.md)）の長方形で、対角線が短い辺となす角を度で表す。長い辺とは [317](../3xx/317.md)。",
+      "sources": {
+        "ユークリッド『原論』第2巻・命題11": "https://mathcs.clarku.edu/~djoyce/elements/bookII/propII11.html",
+        "M. C. Irwin「Geometry of Continued Fractions」例2": "https://webhomes.maths.ed.ac.uk/~v1ranick/papers/irwin.pdf"
       }
     }
   ]

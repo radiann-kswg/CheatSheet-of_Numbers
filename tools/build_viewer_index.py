@@ -309,7 +309,9 @@ def _build_record(n: int, lore: dict) -> dict:
         property_filters.append("composite")
     property_filters.append("even" if info.is_even else "odd")
     sequence_issue_flags = []
-    for name, _detail in gen.math_flag_details(n, info):
+    flag_names = [name for name, _detail in gen.math_flag_details(n, info)]
+    next_terms = gen.next_term_notes(n, flag_names)
+    for name in flag_names:
         if name in gen.ISSUE_65_FLAGS:
             sequence_issue_flags.append(name)
         key = FLAG_NAME_TO_KEY.get(name)
@@ -342,6 +344,7 @@ def _build_record(n: int, lore: dict) -> dict:
     tokens.extend(note["text"] for note in science_notes)
     for note in math_notes:
         tokens.extend((note["title"], note["text"]))
+    tokens.extend(text for _, text in next_terms.values())
     search_text = " ".join(tokens).lower()
 
     record = {
@@ -363,6 +366,15 @@ def _build_record(n: int, lore: dict) -> dict:
                 issue_snippets.setdefault(str(issue), summary)
     if sequence_issue_flags:
         issue_snippets["65"] = "・".join(sequence_issue_flags)
+    for name, (issues, text) in next_terms.items():
+        for issue in issues:
+            summary = f"{name}: {text.split('。', 1)[0]}"
+            key = str(issue)
+            # 1729 は立方和とカーマイケル数の両方で #80 の対象。
+            if key in issue_snippets:
+                issue_snippets[key] += " / " + summary
+            else:
+                issue_snippets[key] = summary
     if issue_snippets:
         record["issueSnippets"] = issue_snippets
     return record

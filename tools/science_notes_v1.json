@@ -6,6 +6,10 @@
     "openngc_license": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "sources": {
+    "venus_nasa": ["NASA・Venus Fact Sheet", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"],
+    "venus_spin": ["Margot ほか「Spin state and moment of inertia of Venus」（2021年）", "https://doi.org/10.1038/s41550-021-01339-7"],
+    "venus_transit": ["NASA・金星の日面通過カタログ", "https://eclipse.gsfc.nasa.gov/transit/catalog/VenusCatalog.html"],
+    "mercury_nasa": ["NASA・Mercury Fact Sheet", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"],
     "nist_b8_units": ["NIST SP 811 付録B.8", "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"],
     "nist_foot_units": ["NIST・フィートと関連単位の換算", "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"],
     "cgpm_atm": ["第10回国際度量衡総会 決議4", "https://www.bipm.org/en/committees/cg/cgpm/10-1954/resolution-4"],
@@ -615,6 +619,27 @@
     ],
     "429": [
       {"issue": 53, "category": "clock_frequency", "title": "ストロンチウム87の時計遷移の周波数", "text": "[ストロンチウム87](../0xx/087.md) の時計遷移の推奨周波数は 429 228 004 229 872.992 Hz（約 429 THz、2025年承認）。秒の二次表現の一つで、SI の秒の定義そのものではない。波長では約 [698 nm](../6xx/698.md)。", "sources": ["sr87_bipm"]}
+    ],
+    "243": [
+      {"issue": 75, "category": "planetary_period", "title": "金星の自転周期と日面通過の周期", "text": "金星の自転周期（恒星日）は、2006〜2020年の観測の平均で 243.0226±0.0013 地球日（1σ）。公転（[225](../2xx/225.md) 日）より長く、向きは公転と逆。太陽が南中してから次に南中するまでは [117](../1xx/117.md) 日と短い。これとは別に、地球から見た金星の日面通過には、おおむね8年・105.5年・8年・121.5年の間隔で起こるパターンがある。同じ系列の間隔は約243年（88,756日）で、8年を隔てた対の一方が起こらない場合もある。日と年の243は由来が異なる。", "sources": ["venus_spin", "venus_nasa", "venus_transit"]}
+    ],
+    "225": [
+      {"issue": 75, "category": "planetary_period", "title": "金星の公転周期", "text": "金星の公転周期（恒星周期）は 224.701 地球日。先頭3桁は224で、有効数字3桁に丸めると225日。自転周期は [243](../2xx/243.md) 日、太陽日は [117](../1xx/117.md) 日、地球から見た位置関係が繰り返す会合周期は [584](../5xx/584.md) 日。", "sources": ["venus_nasa"]}
+    ],
+    "117": [
+      {"issue": 75, "category": "planetary_period", "title": "金星の太陽日", "text": "金星で太陽が南中してから次に南中するまでは 2802.0 時間（116.75 地球日）。先頭3桁は116で、有効数字3桁に丸めると117日。自転が公転と逆向きなので、$(1/243.0226+1/224.701)^{-1}$ 日で約116.75日になる。自転周期は [243](../2xx/243.md) 日、公転周期は [225](../2xx/225.md) 日。", "sources": ["venus_nasa", "venus_spin"]}
+    ],
+    "584": [
+      {"issue": 75, "category": "planetary_period", "title": "金星の会合周期", "text": "金星と太陽が地球から見て同じ位置関係に戻る会合周期は 583.92 日で、有効数字3桁では584日。5回分は約2919.6日で、8年（約2922日）に近い。日面通過が8年おいて2回続くことがあるのも、この近さによる（[243](../2xx/243.md)）。", "sources": ["venus_nasa", "venus_transit"]}
+    ],
+    "88": [
+      {"issue": 75, "category": "planetary_period", "title": "水星の公転周期", "text": "水星の公転周期は 87.969 地球日で、有効数字2桁では88日。自転周期は1407.6時間（58.65日、約 [59](../0xx/059.md) 日）で、公転2回の間にほぼ3回自転する。太陽日は公転2回分の [176](../1xx/176.md) 日。", "sources": ["mercury_nasa"]}
+    ],
+    "59": [
+      {"issue": 75, "category": "planetary_period", "title": "水星の自転周期", "text": "水星の自転周期（恒星日）は 1407.6 時間（58.65 地球日）で、有効数字2桁では59日。公転周期（[88](../0xx/088.md) 日）のほぼ3分の2にあたる。太陽が南中してから次に南中するまでは [176](../1xx/176.md) 日。", "sources": ["mercury_nasa"]}
+    ],
+    "176": [
+      {"issue": 75, "category": "planetary_period", "title": "水星の太陽日", "text": "水星で太陽が南中してから次に南中するまでは 4222.6 時間（175.94 地球日）で、有効数字3桁では176日。公転2回分、自転3回分にほぼ等しい。公転は [88](../0xx/088.md) 日、自転は [59](../0xx/059.md) 日。自転が逆向きの金星では [117](../1xx/117.md) 日。", "sources": ["mercury_nasa"]}
     ]
   }
 }

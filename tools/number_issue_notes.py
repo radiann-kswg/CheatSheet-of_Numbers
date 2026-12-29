@@ -234,3 +234,95 @@ def add_digit_multiple_notes(notes: dict[str, list[dict]], limit: int, max_facto
             if index:
                 text += f"{spans[pages[index - 1]][-1]}倍までなら {page_link(pages[index - 1])} が最小。"
             add_note(notes, n, 62, f"倍数に続けて現れる数字{digit}", text, source)
+
+
+FRIEDMAN = {"着想元はErich Friedmanの数の一覧（値は独立に計算）": "https://erich-friedman.github.io/numbers.html"}
+
+
+def add_pandigital_notes(notes: dict[str, list[dict]], limit: int) -> None:
+    """十進の全数字が現れる累乗の最小の底（#71）と、倍数を並べて全数字を1回ずつ使う組（#73）。"""
+    bases: dict[int, list[int]] = defaultdict(list)
+    for power in range(4, 13):
+        base = next(n for n in range(2, 1000) if len(set(str(n**power))) == 10)
+        bases[base].append(power)
+    order = sorted(bases, key=bases.get)
+    for base, powers in bases.items():
+        values = "、".join(f"${base}^{{{k}}}={base**k}$" for k in powers)
+        others = "・".join(f"{page_link(b)}（{'・'.join(map(str, bases[b]))}乗）" for b in order if b != base)
+        add_note(notes, base, 71, "0〜9がすべて現れる累乗の最小の底",
+                 f"{values} の十進表記には0〜9がすべて1回以上現れる。{'・'.join(map(str, powers))}乗でこうなる最小の正整数が {base}。"
+                 f"4〜12乗で比べた他の底は {others}。2乗では32043、3乗では2326（どちらも範囲外）。", FRIEDMAN)
+
+    # 4桁以上の整数では3数の合計が12桁以上になるため、探索は999までで十分。
+    for a, b, digits in ((2, 6, "0123456789"), (3, 5, "0123456789"), (3, 9, "0123456789"),
+                         (2, 3, "123456789"), (3, 5, "123456789")):
+        solutions = [n for n in range(1, 1000) if sorted(f"{n}{a * n}{b * n}") == list(digits)]
+        kind = f"{digits[0]}〜9"
+        for n in solutions:
+            rest = [page_link(m) for m in solutions if m != n]
+            for page in (n, a * n, b * n):
+                if page > limit:
+                    continue
+                row = "・".join(str(m) if m == page or m > limit else page_link(m) for m in (n, a * n, b * n))
+                add_note(notes, page, 73, f"1・{a}・{b}倍で{kind}を1回ずつ使う組",
+                         f"{n} の1倍・{a}倍・{b}倍 {row} を並べると、{kind}がちょうど1回ずつ現れる。"
+                         + (f"同じ倍率では {'・'.join(rest)} も条件を満たし、これで全部。" if rest
+                            else f"同じ倍率でこうなる正整数は {n} だけ。")
+                         + ("他の倍率の例は " + page_link(453) + "。" if n != 453 else "他の倍率の例は " + page_link(192) + "。"),
+                         FRIEDMAN)
+
+
+def add_self_conjugate_notes(notes: dict[str, list[dict]], limit: int) -> None:
+    """相異なる奇数への分割数。小さい値は多くの列に現れるため、1000以上だけを載せる。"""
+    size = 100
+    counts = [1] + [0] * size
+    for part in range(1, size + 1, 2):
+        for total in range(size, part - 1, -1):
+            counts[total] += counts[total - part]
+    rows = {n: total for total, n in enumerate(counts) if 1000 <= n <= limit}
+    for n, total in rows.items():
+        near = "、".join(f"{total + d} なら {page_link(counts[total + d])}" for d in (-1, 1) if counts[total + d] in rows)
+        add_note(notes, n, 76, f"{total}マスの自己共役ヤング図形の数",
+                 f"{page_link(total)} を相異なる正の奇数の和に分ける方法は、順序を区別せず {n} 通り。"
+                 f"対角線で折り返しても変わらない（自己共役な）{total}マスのヤング図形も同数ある。"
+                 f"対角線上のマスから右と下へ伸びる鉤形が、互いに異なる奇数個のマスになるため。{near}。",
+                 {"ノースウェスタン大学・組合せ論講義ノート":
+                  "https://sites.math.northwestern.edu/scg479/courses/notes/lecture-notes-306.pdf#page=44",
+                  "OEIS A000700": "https://oeis.org/A000700"})
+
+
+def add_kaprekar_routine_notes(notes: dict[str, list[dict]]) -> None:
+    sources = {"Emy Jones「The Kaprekar Routine」（2008年）":
+               "https://digitalcommons.unl.edu/mathmidexppap/22/"}
+    add_note(notes, 495, 79, "3桁のカプレカ定数",
+             "桁を大きい順に並べた数から小さい順に並べた数を引く操作（カプレカ操作）を繰り返す。"
+             "ゾロ目を除く3桁の数は、先頭の0を補って3桁に保てば、6回以内に必ず495へ着く。$954-459=495$ なので、着いた後は動かない。"
+             f"4桁でゾロ目を除くと6174（範囲外、7回以内）に着く。2桁でゾロ目を除くと1つの数に止まらず、{page_link(9)} などを巡る。"
+             f"平方を分割して足すと元に戻る「カプレカ数」（{page_link(999)} など）は定義の違う別の分類で、495は含まれない。", sources)
+    cycle = (9, 81, 63, 27, 45)
+    for n in cycle:
+        path = " → ".join(f"{m:02}" if m == n else f"[{m:02}](../0xx/{m:03}.md)" for m in (*cycle, 9))
+        add_note(notes, n, 79, "2桁のカプレカ操作の循環",
+                 f"桁を大きい順に並べた数から小さい順に並べた数を引く操作を、09のように2桁に保って繰り返すと、ゾロ目以外は {path} の循環に入る。"
+                 f"3桁でゾロ目を除くと、1つの数 {page_link(495)} に着く。平方を分割して足す「カプレカ数」とは別の概念。", sources)
+
+
+def add_sqrt3_notes(notes: dict[str, list[dict]]) -> None:
+    sources = {
+        "Heath『A History of Greek Mathematics』第2巻 p.51": "https://www.ms.uky.edu/~sohum/ma330/files/HeathVolII.pdf#page=69",
+        "MathPages「Archimedes and the Square Root of 3」": "https://www.mathpages.com/home/kmath038/kmath038.htm",
+    }
+    for x, y, archimedes in ((1351, 780, True), (265, 153, True), (362, 209, False), (989, 571, False)):
+        difference = x * x - 3 * y * y
+        side, ox, oy = ("上", 265, 153) if difference == 1 else ("下", 1351, 780)
+        for page in (x, y):
+            pair = "/".join(str(m) if m == page else page_link(m) for m in (x, y))
+            text = (f"{pair} $={x * 10**8 // y / 10**8:.8f}\\ldots$ は $\\sqrt3=1.7320508\\ldots$ をわずかに{side}回る。"
+                    f"${x}^2-3\\times{y}^2={difference}$ と、平方の比較だけで確かめられる。")
+            if archimedes:
+                text += (f"アルキメデスは『円の計測』命題3で {page_link(ox)}/{page_link(oy)} と組にして√3を挟み、"
+                         "正96角形から $3+10/71<\\pi<3+1/7$ を導いた。二つの分数の求め方は本文に説明がない。")
+            else:
+                text += (f"アルキメデスが使った {page_link(1351 if side == '上' else 265)}/{page_link(780 if side == '上' else 153)} と"
+                         f"同じ方程式 $x^2-3y^2={difference}$ の隣の解にあたる。")
+            add_note(notes, page, 77, f"√3を挟む分数（{side}界）", text, sources)
