@@ -43,6 +43,15 @@
           "カリフォルニア大学バークレー校の回転の解説": "https://rotations.berkeley.edu/other-representations-of-a-rotation/",
           "ハミルトン自身の報告": "https://www.maths.tcd.ie/pub/HistMath/People/Hamilton/Quatern2/Quatern2.html"
         }
+      },
+      {
+        "issue": 74,
+        "title": "4次の正規化ラテン方格の数",
+        "text": "ラテン方格は、$n$ 種類の記号を $n\\times n$ の表に置き、どの行と列にも各記号が1回ずつ現れるようにしたもの。先頭の行と列をどちらも1・2・3・4の順に固定した4次の方格は4通り。固定しない全体は [576](../5xx/576.md) 通り。5次では正規化したものが [56](../0xx/056.md) 通りになる。",
+        "sources": {
+          "McKay「Combinatorial Data — Latin squares」": "https://users.cecs.anu.edu.au/~bdm/data/latin.html",
+          "McKay・Meynert・Myrvold「Small Latin Squares, Quasigroups and Loops」Table 1・2": "https://users.cecs.anu.edu.au/~bdm/papers/ls_final.pdf"
+        }
       }
     ],
     "6": [
@@ -1317,6 +1326,72 @@
         "text": "[5](../0xx/005.md)・[13](../0xx/013.md)・563 のほかには、$2\\times10^{13}$ までの探索で見つかっていない。同じように合同式を1段強く満たす素数の種類は [1093](../10xx/1093.md) で比べる。",
         "sources": {
           "Wikipedia（英語版）・Wilson prime": "https://en.wikipedia.org/wiki/Wilson_prime"
+        }
+      }
+    ],
+    "576": [
+      {
+        "issue": 74,
+        "title": "4次のラテン方格の数",
+        "text": "ラテン方格は、$n$ 種類の記号を $n\\times n$ の表に置き、どの行と列にも各記号が1回ずつ現れるようにしたもの。行・列・記号の違いをすべて区別すると、4次は $4!\\times3!\\times4=576$ 通り。最後の4は、先頭の行と列を整えた正規化方格の数（[4](../0xx/004.md)）。3次では [12](../0xx/012.md) 通り、4マスの小区画にも条件を加えた4次の数独では [288](../2xx/288.md) 通りに減る。",
+        "sources": {
+          "McKay「Combinatorial Data — Latin squares」": "https://users.cecs.anu.edu.au/~bdm/data/latin.html",
+          "McKay・Meynert・Myrvold「Small Latin Squares, Quasigroups and Loops」Table 1・2": "https://users.cecs.anu.edu.au/~bdm/papers/ls_final.pdf"
+        }
+      }
+    ],
+    "12": [
+      {
+        "issue": 74,
+        "title": "3次のラテン方格の数",
+        "text": "ラテン方格は、$n$ 種類の記号を $n\\times n$ の表に置き、どの行と列にも各記号が1回ずつ現れるようにしたもの。3次は全部で $3!\\times2!\\times1=12$ 通り。4次では [576](../5xx/576.md) 通りに増える。",
+        "sources": {
+          "McKay「Combinatorial Data — Latin squares」": "https://users.cecs.anu.edu.au/~bdm/data/latin.html",
+          "McKay・Meynert・Myrvold「Small Latin Squares, Quasigroups and Loops」Table 1・2": "https://users.cecs.anu.edu.au/~bdm/papers/ls_final.pdf"
+        }
+      }
+    ],
+    "56": [
+      {
+        "issue": 74,
+        "title": "5次の正規化ラテン方格の数",
+        "text": "ラテン方格は、$n$ 種類の記号を $n\\times n$ の表に置き、どの行と列にも各記号が1回ずつ現れるようにしたもの。先頭の行と列を1〜5の順に固定した5次の方格は56通り。固定しない全体は $5!\\times4!\\times56=161280$ 通り（範囲外）。4次では正規化が [4](../0xx/004.md) 通り、全体が [576](../5xx/576.md) 通り。",
+        "sources": {
+          "McKay「Combinatorial Data — Latin squares」": "https://users.cecs.anu.edu.au/~bdm/data/latin.html",
+          "McKay・Meynert・Myrvold「Small Latin Squares, Quasigroups and Loops」Table 1・2": "https://users.cecs.anu.edu.au/~bdm/papers/ls_final.pdf"
+        }
+      }
+    ],
+    "288": [
+      {
+        "issue": 74,
+        "title": "4×4の数独の完成盤の数",
+        "text": "4種類の記号を4×4の表に置き、行・列に加えて2×2の小区画4つにも各記号が1回ずつ入る完成盤は288通り（全数を列挙して検算）。小区画の条件を外した4次のラテン方格 [576](../5xx/576.md) 通りの、ちょうど半分にあたる。",
+        "sources": {
+          "McKay「Combinatorial Data — Latin squares」": "https://users.cecs.anu.edu.au/~bdm/data/latin.html",
+          "McKay・Meynert・Myrvold「Small Latin Squares, Quasigroups and Loops」Table 1・2": "https://users.cecs.anu.edu.au/~bdm/papers/ls_final.pdf"
+        }
+      }
+    ],
+    "564": [
+      {
+        "issue": 74,
+        "title": "7次のラテン方格の同位体類の数",
+        "text": "行の入れ替え、列の入れ替え、記号の付け替えで移り合うラテン方格を1つと数える（同位体類）と、7次は564種類。行・列・記号の役割の交換まで同じとみなす主類では [147](../1xx/147.md) 種類。すべてを区別して数える例は [576](../5xx/576.md)。",
+        "sources": {
+          "McKay「Combinatorial Data — Latin squares」": "https://users.cecs.anu.edu.au/~bdm/data/latin.html",
+          "McKay・Meynert・Myrvold「Small Latin Squares, Quasigroups and Loops」Table 1・2": "https://users.cecs.anu.edu.au/~bdm/papers/ls_final.pdf"
+        }
+      }
+    ],
+    "147": [
+      {
+        "issue": 74,
+        "title": "7次のラテン方格の主類の数",
+        "text": "行・列・記号の入れ替えに加え、この三つの役割の交換でも移り合うラテン方格を1つと数える（主類）と、7次は147種類。役割の交換を認めない同位体類では [564](../5xx/564.md) 種類。すべてを区別して数える例は [576](../5xx/576.md)。",
+        "sources": {
+          "McKay「Combinatorial Data — Latin squares」": "https://users.cecs.anu.edu.au/~bdm/data/latin.html",
+          "McKay・Meynert・Myrvold「Small Latin Squares, Quasigroups and Loops」Table 1・2": "https://users.cecs.anu.edu.au/~bdm/papers/ls_final.pdf"
         }
       }
     ]

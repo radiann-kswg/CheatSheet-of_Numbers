@@ -1,9 +1,10 @@
 import json
 from decimal import Decimal
 import unicodedata
-from itertools import combinations
+from itertools import combinations, permutations, product
 from math import factorial, gcd, pi, prod, sqrt
 import unittest
+from unittest.mock import patch
 
 import build_viewer_index as viewer
 import generate_numbers as gen
@@ -52,6 +53,18 @@ class IssueLoreTests(unittest.TestCase):
             "64": {5, 13, 563, 1093},
             "66": {122, 141, 142, 161, 162, 217, 218, 539, 1220, 1221, 1416, 1417, 1616},
             "67": {112, 115, 125, 126, 868, 869, 1122, 1151, 1258, 1259},
+            "71": {15, 25, 36, 49, 56, 104, 159, 309, 763},
+            "72": {127, 317, 381, 382, 518, 582, 583, 786, 1272},
+            "73": {129, 192, 219, 269, 273, 306, 327, 384, 387, 438, 453, 546, 576, 645, 654, 657, 807, 819, 906,
+                  918, 981, 1345},
+            "74": {4, 12, 56, 147, 288, 564, 576},
+            "75": {59, 88, 117, 176, 225, 243, 584},
+            "76": {1004, 1065, 1126, 1199, 1279, 1355, 1433, 1523, 1621, 1717, 1814, 1925},
+            "77": {153, 209, 265, 362, 571, 780, 989, 1351},
+            "78": {203, 296, 395, 401, 407, 913},
+            "79": {9, 27, 45, 63, 81, 495, 999},
+            "80": {row[0] for row in gen.NEXT_TERMS.values()},
+            **{str(i): {n} for i, n in zip(range(81, 90), (496, 127, 1729, 1634, 836, 1597, 999, 1537, 720))},
         }
         required = {
             "7": {8, 23, 24, 89, 109, 112, 144, 377, 1094, 1123, 1124, 1154, 1176, 1187, 1188},
@@ -93,7 +106,7 @@ class IssueLoreTests(unittest.TestCase):
         self.assertEqual({r["n"] for r in records if "distance_unit" in r["propertyFilters"]}, {1524, 1852})
         path = gen.ROOT / "tools" / "wikipedia_ja_importance_overrides_v1.json"
         rules = json.loads(path.read_text(encoding="utf-8"))["issue_weights"]
-        for issue in (44, *range(50, 65), 66, 67):
+        for issue in (44, *range(50, 65), 66, 67, *range(71, 80), *range(81, 90)):
             with self.subTest(issue=issue):
                 weighted = {n for rule in rules if rule["issue"] == issue for n in rule["numbers"]}
                 self.assertEqual(weighted, {n for n, issues in snippets.items() if str(issue) in issues})
@@ -124,6 +137,44 @@ class IssueLoreTests(unittest.TestCase):
         self.assertIn(" / ".join("・".join(map(str, row)) for row in birthday), page)
         self.assertAlmostEqual(9801 / (2 * sqrt(2) * 1103) - pi, 7.64e-8, delta=1e-10)
         self.assertAlmostEqual(4 * 882 / 1123 - pi, -7.614e-6, delta=1e-9)
+
+    def test_next_terms_are_the_first_outside_the_range(self):
+        # 上限だけを広げて同じ判定をかけ、範囲内の最後と範囲外の最初を求め直す。
+        with patch.object(gen, "_SEQ_LIMIT", 9000):
+            specs = {name: builder for name, builder, _ in gen._SEQUENCE_SPECS}
+            for name in ("ナルシシスト数", "カプレカ数", "調和数（オア数）", "カーマイケル数", "ワグスタッフ素数",
+                         "ベル数", "モツキン数"):
+                with self.subTest(name=name):
+                    last, following, _, _ = gen.NEXT_TERMS[name]
+                    terms = specs[name]()
+                    self.assertEqual(max(t for t in terms if t <= gen.MAX_NUMBER), last)
+                    self.assertEqual(min(t for t in terms if t > gen.MAX_NUMBER), following)
+        for name, (last, following, _, _) in gen.NEXT_TERMS.items():
+            with self.subTest(name=name):
+                detail = dict(gen.math_flag_details(last, gen.build_info(last)))[name]
+                self.assertIn("範囲外", detail)
+                later = range(last + 1, gen.MAX_NUMBER + 1)
+                self.assertFalse([n for n in later if name in dict(gen.math_flag_details(n, gen.build_info(n)))])
+        self.assertEqual(gen._seq_sigma(8128), 2 * 8128)
+        self.assertTrue(gen.is_prime(8191))
+        self.assertEqual({2**3 + 16**3, 9**3 + 15**3}, {4104})
+
+    def test_kaprekar_routine_latin_squares_and_genesis(self):
+        def step(n: int, width: int) -> int:
+            digits = sorted(f"{n:0{width}}")
+            return int("".join(digits[::-1])) - int("".join(digits))
+        for width, count, ends in ((2, 9, {9, 27, 45, 63, 81}), (3, 6, {495}), (4, 7, {6174})):
+            values = {n for n in range(10**width) if len(set(f"{n:0{width}}")) > 1}
+            for _ in range(count):
+                values = {step(n, width) for n in values}
+            self.assertEqual(values, ends)
+        rows = list(permutations(range(4)))
+        latin = [s for s in product(rows, repeat=4) if all(len(set(c)) == 4 for c in zip(*s))]
+        self.assertEqual(len(latin), 576)
+        self.assertEqual(sum(s[0] == rows[0] and [r[0] for r in s] == [0, 1, 2, 3] for s in latin), 4)
+        self.assertEqual(sum(all(len({*s[r][c:c + 2], *s[r + 1][c:c + 2]}) == 4 for r in (0, 2) for c in (0, 2))
+                             for s in latin), 288)
+        self.assertEqual(913 + 203 + 86 + 401 + 395 + 407 + 296, 37 * 73)
 
     def test_digit_multiples_are_minimal(self):
         expected = {}
@@ -297,6 +348,14 @@ class IssueLoreTests(unittest.TestCase):
             (1093, "64", ("16843", "2124679", "全素数")),
             (1616, "66", ("1.616255(18)", "プランク時間")),
             (869, "67", ("電力比", "基準量")),
+            (763, "71", ("338920744561", "32043")),
+            (518, "72", ("ケプラー三角形", "**518**")),
+            (453, "73", ("2718", "453 だけ")),
+            (243, "75", ("243.0226", "日面通過")),
+            (1199, "76", ("自己共役", "87")),
+            (1351, "77", ("アルキメデス", "1.73205128")),
+            (395, "78", ("השמים", "恩寵")),
+            (495, "79", ("6174", "カプレカ数")),
         ]
         for number, issue, terms in cases:
             with self.subTest(number=number):

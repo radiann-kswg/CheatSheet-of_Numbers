@@ -17,9 +17,13 @@ import urllib.parse
 from number_issue_notes import (
     add_digit_multiple_notes,
     add_fibonacci_notes,
+    add_kaprekar_routine_notes,
     add_palindrome_notes,
+    add_pandigital_notes,
     add_reciprocal_notes,
     add_rotation_notes,
+    add_self_conjugate_notes,
+    add_sqrt3_notes,
     add_twin_product_notes,
     page_link,
     square_scaling_notes,
@@ -1833,6 +1837,52 @@ def sequence_flag_details(n: int, already: set[str]) -> list[tuple[str, str]]:
     return details
 
 
+# 収録範囲で最後の項になる数と、範囲外の次の項（#80 とその分割先）。文字列は「次の項は…」以外の書き方をする例。
+NEXT_TERMS: dict[str, tuple[int, int | str, tuple[int, ...], str]] = {
+    "完全数": (496, 8128, (81,), r"$8128=2^6\times127$。"),
+    "メルセンヌ素数": (127, 8191, (82,), r"$8191=2^{13}-1$。間の $2^{11}-1=2047=23\times89$ は合成数で、指数が素数でもメルセンヌ数が素数とは限らない。"),
+    "タクシー数 Ta(2)": (1729, "正の立方数2つの和に2通り以上で表せる数としては、1729 の次は 4104（範囲外）。$4104=2^3+16^3=9^3+15^3$。"
+                     "$\\operatorname{Ta}(3)=87539319$（範囲外）は3通りに表せる最小の数で、この並びの次の項とは定義が違う。", (83,), ""),
+    "ナルシシスト数": (1634, 8208, (84,), "$8208=8^4+2^4+0^4+8^4$。"),
+    "不思議数": (836, 4030, (85,), "範囲内は70と836だけ。"),
+    "フィボナッチ数": (1597, 2584, (86,), "$2584=987+1597$。"),
+    "カプレカ数": (999, 2223, (79, 87), "$2223^2=4941729$ で $494+1729=2223$。"),
+    "キース数": (1537, 2208, (88,), ""),
+    "階乗数": (720, 5040, (89,), r"$5040=7!=7\times720$。"),
+    # ここから #80 と同じ条件の横展開。
+    "リュカ数": (1364, 2207, (), "$2207=843+1364$。"),
+    "ペル数": (985, 2378, (), r"$2378=2\times985+408$。"),
+    "カタラン数": (1430, 4862, (), ""),
+    "高度合成数": (1680, 2520, (), "約数は40個から48個に増える。"),
+    "調和数（オア数）": (1638, 2970, (), ""),
+    "カーマイケル数": (1729, 2465, (), r"$2465=5\times17\times29$。"),
+    "ジューガ数": (1722, 66198, (), r"$66198=2\times3\times11\times17\times59$。"),
+    "友愛数": (1210, "次の組は 2620 と 2924（どちらも範囲外）。", (), ""),
+    "ヴァンパイア数": (1827, 2187, (), r"$2187=27\times81$。"),
+    "レイランド素数": (593, 32993, (), "$32993=2^{15}+15^2$。"),
+    "ワグスタッフ素数": (683, 2731, (), "$2731=(2^{13}+1)/3$。"),
+    "NSW素数": (239, 9369319, (), ""),
+    "フィボナッチ擬素数（奇数）": (1891, 3827, (), r"$3827=43\times89$。"),
+    "ベル数": (877, 4140, (), ""),
+    "モツキン数": (835, 2188, (), ""),
+    "モンモール数": (1854, 14833, (), ""),
+    "オイラー数": (1385, 50521, (), ""),
+    "タンジェント数": (272, 7936, (), ""),
+}
+
+
+def next_term_notes(n: int, names: Sequence[str]) -> dict[str, tuple[tuple[int, ...], str]]:
+    """n が収録範囲で最後の項になるフラグごとに、Issue 番号と次の項の説明を返す。"""
+    notes = {}
+    for name in names:
+        if name in NEXT_TERMS and NEXT_TERMS[name][0] == n:
+            _, following, issues, detail = NEXT_TERMS[name]
+            text = following if isinstance(following, str) else (
+                f"0〜{MAX_NUMBER} では {n} が最後の項で、次の項は {following}（範囲外）。{detail}")
+            notes[name] = ((80, *issues), text)
+    return notes
+
+
 def math_flag_details(n: int, info: "NumberInfo") -> list[tuple[str, str]]:
     """概要の数学フラグ全種と、定義＋この数での根拠のペアを返す。"""
     details: list[tuple[str, str]] = []
@@ -1869,7 +1919,14 @@ def math_flag_details(n: int, info: "NumberInfo") -> list[tuple[str, str]]:
                 ("不足数", f"約数の総和が自身の 2 倍に満たない数。$\\sigma({n}) = {s} \\lt {2 * n} = 2 \\times {n}$。"))
     details.extend(extra_math_flag_details(n))
     details.extend(sequence_flag_details(n, {name for name, _ in details}))
-    return details
+    following = next_term_notes(n, [name for name, _ in details])
+    result = []
+    for name, text in details:
+        if name in following:  # OEIS コメントの和訳と混ざらないよう、その前に置く。
+            body, mark, comment = text.partition(" コメント（OEIS")
+            text = body + following[name][1] + mark + comment
+        result.append((name, text))
+    return result
 
 
 # --- Wolfram Knowledgebase 由来の科学データ（tools/wolfram_enrichment_v1.json） ---
@@ -1915,6 +1972,7 @@ SCIENCE_FILTER_LABELS = {
     "distance_unit": "距離の単位",
     "unit_conversion": "単位の基準表示",
     "clock_frequency": "原子時計の遷移",
+    "planetary_period": "惑星の周期",
 }
 
 
@@ -2389,6 +2447,10 @@ def _load_number_math_notes() -> dict[str, list[dict]]:
     add_reciprocal_notes(notes, MAX_NUMBER, primes, prime_factorization)
     add_fibonacci_notes(notes, MAX_NUMBER, primes)
     add_digit_multiple_notes(notes, MAX_NUMBER)
+    add_pandigital_notes(notes)
+    add_self_conjugate_notes(notes, MAX_NUMBER)
+    add_kaprekar_routine_notes(notes)
+    add_sqrt3_notes(notes)
     return notes
 
 

@@ -175,6 +175,12 @@ class WikipediaIssueWeightTests(unittest.TestCase):
             (1259, "other", "1デシベルで電力は約1.26倍。", True),
             (1259, "other", "騒音は60デシベル。", False),
             (1093, "property", "ウィルソン素数である。", False),
+            (496, "property", "3番目の完全数である。1つ前は28、次は8128。", True),
+            (496, "property", "496の値とみたとき1つ前は360、次は306。", False),
+            (495, "property", "3桁での第2定義のカプレカー数（カプレカー定数）である。", True),
+            (243, "other", "金星の自転周期は約243日。", True),
+            (243, "other", "金星を描いた243番目の切手。", False),
+            (296, "other", "旧約聖書の創世記を題材にした作品。", False),
         ]
         for number, kind, text, matches in cases:
             with self.subTest(number=number, text=text):
