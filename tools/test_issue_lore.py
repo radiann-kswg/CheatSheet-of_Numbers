@@ -8,7 +8,9 @@ from unittest.mock import patch
 
 import build_viewer_index as viewer
 import generate_numbers as gen
-from number_issue_notes import add_digit_multiple_notes, square_scaling_notes
+from number_issue_notes import (
+    add_digit_multiple_notes, add_perft_notes, add_power_anagram_notes, square_scaling_notes,
+)
 
 
 class IssueLoreTests(unittest.TestCase):
@@ -64,6 +66,13 @@ class IssueLoreTests(unittest.TestCase):
             "78": {203, 296, 395, 401, 407, 913},
             "79": {9, 27, 45, 63, 81, 495, 999},
             "80": {row[0] for row in gen.NEXT_TERMS.values()},
+            "91": {4, 7, 12, 20, 44, 49, 56, 244, 302, 400, 1396, 1469, 1920},
+            "92": {112, 113, 132, 133, 177, 250, 251, 398, 399, 564, 886, 1128, 1329, 1772},
+            "93": {14, 21, 22, 54, 56, 62, 63, 78, 97},
+            "94": {4, 7, 16, 33, 45, 77, 164, 198, 216, 244, 257, 322, 477, 604, 838, 1075, 1122, 1265,
+                  1819, 1836, 1956},
+            "96": {100, 300, 386, 400, 415, 435, 440, 442, 498, 500, 700, 701, 702, 1200},
+            "97": {149, 150, 326, 424, 437, 499, 596, 632, 946, 1495, 1496},
             **{str(i): {n} for i, n in zip(range(81, 90), (496, 127, 1729, 1634, 836, 1597, 999, 1537, 720))},
         }
         required = {
@@ -106,7 +115,7 @@ class IssueLoreTests(unittest.TestCase):
         self.assertEqual({r["n"] for r in records if "distance_unit" in r["propertyFilters"]}, {1524, 1852})
         path = gen.ROOT / "tools" / "wikipedia_ja_importance_overrides_v1.json"
         rules = json.loads(path.read_text(encoding="utf-8"))["issue_weights"]
-        for issue in (44, *range(50, 65), 66, 67, *range(71, 80), *range(81, 90)):
+        for issue in (44, *range(50, 65), 66, 67, *range(71, 80), *range(81, 90), *range(91, 95), 96, 97):
             with self.subTest(issue=issue):
                 weighted = {n for rule in rules if rule["issue"] == issue for n in rule["numbers"]}
                 self.assertEqual(weighted, {n for n, issues in snippets.items() if str(issue) in issues})
@@ -123,6 +132,61 @@ class IssueLoreTests(unittest.TestCase):
         primes = [p for p in range(2, gen.MAX_NUMBER + 1) if gen.is_prime(p)]
         self.assertEqual({p for p in primes if (2 ** (p - 1) - 1) % p**2 == 0}, {1093})
         self.assertEqual({p for p in primes if (factorial(p - 1) + 1) % p**2 == 0}, {5, 13, 563})
+
+    def test_power_digit_anagrams(self):
+        for (a, j), (b, k) in (((1265, 5), (164, 7)), ((1819, 7), (322, 9))):
+            self.assertEqual(sorted(str(a**j)), sorted(str(b**k)))
+        notes = {}
+        add_power_anagram_notes(notes, gen.MAX_NUMBER)
+        self.assertEqual(len(notes), 21)
+        for n in ("4", "7", "16"):
+            self.assertIn("10種類", notes[n][0]["text"])
+            self.assertIn("4^{10}=16^5", notes[n][0]["text"])
+        small = {}
+        add_power_anagram_notes(small, 7)
+        self.assertNotIn("別の例", small["4"][0]["text"])
+
+    def test_perft_sequences_and_links(self):
+        notes = {}
+        add_perft_notes(notes, gen.MAX_NUMBER)
+        for counts in [(7, 49, 302, 1469, 7361), (4, 12, 56, 244, 1396, 8200),
+                       (20, 400, 8902), (44, 1920, 79666)]:
+            for depth, number in enumerate(counts[:-1], 1):
+                text = notes[str(number)][0]["text"]
+                self.assertIn(f"{depth}手で{number}通り", text)
+                self.assertIn(f"{counts[-1]}通り（範囲外）", text)
+        small = {}
+        add_perft_notes(small, 7)
+        self.assertNotIn("020.md", str(small))
+
+    def test_science_keywords_and_filters(self):
+        records = json.loads(viewer.OUTPUT_PATH.read_text(encoding="utf-8"))["numbers"]
+        intervals = {r["n"] for r in records if "musical_interval" in r["propertyFilters"]}
+        self.assertEqual(intervals, {100, 300, 386, 400, 498, 500, 700, 701, 702, 1200})
+        for n, term, category in [(415, "バロック", "tuning_pitch"), (440, "標準音", "tuning_pitch"),
+                                  (700, "完全五度", "musical_interval"), (424, "プロキシマ", "star_distance")]:
+            with self.subTest(n=n):
+                self.assertIn(term, records[n]["searchText"])
+                self.assertIn(category, records[n]["propertyFilters"])
+
+    def test_gaussian_cents_and_distance_decimal_prefixes(self):
+        constants = json.loads((gen.ROOT / "tools" / "real_constants_v1.json").read_text(encoding="utf-8"))["constants"]
+        prefixes = {c["symbol"]: c["decimal"] for c in constants if c.get("issue") in (92, 96, 97)}
+        p = Decimal("3.1415926535897932384626433832795")
+        au = Decimal(149597870700)
+        light_year = 299792458 * 86400 * Decimal("365.25")
+        expected = {
+            "√π": p.sqrt(), "√π/2": p.sqrt() / 2, "1/√π": 1 / p.sqrt(), "2/√π": 2 / p.sqrt(),
+            "Γ(5/2)=3√π/4": 3 * p.sqrt() / 4, "√(2π)": (2 * p).sqrt(), "1/√(2π)": 1 / (2 * p).sqrt(),
+            "1 au/c": au / 299792458, "au": au / 10**11, "ly": light_year / 10**15,
+            "ly/au": light_year / au, "pc/ly": 648000 * au / (p * light_year),
+        }
+        for a, b in ((3, 2), (4, 3), (5, 4)):
+            expected[f"1200 log₂({a}/{b})"] = 1200 * (Decimal(a) / b).ln() / Decimal(2).ln()
+        self.assertEqual(prefixes.keys(), expected.keys())
+        for symbol, value in expected.items():
+            with self.subTest(symbol=symbol):
+                self.assertTrue(str(value).startswith(prefixes[symbol]), symbol)
 
     def test_magic_squares_and_ramanujan_series(self):
         birthday = ((22, 12, 18, 87), (88, 17, 9, 25), (10, 24, 89, 16), (19, 86, 23, 11))
@@ -401,6 +465,13 @@ class IssueLoreTests(unittest.TestCase):
             (1351, "77", ("アルキメデス", "1.73205128")),
             (395, "78", ("השמים", "恩寵")),
             (495, "79", ("6174", "カプレカ数")),
+            (1469, "91", ("チェッカー", "perft", "7361")),
+            (1920, "91", ("シャンチー", "79666")),
+            (564, "92", ("標準正規分布", "0.5642")),
+            (78, "93", ("小アルカナ", "遊戯用")),
+            (322, "94", ("37213699403613156884992", "01112233334456667889999")),
+            (442, "96", ("7.85", "2 Hz")),
+            (1496, "97", ("149,597,870.7 km", "**1496**")),
         ]
         for number, issue, terms in cases:
             with self.subTest(number=number):

@@ -79,9 +79,8 @@ def build_real_digit_notes(constants: list[dict], max_number: int) -> dict[str, 
                 "text": text,
                 "sources": constant["sources"],
             }
-            if "issue" in constant:
-                note["issue"] = constant["issue"]
-            if "related_issues" in constant:
-                note["related_issues"] = constant["related_issues"]
+            for field in ("issue", "related_issues", "science_filter"):
+                if field in constant:
+                    note[field] = constant[field]
             notes.setdefault(key, []).append(note)
     return notes

@@ -194,10 +194,11 @@
       }
     },
     {
+      "issue": 92,
       "name": "誤差関数の積分の係数",
       "symbol": "2/√π",
       "decimal": "1.1283791670955125738",
-      "description": "誤差関数は $e^{-t^2}$ を0から $x$ まで積分し、この係数を掛けて定義する。$x$ を大きくすると誤差関数は1に近づく。",
+      "description": "誤差関数は $e^{-t^2}$ を0から $x$ まで積分し、この係数を掛けて定義する。$x$ を大きくすると誤差関数は1に近づく。係数の逆数 [√π/2](../8xx/886.md) は $e^{-t^2}$ を0から無限大まで積分した値。",
       "sources": {
         "NIST DLMF 誤差関数の定義": "https://dlmf.nist.gov/7.2.E1"
       }
@@ -2236,6 +2237,173 @@
       "sources": {
         "ユークリッド『原論』第2巻・命題11": "https://mathcs.clarku.edu/~djoyce/elements/bookII/propII11.html",
         "M. C. Irwin「Geometry of Continued Fractions」例2": "https://webhomes.maths.ed.ac.uk/~v1ranick/papers/irwin.pdf"
+      }
+    },
+    {
+      "issue": 92,
+      "link_digits": true,
+      "name": "ガウス積分とΓ(1/2)",
+      "symbol": "√π",
+      "decimal": "1.772453850905516",
+      "description": "$\\Gamma(1/2)=\\int_0^\\infty t^{-1/2}e^{-t}\\,dt$ に $t=x^2$ を代入すると $2\\int_0^\\infty e^{-x^2}\\,dx$ になる。被積分関数は偶関数なので、これは実数全体での積分 $\\sqrt\\pi$ に等しい。片側だけの積分は $\\sqrt\\pi/2$（[886](../8xx/886.md)）。全体の積分の逆数は $1/\\sqrt\\pi$（[564](../5xx/564.md)）。",
+      "sources": {
+        "NIST DLMF 5.2.1（オイラー積分）": "https://dlmf.nist.gov/5.2.E1",
+        "NIST DLMF 5.4.6（Γ(1/2)=√π）": "https://dlmf.nist.gov/5.4.E6"
+      }
+    },
+    {
+      "issue": 92,
+      "link_digits": true,
+      "name": "ガウス積分の片側の値",
+      "symbol": "√π/2",
+      "decimal": "0.886226925452758",
+      "description": "$e^{-x^2}$ を0から無限大まで積分した値で、$\\Gamma(3/2)$ にも等しい。実数全体で積分すると2倍の $\\sqrt\\pi$（[1772](../17xx/1772.md)）になる。逆数は誤差関数の係数（[1128](../11xx/1128.md)）。",
+      "sources": {
+        "NIST DLMF 5.2.1（オイラー積分）": "https://dlmf.nist.gov/5.2.E1",
+        "NIST DLMF 5.4.6（Γ(1/2)=√π）": "https://dlmf.nist.gov/5.4.E6",
+        "NIST DLMF 5.5.1（Γ(z+1)=zΓ(z)）": "https://dlmf.nist.gov/5.5.E1"
+      }
+    },
+    {
+      "issue": 92,
+      "link_digits": true,
+      "name": "ガウス関数の面積を1にする係数",
+      "symbol": "1/√π",
+      "decimal": "0.5641895835477562",
+      "description": "$e^{-x^2}$ に掛けると、実数全体での積分が1になる。$\\sqrt\\pi$（[1772](../17xx/1772.md)）の逆数。指数が $-x^2/2$ の標準正規分布では係数が $1/\\sqrt{2\\pi}$（[399](../3xx/399.md)）に変わる。",
+      "sources": {
+        "NIST DLMF 5.2.1（オイラー積分）": "https://dlmf.nist.gov/5.2.E1",
+        "NIST DLMF 5.4.6（Γ(1/2)=√π）": "https://dlmf.nist.gov/5.4.E6"
+      }
+    },
+    {
+      "issue": 92,
+      "link_digits": true,
+      "name": "標準正規分布の指数関数の積分",
+      "symbol": "√(2π)",
+      "decimal": "2.506628274631000",
+      "description": "$e^{-x^2/2}$ を実数全体で積分した値。指数が $-x^2$ のときの $\\sqrt\\pi$（[1772](../17xx/1772.md)）の $\\sqrt2$ 倍で、逆数は $1/\\sqrt{2\\pi}$（[399](../3xx/399.md)）。",
+      "sources": {
+        "NIST DLMF §7.20(iii)（正規分布関数）": "https://dlmf.nist.gov/7.20"
+      }
+    },
+    {
+      "issue": 92,
+      "link_digits": true,
+      "name": "標準正規分布の密度の最大値",
+      "symbol": "1/√(2π)",
+      "decimal": "0.3989422804014326",
+      "description": "標準正規分布の密度 $e^{-x^2/2}/\\sqrt{2\\pi}$ の $x=0$ での値で、面積を1にする係数でもある。指数が $-x^2$ のときの係数は $1/\\sqrt\\pi$（[564](../5xx/564.md)）。",
+      "sources": {
+        "NIST DLMF §7.20(iii)（正規分布関数）": "https://dlmf.nist.gov/7.20"
+      }
+    },
+    {
+      "issue": 92,
+      "link_digits": true,
+      "name": "5/2 のガンマ関数",
+      "symbol": "Γ(5/2)=3√π/4",
+      "decimal": "1.329340388179137",
+      "description": "$\\Gamma(z+1)=z\\Gamma(z)$ を2回使う。$\\Gamma(1/2)=\\sqrt\\pi$（[1772](../17xx/1772.md)）、$\\Gamma(3/2)=\\sqrt\\pi/2$（[886](../8xx/886.md)）から、$\\Gamma(5/2)=3\\sqrt\\pi/4$ が得られる。",
+      "sources": {
+        "NIST DLMF 5.4.6（Γ(1/2)=√π）": "https://dlmf.nist.gov/5.4.E6",
+        "NIST DLMF 5.5.1（Γ(z+1)=zΓ(z)）": "https://dlmf.nist.gov/5.5.E1"
+      }
+    },
+    {
+      "issue": 96,
+      "link_digits": true,
+      "science_filter": "musical_interval",
+      "name": "純正な完全五度（セント）",
+      "symbol": "1200 log₂(3/2)",
+      "decimal": "701.9550008653874",
+      "description": "周波数比 $r$ を $1200\\log_2 r$ でセントに直す。周波数比3:2の音程で、12平均律の [700](../7xx/700.md) セントより約2セント広い。",
+      "sources": {
+        "C. Gough「Musical Acoustics」p.543・式15.20": "https://www.math.ucdavis.edu/~saito/data/auditory/gough_musical-acoustics.pdf#page=11"
+      }
+    },
+    {
+      "issue": 96,
+      "link_digits": true,
+      "science_filter": "musical_interval",
+      "name": "純正な完全四度（セント）",
+      "symbol": "1200 log₂(4/3)",
+      "decimal": "498.0449991346125",
+      "description": "周波数比 $r$ を $1200\\log_2 r$ でセントに直す。周波数比4:3の音程で、純正な完全五度（[702](../7xx/702.md)）と合わせると1オクターブの [1200](../12xx/1200.md) セントになる。12平均律では [500](../5xx/500.md) セント。",
+      "sources": {
+        "C. Gough「Musical Acoustics」p.543・式15.20": "https://www.math.ucdavis.edu/~saito/data/auditory/gough_musical-acoustics.pdf#page=11"
+      }
+    },
+    {
+      "issue": 96,
+      "link_digits": true,
+      "science_filter": "musical_interval",
+      "name": "純正な長三度（セント）",
+      "symbol": "1200 log₂(5/4)",
+      "decimal": "386.3137138648348",
+      "description": "周波数比 $r$ を $1200\\log_2 r$ でセントに直す。周波数比5:4の音程で、12平均律の [400](../4xx/400.md) セントより約14セント狭い。",
+      "sources": {
+        "C. Gough「Musical Acoustics」p.543・式15.20": "https://www.math.ucdavis.edu/~saito/data/auditory/gough_musical-acoustics.pdf#page=11"
+      }
+    },
+    {
+      "issue": 97,
+      "link_digits": true,
+      "name": "光が1天文単位を進む時間（秒）",
+      "symbol": "1 au/c",
+      "decimal": "499.0047838361564",
+      "description": "1天文単位（149,597,870,700 m）を真空中の光速（299,792,458 m/s）で割ると約499.005秒、約8分19秒になる。長さと光速はどちらも定義値。実際の太陽と地球の距離は時期で変わるため、光が届くまでの時間も変わる。1天文単位から見た太陽の公称半径に対応する角度は約959.23秒角（[959](../9xx/959.md)）。",
+      "sources": {
+        "IAU 2012年決議B2（天文単位）": "https://drive.google.com/file/d/1FBKjaswlP-rTs6z6V4WygXsbdHKVHYcP/view",
+        "NIST CODATA・真空中の光速": "https://physics.nist.gov/cuu/Constants/Value/c.html"
+      }
+    },
+    {
+      "issue": 97,
+      "link_digits": true,
+      "name": "天文単位（10¹¹ m）",
+      "symbol": "au",
+      "decimal": "1.495978707",
+      "description": "2012年の国際天文学連合の決議で149,597,870,700 mちょうどと定めた長さ。kmでは149,597,870.7 km（約1.496×10⁸ km）。光が真空中でこの距離を進む時間は約 [499](../4xx/499.md) 秒。",
+      "sources": {
+        "IAU 2012年決議B2（天文単位）": "https://drive.google.com/file/d/1FBKjaswlP-rTs6z6V4WygXsbdHKVHYcP/view"
+      }
+    },
+    {
+      "issue": 97,
+      "link_digits": true,
+      "name": "光年（10¹⁵ m）",
+      "symbol": "ly",
+      "decimal": "9.4607304725808",
+      "description": "光が真空中を1ユリウス年（365.25日）に進む距離で、9,460,730,472,580,800 mちょうど。1天文単位の約63241倍（[632](../6xx/632.md)）にあたり、1パーセクは約3.26光年（[326](../3xx/326.md)）。",
+      "sources": {
+        "英語版Wikipedia「Light-year」（2027-01-01取得、定義と換算、CC BY-SA 4.0）": "https://en.wikipedia.org/w/index.php?oldid=1394307175",
+        "NIST CODATA・真空中の光速": "https://physics.nist.gov/cuu/Constants/Value/c.html"
+      }
+    },
+    {
+      "issue": 97,
+      "link_digits": true,
+      "name": "1光年を天文単位で表した値",
+      "symbol": "ly/au",
+      "decimal": "63241.07708426628",
+      "description": "1光年（約9.46×10¹⁵ m、[946](../9xx/946.md)）と1天文単位（149,597,870,700 m、[1496](../14xx/1496.md)）の比。1ユリウス年の秒数を、光が真空中で1天文単位を進む秒数（約 [499](../4xx/499.md) 秒）で割っても求められる。",
+      "sources": {
+        "英語版Wikipedia「Light-year」（2027-01-01取得、定義と換算、CC BY-SA 4.0）": "https://en.wikipedia.org/w/index.php?oldid=1394307175",
+        "IAU 2012年決議B2（天文単位）": "https://drive.google.com/file/d/1FBKjaswlP-rTs6z6V4WygXsbdHKVHYcP/view"
+      }
+    },
+    {
+      "issue": 97,
+      "link_digits": true,
+      "name": "1パーセクを光年で表した値",
+      "symbol": "pc/ly",
+      "decimal": "3.261563777167433",
+      "description": "1パーセクは定義により $648000/\\pi$ 天文単位。その距離で視線に垂直な長さ1天文単位を見込む角は約1秒角になる。1光年は約9.46×10¹⁵ m（[946](../9xx/946.md)）。",
+      "sources": {
+        "IAU 2015年決議B2 注4（パーセク）": "https://drive.google.com/file/d/1vL1vXyzFUWjY083Yb5s67dDsc_rxTWWZ/view",
+        "英語版Wikipedia「Light-year」（2027-01-01取得、定義と換算、CC BY-SA 4.0）": "https://en.wikipedia.org/w/index.php?oldid=1394307175",
+        "IAU 2012年決議B2（天文単位）": "https://drive.google.com/file/d/1FBKjaswlP-rTs6z6V4WygXsbdHKVHYcP/view"
       }
     }
   ]

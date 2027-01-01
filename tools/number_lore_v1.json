@@ -347,6 +347,12 @@
     "cat": "folklore",
     "text": "ケイローは複合数14について、人や物の移動と結び付け、商取引に伴う機会と危うさを読み取った。（Cheiro『Cheiro’s Book of Numbers』第13章。原著は1927年米国版でパブリックドメイン。英国版第7刷 p. 80 を和訳・要約）",
     "url": "https://archive.org/details/in.ernet.dli.2015.70770"
+   },
+   {
+    "issue": 93,
+    "cat": "meisu",
+    "text": "標準的なタロットの各スートは14枚。1〜10の数札10枚と、王・女王・騎士・従者の人物札4枚からなり、4スートで [56](../0xx/056.md) 枚。人物札の呼び名は版によって異なり、15世紀のヴィスコンティ家の組には6枚のものもある。",
+    "url": "https://www.metmuseum.org/perspectives/tarot-2"
    }
   ],
   "15": [
@@ -435,6 +441,12 @@
     "cat": "folklore",
     "text": "ケイローは複合数21について、賢者の冠を、長い試練を経て得られる栄誉の象徴とした。（Cheiro『Cheiro’s Book of Numbers』第13章。原著は1927年米国版でパブリックドメイン。英国版第7刷 p. 82 を和訳・要約）",
     "url": "https://archive.org/details/in.ernet.dli.2015.70770"
+   },
+   {
+    "issue": 93,
+    "cat": "meisu",
+    "text": "標準的なタロットの切り札は21枚。これに愚者1枚を加えた [22](../0xx/022.md) 枚を大アルカナと呼ぶ。",
+    "url": "https://www.metmuseum.org/perspectives/tarot-2"
    }
   ],
   "22": [
@@ -443,6 +455,12 @@
     "cat": "folklore",
     "text": "ケイローは複合数22について、迫る虎に気づかない旅人を、他人に惑わされて判断を誤ることの象徴とした。（Cheiro『Cheiro’s Book of Numbers』第13章。原著は1927年米国版でパブリックドメイン。英国版第7刷 p. 82 を和訳・要約）",
     "url": "https://archive.org/details/in.ernet.dli.2015.70770"
+   },
+   {
+    "issue": 93,
+    "cat": "meisu",
+    "text": "標準的なタロットの大アルカナは22枚。[21](../0xx/021.md) 枚の切り札と、愚者1枚からなる。小アルカナは [56](../0xx/056.md) 枚。",
+    "url": "https://www.vam.ac.uk/articles/tarot-cards/"
    }
   ],
   "23": [
@@ -1664,6 +1682,54 @@
     "cat": "folklore",
     "text": "『創世記』1章1節の6語目 ואת（「および」と目的語を示す語）は、文字の数価の和が 6＋1＋400＝407。4語目の [401](../4xx/401.md) に、「および」を表すヴァヴの6を足した値。続く「地」は [296](../2xx/296.md)。",
     "url": "https://www.sefaria.org/Genesis.1.1"
+   }
+  ],
+  "78": [
+   {
+    "issue": 93,
+    "cat": "meisu",
+    "text": "標準的なタロットは78枚。小アルカナ [56](../0xx/056.md) 枚と大アルカナ [22](../0xx/022.md) 枚からなる。初期の手描きの組や地域ごとの遊戯用の組には、枚数の違うものもある（[62](../0xx/062.md) 枚や [97](../0xx/097.md) 枚など）。",
+    "url": "https://www.vam.ac.uk/articles/tarot-cards/"
+   }
+  ],
+  "56": [
+   {
+    "issue": 93,
+    "cat": "meisu",
+    "text": "標準的なタロットの小アルカナは56枚。4つのスートに [14](../0xx/014.md) 枚ずつある。大アルカナ [22](../0xx/022.md) 枚と合わせて [78](../0xx/078.md) 枚になる。",
+    "url": "https://www.metmuseum.org/perspectives/tarot-2"
+   }
+  ],
+  "97": [
+   {
+    "issue": 93,
+    "cat": "meisu",
+    "text": "タロットに似た「ミンキアーテ」は97枚組で、標準的なタロットの [78](../0xx/078.md) 枚より多い。",
+    "url": "https://www.vam.ac.uk/articles/tarot-cards/"
+   }
+  ],
+  "62": [
+   {
+    "issue": 93,
+    "cat": "meisu",
+    "text": "ボローニャの「タロッコ・ボロネーゼ」は62枚組。[78](../0xx/078.md) 枚の標準形から、4スートの2〜5の数札16枚を除いた構成にあたる。（英語版Wikipedia「Tarocco Bolognese」を要約・和訳、2027-01-01取得、CC BY-SA 4.0、改変あり）",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1372915502"
+   }
+  ],
+  "63": [
+   {
+    "issue": 93,
+    "cat": "meisu",
+    "text": "シチリアの「タロッコ・シチリアーノ」は遊戯に63枚を使う。市販の組には、遊戯に使わない金貨の1も入っている。標準的なタロットは [78](../0xx/078.md) 枚。（英語版Wikipedia「Tarocco Siciliano」を要約・和訳、2027-01-01取得、CC BY-SA 4.0、改変あり）",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1392758612"
+   }
+  ],
+  "54": [
+   {
+    "issue": 93,
+    "cat": "meisu",
+    "text": "中欧の遊戯用の「タロック」には54枚組がある。4スートに8枚ずつの32枚と、22枚の切り札（タロック）からなる。標準的なタロットは [78](../0xx/078.md) 枚。（英語版Wikipedia「Tarot card games」を要約・和訳、2027-01-01取得、CC BY-SA 4.0、改変あり）",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1393979378"
    }
   ]
  }

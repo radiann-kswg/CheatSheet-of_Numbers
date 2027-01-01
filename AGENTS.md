@@ -148,6 +148,8 @@ VS Code 上で **KaTeX** 記法（拡張機能 `jeff-tian.markdown-katex`、`.vs
 | NASA の惑星ファクトシートと日面通過カタログ、Bullinger『Number in Scripture』と Sefaria | 惑星の周期、『創世記』の語の数価 | 資料ごと | **参照リンク**。周期は換算を、数価は足し算を検算する。著者個人の解釈はそう明記し、原文・英訳の長文は転載しない |
 | FAA、英国政府の速度表、ペンシルベニア州立大学の林業資料、King Arthur Baking、Simon & Schuster | 単位の使用例、作品名 | 資料ごと | **参照リンク**。事例を独自に要約し、本文・表・レシピは転載しない |
 | Erich Friedman の Math Magic、Online Judge、正多角形の作図に関する論文 | 数列の定義・条件 | 各著作権者 | **参照リンク**。所属や代表式は独立に計算 |
+| ゲームの手順数の公開表（Chess Programming Wiki、Aart Bik、Martin Fierz）、メトロポリタン美術館・V&A のタロットの解説 | 合法手順の数、標準的なタロットの枚数の確認 | 各権利者に帰属 | **参照リンク**。手順数は手生成を実装して独立に検算し、枚数は事実だけを自分の言葉で書く。本文・図版は転載しない |
+| Gough の音響学の解説、ISO 16 の公開概要、Yamaha の記事、NASA の太陽の解説 | セントの定義、基準音の周波数、近い恒星までの距離の確認 | 各権利者に帰属 | **参照リンク**。換算は独立に計算し、慣習・概数・定義値を区別する。本文・図表は転載しない |
 | ProofWiki | 定義・定理・個別数の例（**和訳**） | CC BY-SA 3.0（翻案は 4.0 で公開可） | 未採用（採用可）。個別数のページあり（例: Perfect Number/Examples/496）。数学的定義の出典として有力 |
 | Cheiro『Cheiro’s Book of Numbers』 | 複合数10〜52の歴史的な解釈 | PD 原著 | **採用**。[1927年米国版の書誌・権利情報](https://catalog.hathitrust.org/api/volumes/full/htid/uiug.30112041800472.json)と[英国版第7刷](https://archive.org/details/in.ernet.dli.2015.70770)の第13章を照合。底本・頁・和訳の旨を記載し、番号の象徴と相互参照を短く要約する |
 | Groupprops (subwiki) | 位数 n の群の個数・分類 | CC BY-SA 3.0 | 未採用（採用可）。「位数 n の群は◯種類」という各数字に対応する事実の出典に好適 |
@@ -220,7 +222,7 @@ Wikidata Query Service / Action API から以下を自動追記（ネットワ�
 | 追加するもの | 更新するファイル |
 | --- | --- |
 | 数列・数学フラグ | `tools/generate_numbers.py` の `_SEQUENCE_SPECS`（判定と定義文）＋ `tools/build_viewer_index.py` の `PROPERTY_FILTER_DEFS` と `FLAG_NAME_TO_KEY` |
-| 科学の補足に使う検索フラグ | `tools/generate_numbers.py` の `SCIENCE_FILTER_LABELS` と `tools/science_notes_v1.json` の `category`。ビューアーは同じ定義を読む |
+| 科学の補足に使う検索フラグ | `tools/generate_numbers.py` の `SCIENCE_FILTER_LABELS` と `tools/science_notes_v1.json` の `category`。実数の数字列にも適用する場合は `tools/real_constants_v1.json` の `science_filter` に同じキーを設定する。ビューアーは同じ定義を読む |
 | いわれカテゴリ | `tools/generate_numbers.py` の `LORE_CATEGORY_ORDER` / `LORE_CATEGORY_JA` ＋ `tools/build_viewer_index.py` の `LORE_FILTER_DEFS` |
 | OEIS コメント和訳 | `tools/oeis_comments_ja_v1.json`（キーは `_SEQUENCE_SPECS` の数列名と一致させる） |
 

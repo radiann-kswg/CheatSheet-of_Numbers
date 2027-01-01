@@ -20,6 +20,8 @@ from number_issue_notes import (
     add_kaprekar_routine_notes,
     add_palindrome_notes,
     add_pandigital_notes,
+    add_perft_notes,
+    add_power_anagram_notes,
     add_reciprocal_notes,
     add_rotation_notes,
     add_self_conjugate_notes,
@@ -1983,6 +1985,9 @@ SCIENCE_FILTER_LABELS = {
     "unit_conversion": "単位の基準表示",
     "clock_frequency": "原子時計の遷移",
     "planetary_period": "惑星の周期",
+    "musical_interval": "音程のセント値",
+    "tuning_pitch": "基準音の周波数",
+    "star_distance": "恒星までの距離",
 }
 
 
@@ -1998,6 +2003,9 @@ def science_notes(n: int) -> list[dict]:
 
 def science_filter_keys(n: int) -> list[str]:
     categories = {note["category"] for note in science_notes(n)}
+    # 実数の先頭桁・丸め値のページも同じ科学フィルタで検索できるようにする。
+    categories.update(note["science_filter"] for note in _load_number_math_notes().get(str(n), ())
+                      if "science_filter" in note)
     return [key for key in SCIENCE_FILTER_LABELS if key in categories]
 
 
@@ -2461,6 +2469,8 @@ def _load_number_math_notes() -> dict[str, list[dict]]:
     add_self_conjugate_notes(notes, MAX_NUMBER)
     add_kaprekar_routine_notes(notes)
     add_sqrt3_notes(notes)
+    add_perft_notes(notes, MAX_NUMBER)
+    add_power_anagram_notes(notes, MAX_NUMBER)
     return notes
 
 
