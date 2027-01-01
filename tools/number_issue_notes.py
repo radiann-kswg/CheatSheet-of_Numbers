@@ -326,3 +326,54 @@ def add_sqrt3_notes(notes: dict[str, list[dict]]) -> None:
                 text += (f"アルキメデスが使った {page_link(1351 if side == '上' else 265)}/{page_link(780 if side == '上' else 153)} と"
                          f"同じ方程式 $x^2-3y^2={difference}$ の隣の解にあたる。")
             add_note(notes, page, 77, f"√3を挟む分数（{side}界）", text, sources)
+
+
+def add_perft_notes(notes: dict[str, list[dict]], limit: int) -> None:
+    """盤上ゲームの初期配置から n 手先までの合法手順の数（perft）。値は手生成を別に実装して検算済み。"""
+    bik = {"Aart Bik「Reversi」（オセロとチェッカーの perft）": "http://www.aartbik.com/MISC/reversi.html"}
+    games = (
+        ("8×8チェッカー（北米式）", (7, 49, 302, 1469, 7361),
+         "取れる駒があれば必ず取り、連続して取る動きは一手と数える。",
+         {"Martin Fierz「perft for checkers」（2009年）":
+          "https://checker-board.blogspot.com/2009/02/perft-for-checkers.html", **bik}),
+        ("オセロ", (4, 12, 56, 244, 1396, 8200),
+         "初手の4通りは盤の対称性で互いに移り合うが、別々に数える。", bik),
+        ("チェス", (20, 400, 8902),
+         "初手はポーンの16通りとナイトの4通り。両者の初手は互いに影響しないため、2手で $20^2=400$ になる。",
+         {"Chess Programming Wiki「Perft Results」": "https://chessprogramming.org/Perft_Results"}),
+        ("シャンチー（中国象棋）", (44, 1920, 79666),
+         "初手の44通りのうち24通りは砲の動き。1手目で相手の応手の数が変わり、2手の合計は $44^2=1936$ より少ない。",
+         {"Chess Programming Wiki「Chinese Chess Perft Results」":
+          "https://www.chessprogramming.org/Chinese_Chess_Perft_Results"}),
+    )
+    for index, (game, counts, rule, sources) in enumerate(games):
+        other = games[(index + 1) % len(games)]
+        for depth, n in enumerate(counts, 1):
+            if n > limit:
+                continue
+            row = "、".join(f"{d}手は{m if m == n else page_link(m) if m <= limit else f'{m}（範囲外）'}"
+                            for d, m in enumerate(counts, 1))
+            add_note(notes, n, 91, f"{game}の初手から{depth}手までの手順の数",
+                     f"初期配置から両者が交互に合法手を指すとき、片方の1回の着手を1手として数えた手順の数（perft）は{row}。{rule}"
+                     f"別の順序で同じ配置になる手順も区別するので、盤面の種類の数ではない。{other[0]}の初手は {page_link(other[1][0])} 通り。",
+                     sources)
+
+
+def add_power_anagram_notes(notes: dict[str, list[dict]], limit: int) -> None:
+    """異なる指数の累乗で、十進表記の各数字の出現回数まで一致する組。"""
+    groups: dict[str, list[tuple[int, int]]] = defaultdict(list)
+    for base in range(2, limit + 1):
+        if base % 10:
+            for power in range(5, 16):
+                groups["".join(sorted(str(base**power)))].append((base, power))
+    found = [(digits, pairs) for digits, pairs in groups.items()
+             if len({power for _, power in pairs}) > 1 and len({b**k for b, k in pairs}) > 1]
+    for index, (digits, pairs) in enumerate(found):
+        following = found[(index + 1) % len(found)][1]
+        example = " と ".join(f"{page_link(b)} の{k}乗" for b, k in following)
+        for base, _ in pairs:
+            values = "、".join(f"{base if b == base else page_link(b)} の{k}乗 $={b**k}$" for b, k in pairs)
+            add_note(notes, base, 94, "累乗の数字を並べ替えると別の累乗になる組",
+                     f"{values} は、十進表記に現れる数字の種類も回数も同じ。数字を小さい順に並べるとどれも {digits} になる。"
+                     f"底が2〜{limit}（10の倍数を除く）、指数が5〜15の範囲で、指数と値の異なる累乗がこうなる組は{len(found)}組（全数を検算）。"
+                     f"別の組は {example}。", FRIEDMAN)

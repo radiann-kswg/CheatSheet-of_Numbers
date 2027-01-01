@@ -113,7 +113,13 @@
     "faa_gen26": ["FAA・AIP GEN 2.6（換算表）","https://www.faa.gov/Air_traffic/publications/atpubs/aip_html/part1_gen_section_2.6.html"],
     "th229_prl": ["Tiedau ほか「Laser Excitation of the Th-229 Nucleus」（2024年）","https://doi.org/10.1103/PhysRevLett.132.182501"],
     "th229_sr87": ["Zhang ほか「Frequency ratio of the 229mTh nuclear isomeric transition and the 87Sr atomic clock」Nature 633（2024年）","https://doi.org/10.1038/s41586-024-07839-6"],
-    "sr87_bipm": ["BIPM・ストロンチウム87の推奨周波数（2025年）","https://www.bipm.org/documents/20126/288515313/87Sr_429THz_2025/bbd827f7-3e1e-5fbe-6bd8-0eadd9b5b674"]
+    "sr87_bipm": ["BIPM・ストロンチウム87の推奨周波数（2025年）","https://www.bipm.org/documents/20126/288515313/87Sr_429THz_2025/bbd827f7-3e1e-5fbe-6bd8-0eadd9b5b674"],
+    "gough": ["C. Gough「Musical Acoustics」p.543・式15.20", "https://www.math.ucdavis.edu/~saito/data/auditory/gough_musical-acoustics.pdf#page=11"],
+    "iso16": ["ISO 16:1975（標準音の周波数）", "https://www.iso.org/standard/3601.html"],
+    "yamaha_442": ["Yamaha「Why Does the Oboe Lead the Orchestra In Tuning?」", "https://hub.yamaha.com/winds/wood/why-does-the-oboe-lead-the-orchestra-in-tuning/"],
+    "a440_wp": ["英語版Wikipedia「A440 (pitch standard)」（CC BY-SA 4.0）", "https://en.wikipedia.org/wiki/A440_(pitch_standard)"],
+    "sun_nasa": ["NASA「Sun: Facts」", "https://science.nasa.gov/sun/facts/"],
+    "barnard_wp": ["英語版Wikipedia「Barnard's Star」（CC BY-SA 4.0）", "https://en.wikipedia.org/wiki/Barnard's_Star"]
   },
   "entries": {
     "299": [
@@ -252,7 +258,8 @@
       {"issue": 8, "category": "ic_part_numbers", "text": "MicrochipのMicrowire EEPROMでは、93LC46・93LC56・93LC66・93LC76・93LC86の末尾2桁が容量コードで、順に1・2・4・8・16 Kibitを表す。1 Kibitの93LC46Aは128語×8ビット、93LC46Bは64語×16ビット、93LC46CはORG端子でこの2通りを選べる。", "sources": ["mc93small", "mc93large", "mc93org"]}
     ],
     "100": [
-      {"issue": 26, "category": "nuclear_shell", "text": "スズ100は陽子50個と中性子50個からなる。両方とも従来の魔法数なので二重閉殻の候補とされ、[スズ132](../1xx/132.md) と比べると中性子数が32個少ない。", "sources": ["nuclear_shell", "ornl_tin"]}
+      {"issue": 26, "category": "nuclear_shell", "text": "スズ100は陽子50個と中性子50個からなる。両方とも従来の魔法数なので二重閉殻の候補とされ、[スズ132](../1xx/132.md) と比べると中性子数が32個少ない。", "sources": ["nuclear_shell", "ornl_tin"]},
+      {"issue": 96, "category": "musical_interval", "title": "12平均律の半音", "text": "12平均律は1オクターブ（[1200](../12xx/1200.md) セント）を等しい周波数比で12に分けるので、半音は100セントになる。周波数比は $2^{1/12}$（[1059](../10xx/1059.md)）。", "sources": ["gough"]}
     ],
     "103": [
       {"issue": 3, "category": "messier", "attach_to_ngc": false, "text": "メシエ103（M103）は、NGC側では [581](../5xx/581.md) に当たる。", "sources": ["openngc"]}
@@ -640,6 +647,42 @@
     ],
     "176": [
       {"issue": 75, "category": "planetary_period", "title": "水星の太陽日", "text": "水星で太陽が南中してから次に南中するまでは 4222.6 時間（175.94 地球日）で、有効数字3桁では176日。公転2回分、自転3回分にほぼ等しい。公転は [88](../0xx/088.md) 日、自転は [59](../0xx/059.md) 日。自転が逆向きの金星では [117](../1xx/117.md) 日。", "sources": ["mercury_nasa"]}
+    ],
+    "1200": [
+      {"issue": 96, "category": "musical_interval", "title": "1オクターブのセント値", "text": "周波数 $f_1$ から $f_2$ までの音程は $1200\\log_2(f_2/f_1)$ セント。周波数が2倍になる1オクターブは、ちょうど1200セント。12平均律の半音は [100](../1xx/100.md) セント。", "sources": ["gough"]}
+    ],
+    "300": [
+      {"issue": 96, "category": "musical_interval", "title": "12平均律の短三度", "text": "12平均律の短三度は半音3つ分で、[100](../1xx/100.md) セントの3倍の300セント。長三度は [400](../4xx/400.md) セント。", "sources": ["gough"]}
+    ],
+    "400": [
+      {"issue": 96, "category": "musical_interval", "title": "12平均律の長三度", "text": "12平均律の長三度は半音4つ分で、[100](../1xx/100.md) セントの4倍の400セント。周波数比5:4の純正な長三度は約386.3セント（[386](../3xx/386.md)）。", "sources": ["gough"]}
+    ],
+    "500": [
+      {"issue": 96, "category": "musical_interval", "title": "12平均律の完全四度", "text": "12平均律の完全四度は半音5つ分で、[100](../1xx/100.md) セントの5倍の500セント。周波数比4:3の純正な完全四度は約498.0セント（[498](../4xx/498.md)）。", "sources": ["gough"]}
+    ],
+    "700": [
+      {"issue": 96, "category": "musical_interval", "title": "12平均律の完全五度", "text": "12平均律の完全五度は半音7つ分で、[100](../1xx/100.md) セントの7倍の700セント。周波数比3:2の純正な完全五度は約702.0セント（[702](../7xx/702.md)）。", "sources": ["gough"]}
+    ],
+    "440": [
+      {"issue": 96, "category": "tuning_pitch", "title": "ISO 16 の標準音", "text": "国際規格 ISO 16:1975 は、ト音記号の五線の中にあるイ音（A）を440 Hzと定める。楽団によっては [442](../4xx/442.md) Hzに合わせる。", "sources": ["iso16"]}
+    ],
+    "442": [
+      {"issue": 96, "category": "tuning_pitch", "title": "楽団で使われる基準音", "text": "オーケストラの基準音Aはふつう [440](../4xx/440.md) Hzだが、少し高い442 Hzを選ぶ楽団もある。周波数の差は2 Hz、音程の差は $1200\\log_2(442/440)\\approx7.85$ セント。", "sources": ["yamaha_442", "gough"]}
+    ],
+    "435": [
+      {"issue": 96, "category": "tuning_pitch", "title": "19世紀フランスの基準音", "text": "フランスは19世紀半ばに基準音Aを435 Hzと定め、1885年にはオーストリア政府も同じ値を勧めたとされる。現在の [440](../4xx/440.md) Hzより約19.8セント低い。", "sources": ["a440_wp", "gough"]}
+    ],
+    "415": [
+      {"issue": 96, "category": "tuning_pitch", "title": "バロック音楽の演奏で使う基準音", "text": "古楽器の演奏では、基準音Aを415 Hzとするのが現代の慣習になっている。[440](../4xx/440.md) Hzより約101.3セント低く、ほぼ半音（[100](../1xx/100.md) セント）の差。当時の音高が一つに決まっていたわけではない。", "sources": ["a440_wp", "gough"]}
+    ],
+    "437": [
+      {"issue": 97, "category": "star_distance", "title": "ケンタウルス座α星A・Bまでの距離", "text": "太陽系からケンタウルス座α星A・Bまでは約4.37光年。同じ星系のプロキシマ・ケンタウリ（[424](../4xx/424.md)）のほうが近い。観測から求めた概数で、定義値ではない。1光年の長さは [946](../9xx/946.md)。", "sources": ["sun_nasa"]}
+    ],
+    "424": [
+      {"issue": 97, "category": "star_distance", "title": "プロキシマ・ケンタウリまでの距離", "text": "太陽の次に近い恒星プロキシマ・ケンタウリまでは約4.24光年。ケンタウルス座α星A・Bは約4.37光年（[437](../4xx/437.md)）。観測から求めた概数で、定義値ではない。", "sources": ["sun_nasa"]}
+    ],
+    "596": [
+      {"issue": 97, "category": "star_distance", "title": "バーナード星までの距離", "text": "へびつかい座のバーナード星までは約5.96光年。単独の恒星としては太陽に最も近く、恒星系ではケンタウルス座α星（[437](../4xx/437.md)・[424](../4xx/424.md)）に次ぐ。観測から求めた値で、定義値ではない。", "sources": ["barnard_wp"]}
     ]
   }
 }
