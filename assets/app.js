@@ -225,7 +225,9 @@ function appendResults() {
 		title.textContent = record.title;
 
 		const meta = document.createElement("small");
-		meta.textContent = record.issueSnippets?.[filteredIssue] || record.snippets[0] || "数秘・性質を表示";
+		const summary = record.issueSnippets?.[filteredIssue] || record.snippets[0] || "数秘・性質を表示";
+		// 一覧はプレーンテキストなので、本文中の数字ページへのリンクは表示名だけを残す。
+		meta.textContent = summary.replace(/\[([^\]\n]+)\]\(\.\.\/\d{1,2}xx\/\d{3,4}\.md\)/g, "$1");
 
 		button.appendChild(title);
 		button.appendChild(meta);

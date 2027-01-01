@@ -117,9 +117,9 @@
     "gough": ["C. Gough「Musical Acoustics」p.543・式15.20", "https://www.math.ucdavis.edu/~saito/data/auditory/gough_musical-acoustics.pdf#page=11"],
     "iso16": ["ISO 16:1975（標準音の周波数）", "https://www.iso.org/standard/3601.html"],
     "yamaha_442": ["Yamaha「Why Does the Oboe Lead the Orchestra In Tuning?」", "https://hub.yamaha.com/winds/wood/why-does-the-oboe-lead-the-orchestra-in-tuning/"],
-    "a440_wp": ["英語版Wikipedia「A440 (pitch standard)」（CC BY-SA 4.0）", "https://en.wikipedia.org/wiki/A440_(pitch_standard)"],
+    "a440_wp": ["英語版Wikipedia「A440 (pitch standard)」（2027-01-01取得、CC BY-SA 4.0）", "https://en.wikipedia.org/w/index.php?oldid=1386389601"],
     "sun_nasa": ["NASA「Sun: Facts」", "https://science.nasa.gov/sun/facts/"],
-    "barnard_wp": ["英語版Wikipedia「Barnard's Star」（CC BY-SA 4.0）", "https://en.wikipedia.org/wiki/Barnard's_Star"]
+    "barnard_wp": ["英語版Wikipedia「Barnard's Star」（2027-01-01取得、CC BY-SA 4.0）", "https://en.wikipedia.org/w/index.php?oldid=1391449417"]
   },
   "entries": {
     "299": [
@@ -664,25 +664,25 @@
       {"issue": 96, "category": "musical_interval", "title": "12平均律の完全五度", "text": "12平均律の完全五度は半音7つ分で、[100](../1xx/100.md) セントの7倍の700セント。周波数比3:2の純正な完全五度は約702.0セント（[702](../7xx/702.md)）。", "sources": ["gough"]}
     ],
     "440": [
-      {"issue": 96, "category": "tuning_pitch", "title": "ISO 16 の標準音", "text": "国際規格 ISO 16:1975 は、ト音記号の五線の中にあるイ音（A）を440 Hzと定める。楽団によっては [442](../4xx/442.md) Hzに合わせる。", "sources": ["iso16"]}
+      {"issue": 96, "category": "tuning_pitch", "title": "ISO 16 の標準音", "text": "国際規格 ISO 16:1975 は、ト音記号の五線の中にあるイ音（A）を標準音とし、その周波数を440 Hzと定める。楽団によっては [442](../4xx/442.md) Hzに合わせる。", "sources": ["iso16", "yamaha_442"]}
     ],
     "442": [
-      {"issue": 96, "category": "tuning_pitch", "title": "楽団で使われる基準音", "text": "オーケストラの基準音Aはふつう [440](../4xx/440.md) Hzだが、少し高い442 Hzを選ぶ楽団もある。周波数の差は2 Hz、音程の差は $1200\\log_2(442/440)\\approx7.85$ セント。", "sources": ["yamaha_442", "gough"]}
+      {"issue": 96, "category": "tuning_pitch", "title": "楽団で使われる基準音", "text": "オーケストラの基準音Aはふつう [440](../4xx/440.md) Hzだが、少し高い442 Hzを選ぶ楽団もある。周波数の差は2 Hz、音程の差は $1200\\log_2(442/440)\\approx7.851415$ セント。", "sources": ["yamaha_442", "gough"]}
     ],
     "435": [
       {"issue": 96, "category": "tuning_pitch", "title": "19世紀フランスの基準音", "text": "フランスは19世紀半ばに基準音Aを435 Hzと定め、1885年にはオーストリア政府も同じ値を勧めたとされる。現在の [440](../4xx/440.md) Hzより約19.8セント低い。", "sources": ["a440_wp", "gough"]}
     ],
     "415": [
-      {"issue": 96, "category": "tuning_pitch", "title": "バロック音楽の演奏で使う基準音", "text": "古楽器の演奏では、基準音Aを415 Hzとするのが現代の慣習になっている。[440](../4xx/440.md) Hzより約101.3セント低く、ほぼ半音（[100](../1xx/100.md) セント）の差。当時の音高が一つに決まっていたわけではない。", "sources": ["a440_wp", "gough"]}
+      {"issue": 96, "category": "tuning_pitch", "title": "バロック音楽の演奏で使う基準音", "text": "今日、バロック音楽を古楽器で演奏する際に、基準音Aを415 Hzに合わせる慣習がある。[440](../4xx/440.md) Hzより約101.3セント低く、ほぼ半音（[100](../1xx/100.md) セント）の差。当時の音高が一つに決まっていたわけではない。", "sources": ["a440_wp", "gough"]}
     ],
     "437": [
-      {"issue": 97, "category": "star_distance", "title": "ケンタウルス座α星A・Bまでの距離", "text": "太陽系からケンタウルス座α星A・Bまでは約4.37光年。同じ星系のプロキシマ・ケンタウリ（[424](../4xx/424.md)）のほうが近い。観測から求めた概数で、定義値ではない。1光年の長さは [946](../9xx/946.md)。", "sources": ["sun_nasa"]}
+      {"issue": 97, "category": "star_distance", "title": "ケンタウルス座α星A・Bまでの距離", "text": "太陽系からケンタウルス座α星A・Bまでは約4.37光年。同じ星系のプロキシマ・ケンタウリ（[424](../4xx/424.md)）のほうが近い。観測から求めた概数で、定義値ではない。1光年の長さは約9.46×10¹⁵ m（[946](../9xx/946.md)）。", "sources": ["sun_nasa"]}
     ],
     "424": [
       {"issue": 97, "category": "star_distance", "title": "プロキシマ・ケンタウリまでの距離", "text": "太陽の次に近い恒星プロキシマ・ケンタウリまでは約4.24光年。ケンタウルス座α星A・Bは約4.37光年（[437](../4xx/437.md)）。観測から求めた概数で、定義値ではない。", "sources": ["sun_nasa"]}
     ],
     "596": [
-      {"issue": 97, "category": "star_distance", "title": "バーナード星までの距離", "text": "へびつかい座のバーナード星までは約5.96光年。単独の恒星としては太陽に最も近く、恒星系ではケンタウルス座α星（[437](../4xx/437.md)・[424](../4xx/424.md)）に次ぐ。観測から求めた値で、定義値ではない。", "sources": ["barnard_wp"]}
+      {"issue": 97, "category": "star_distance", "title": "バーナード星までの距離", "text": "へびつかい座のバーナード星までは約5.96光年。単独の恒星としては太陽に最も近いとされ、恒星系ではケンタウルス座α星（[437](../4xx/437.md)・[424](../4xx/424.md)）に次ぐ。観測から求めた値で、定義値ではない。", "sources": ["barnard_wp"]}
     ]
   }
 }

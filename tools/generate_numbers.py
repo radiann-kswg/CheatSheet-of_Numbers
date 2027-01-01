@@ -2003,6 +2003,9 @@ def science_notes(n: int) -> list[dict]:
 
 def science_filter_keys(n: int) -> list[str]:
     categories = {note["category"] for note in science_notes(n)}
+    # 実数の先頭桁・丸め値のページも同じ科学フィルタで検索できるようにする。
+    categories.update(note["science_filter"] for note in _load_number_math_notes().get(str(n), ())
+                      if "science_filter" in note)
     return [key for key in SCIENCE_FILTER_LABELS if key in categories]
 
 

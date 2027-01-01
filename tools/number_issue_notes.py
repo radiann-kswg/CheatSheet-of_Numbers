@@ -330,7 +330,7 @@ def add_sqrt3_notes(notes: dict[str, list[dict]]) -> None:
 
 def add_perft_notes(notes: dict[str, list[dict]], limit: int) -> None:
     """盤上ゲームの初期配置から n 手先までの合法手順の数（perft）。値は手生成を別に実装して検算済み。"""
-    bik = {"Aart Bik「Reversi」（オセロとチェッカーの perft）": "http://www.aartbik.com/MISC/reversi.html"}
+    bik = {"Aart Bik「Reversi」（オセロとチェッカーの perft）": "https://www.aartbik.com/MISC/reversi.html"}
     games = (
         ("8×8チェッカー（北米式）", (7, 49, 302, 1469, 7361),
          "取れる駒があれば必ず取り、連続して取る動きは一手と数える。",
@@ -346,17 +346,23 @@ def add_perft_notes(notes: dict[str, list[dict]], limit: int) -> None:
          {"Chess Programming Wiki「Chinese Chess Perft Results」":
           "https://www.chessprogramming.org/Chinese_Chess_Perft_Results"}),
     )
-    for index, (game, counts, rule, sources) in enumerate(games):
-        other = games[(index + 1) % len(games)]
+    available = [game for game in games if game[1][0] <= limit]
+    for index, (game, counts, rule, sources) in enumerate(available):
+        related = ""
+        if len(available) > 1:
+            other_game, other_counts, _, _ = available[(index + 1) % len(available)]
+            related = f"{other_game}の初手は {page_link(other_counts[0])} 通り。"
         for depth, n in enumerate(counts, 1):
             if n > limit:
                 continue
-            row = "、".join(f"{d}手は{m if m == n else page_link(m) if m <= limit else f'{m}（範囲外）'}"
-                            for d, m in enumerate(counts, 1))
-            add_note(notes, n, 91, f"{game}の初手から{depth}手までの手順の数",
-                     f"初期配置から両者が交互に合法手を指すとき、片方の1回の着手を1手として数えた手順の数（perft）は{row}。{rule}"
-                     f"別の順序で同じ配置になる手順も区別するので、盤面の種類の数ではない。{other[0]}の初手は {page_link(other[1][0])} 通り。",
-                     sources)
+            steps = []
+            for ply, count in enumerate(counts, 1):
+                label = page_link(count) if count != n and count <= limit else str(count)
+                suffix = "（範囲外）" if count > limit else ""
+                steps.append(f"{ply}手で{label}通り{suffix}")
+            add_note(notes, n, 91, f"{game}の初期配置からちょうど{depth}手の合法手順数",
+                     f"片方の1回の着手を1手と数える。初期配置から交互に指す合法手順の数（perft）は、{'、'.join(steps)}。"
+                     f"{rule}同じ配置に至っても、手順が違えば別々に数える。{related}", sources)
 
 
 def add_power_anagram_notes(notes: dict[str, list[dict]], limit: int) -> None:
@@ -369,11 +375,17 @@ def add_power_anagram_notes(notes: dict[str, list[dict]], limit: int) -> None:
     found = [(digits, pairs) for digits, pairs in groups.items()
              if len({power for _, power in pairs}) > 1 and len({b**k for b, k in pairs}) > 1]
     for index, (digits, pairs) in enumerate(found):
-        following = found[(index + 1) % len(found)][1]
-        example = " と ".join(f"{page_link(b)} の{k}乗" for b, k in following)
+        related = ""
+        if len(found) > 1:
+            _, following = found[(index + 1) % len(found)]
+            example = " と ".join(f"{page_link(b)} の{k}乗" for b, k in following)
+            related = f"別の例は {example}。"
+        same_value = ""
+        if (4, 10) in pairs and (16, 5) in pairs:
+            same_value = "このうち $4^{10}=16^5$ で、どちらも $7^8$ とは値が異なる。"
         for base, _ in pairs:
-            values = "、".join(f"{base if b == base else page_link(b)} の{k}乗 $={b**k}$" for b, k in pairs)
+            values = "、".join(f"{base if b == base else page_link(b)} の{k}乗（${b**k}$）" for b, k in pairs)
             add_note(notes, base, 94, "累乗の数字を並べ替えると別の累乗になる組",
-                     f"{values} は、十進表記に現れる数字の種類も回数も同じ。数字を小さい順に並べるとどれも {digits} になる。"
-                     f"底が2〜{limit}（10の倍数を除く）、指数が5〜15の範囲で、指数と値の異なる累乗がこうなる組は{len(found)}組（全数を検算）。"
-                     f"別の組は {example}。", FRIEDMAN)
+                     f"{values}は、十進表記の各数字の出現回数が同じ。小さい順に並べるとどれも {digits} になる。{same_value}"
+                     f"底が2〜{limit}（10の倍数を除く）、指数が5〜15の範囲で、指数も値も異なる累乗に共通する"
+                     f"このような昇順の数字列は{len(found)}種類ある。{related}", FRIEDMAN)

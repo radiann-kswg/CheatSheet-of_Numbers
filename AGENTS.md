@@ -222,7 +222,7 @@ Wikidata Query Service / Action API から以下を自動追記（ネットワ�
 | 追加するもの | 更新するファイル |
 | --- | --- |
 | 数列・数学フラグ | `tools/generate_numbers.py` の `_SEQUENCE_SPECS`（判定と定義文）＋ `tools/build_viewer_index.py` の `PROPERTY_FILTER_DEFS` と `FLAG_NAME_TO_KEY` |
-| 科学の補足に使う検索フラグ | `tools/generate_numbers.py` の `SCIENCE_FILTER_LABELS` と `tools/science_notes_v1.json` の `category`。ビューアーは同じ定義を読む |
+| 科学の補足に使う検索フラグ | `tools/generate_numbers.py` の `SCIENCE_FILTER_LABELS` と `tools/science_notes_v1.json` の `category`。実数の数字列にも適用する場合は `tools/real_constants_v1.json` の `science_filter` に同じキーを設定する。ビューアーは同じ定義を読む |
 | いわれカテゴリ | `tools/generate_numbers.py` の `LORE_CATEGORY_ORDER` / `LORE_CATEGORY_JA` ＋ `tools/build_viewer_index.py` の `LORE_FILTER_DEFS` |
 | OEIS コメント和訳 | `tools/oeis_comments_ja_v1.json`（キーは `_SEQUENCE_SPECS` の数列名と一致させる） |
 
