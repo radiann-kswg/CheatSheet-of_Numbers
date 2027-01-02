@@ -103,6 +103,7 @@ VS Code 上で **KaTeX** 記法（拡張機能 `jeff-tian.markdown-katex`、`.vs
 - Wikipedia は CC BY-SA。本リポジトリ（CC BY-SA 4.0）と整合は取りやすいが、無制限の転載は避け「要約＋リンク」を基本とする。
 - Wikidata の構造化データは CC0。規格・コード等の"事実データ"は Wikidata 由来で自動拡充し、一次情報へリンクする。
 - 数学的性質の記述（素因数分解・約数・トーシェント等）を追加・変更した場合は、可能なら計算機（Python / Wolfram 等)で検算する。
+  - 所有者の PC（Halvan）では、ローカルの Wolfram Engine 15.0（公式の [AgentTools](https://github.com/WolframResearch/AgentTools) 経由）を先に使う。無料版の同時起動は 4 つまで。導入済みの [Jupyter MCP](https://github.com/datalayer/jupyter-mcp-server)（SymPy・SciPy・Z3。主に使う）と [SageMath MCP](https://github.com/XBP-Europe/sagemath-mcp)（数論と代数。Docker Desktop の起動が必要）は、検算と、Engine が満員のときやつながらないときの代わりに使う。どれも使えない環境（クラウドなど）では Python で検算する。
 - 数列への所属（多角数・幸運数・ウラム数・各種特殊素数など）は **`generate_numbers.py` 内で自前計算**し、出典として OEIS の A 番号リンクを添える。外部サイトから所属データを取得・転載しない。
 - 元素・小惑星・NGC 等の科学データの詳細（分類・原子量・発見年・星座など）は Wolfram Knowledgebase 由来（`tools/wolfram_enrichment_v1.json` に同梱）とし、出典を明記する。
 - 個別の数学ノートは `tools/number_math_notes_v1.json` に、科学の補足は `tools/science_notes_v1.json` に説明と出典をまとめる。本文とビューアー検索は同じデータを使う。
